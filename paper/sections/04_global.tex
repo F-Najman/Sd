@@ -1,6 +1,6 @@
 \section{Reduction to finitely many primes}\label{sec:global}
 
-In this section we show that for each $9\leq d\leq 22$ it is enough to rule out the primes in \Cref{table:local} below. We put $\kappa=2^{19}/325$, so that \Cref{prop:gonality} a) says that $\gon_\Q X_1(p)\geq 8(p^2-1)/\kappa$.
+In this section we show that for each $9\leq d\leq 22$ it is enough to rule out the primes in \Cref{table:local} below. We put $\kappa=960$, so that \Cref{prop:gonality} a) says that $\gon_\Q X_1(p)\geq 8(p^2-1)/\kappa$.
 
 \subsection{Oesterl\'e's bound and a version at the prime \texorpdfstring{$2$}{2}}\label{sec:dyadic}
 Let $\T\subseteq\operatorname{End}J_0(p)$ be the Hecke algebra generated over $\Z$ by the Hecke operators $T_n$, let $e\in H_1(X_0(p),\Q)$ be the winding element, i.e.\ the class of the path from $0$ to $i\infty$, let $I=\Ann_\T(e)$, and let
@@ -116,9 +116,9 @@ $22$ & $2$ & $229$ & $20152$ & $2099200$ & $1488$\\
 \end{table}
 
 \subsection{The results of Derickx and Stoll}
-We will use the following two results of Derickx and Stoll, which we state in our notation (see \Cref{lem:torsion}). For $d\geq 1$, let $S_{new}(d)$ be the set of primes $p$ such that $X_1(p)$ has a non-cuspidal closed point of degree $d$, so that $S(d)=\bigcup_{d'\mid d}S_{new}(d')$.
+We will use the following two results of Derickx and Stoll, which we state in our notation (see \Cref{lem:torsion}). For $d\geq 1$, let $S_{new}(d)$ be the set of primes $p$ such that $X_1(p)$ has a non-cuspidal closed point of degree $d$, so that $S(d)=\bigcup_{d'\mid d}S_{new}(d')$. Derickx and Stoll state the first result with $2^{19}/325$ in place of $\kappa$. Their proof shows that one of b) and c) holds whenever $8d<\gon_\Q X_1(p)$ (by \cite[Corollary 7.3]{DSt}, in which one can always take $n\leq 8$), and then uses the gonality bound of \cite[Theorem 3.3]{DSt}. With \Cref{prop:gonality} a) in its place, the same proof gives the statement below.
 
-\begin{proposition}[{\cite[Corollary 7.5]{DSt}}]\label{prop:DS75}
+\begin{proposition}[{\cite[Corollary 7.5 and its proof]{DSt}}]\label{prop:DS75}
 Let $d\geq1$ and $p\in S_{new}(d)$. Then one of the following holds:
 \begin{itemize}
 \item[a)] $p^2\leq \kappa d+1$,
@@ -131,17 +131,7 @@ Let $d\geq1$ and $p\in S_{new}(d)$. Then one of the following holds:
 Let $a\in\Delta(p)$ and $\ell\in\{2,3\}$, and put $n=2\ell+1$ if $a\in\{\ell,\ell^{-1}\}$ and $n=2\ell+2$ otherwise. Suppose that $(\dm a-1)J_1(p)(\Q)$ is finite and, if $\ell=2$, that its $2$-primary part is killed by $A_2$. Let $D$ be an effective divisor of degree $d$ on $X_1(p)$, defined over $\Q$, with no cusps in its support. If $nd<\gon_\Q X_1(p)$, then $\dm aD=D$. The same holds with $X_1(p)$ replaced by $X_H$ for a subgroup $H\subseteq\Delta(p)$ and $a\in\Delta(p)/H$.
 \end{proposition}
 
-By \Cref{lem:torsion} b) the assumption for $\ell=2$ holds if $p\leq 157$. For larger $p$ we use the following lemma.
-
-\begin{lemma}\label{lem:oddiso}
-Let $h\in\Delta(p)$ be such that $(h-1)J_1(p)(\Q)$ is finite, and suppose that there is an endomorphism $\beta$ of $J_1(p)$ which kills $J_1(p)(\Q)_\tor$ and restricts to an isogeny of odd degree on $B=(h-1)J_1(p)$. Then $(h-1)J_1(p)(\Q)$ has odd order.
-\end{lemma}
-
-\begin{proof}
-The group $(h-1)J_1(p)(\Q)$ is contained in $B(\Q)$ and is killed by $\beta$.
-\end{proof}
-
-We will apply this lemma with $\beta=A_3$, or a combination of several $A_q$ with $q$ odd. To show that $A_3$ has odd degree on $B$ we compute its determinant on the rational homology of $B$, which is the sum of the components of $H_1(X_1(p),\Q)$ belonging to the characters $\chi$ with $\chi(h)\neq1$, and on each of them the determinant is an element of the field of values of $\chi$ whose norm is odd.
+By \Cref{lem:torsion} b) the assumption for $\ell=2$ holds if $p\leq 157$, and we will use $\ell=2$ only for such $p$.
 
 \subsection{Primes above \texorpdfstring{$10^5$}{100000}}\label{sec:large}
 
@@ -176,24 +166,15 @@ For $d\leq 10$ this follows from Oesterl\'e's bound, and for $13\leq d\leq 17$ f
 Michael Stoll has sent us the list of the strange characters modulo all primes $p<4\cdot10^5$ (private communication), which extends \cite[Table 2]{DSt}, and this gives an independent check of \Cref{prop:large} for $p<4\cdot10^5$. Using his list, we \gitlink{stoll/check_stoll.py}{compute} that $(p-1)/(2\str(p))\geq 4787$ for all primes $10^5<p<4\cdot10^5$, so by \Cref{prop:DS75} none of them is in $S(d)$ for $d\leq 22$. As $B(11)$ and $B(18)$ are smaller than $4\cdot10^5$, together with \Cref{cor:bound} this gives a proof of \Cref{prop:large} for $d\in\{11,18\}$ which does not use \Cref{lem:nonstrange}. Moreover, none of the $5450$ pairs $(p,n)$ with $p<4\cdot10^5$ for which we showed in the proof of \Cref{prop:large} that the characters of order $n$ modulo $p$ are not strange appears in his list. Note that his list does not cover the primes above $4\cdot10^5$, which we need for $d=12$ and $19\leq d\leq 22$.
 
 \subsection{Primes below \texorpdfstring{$10^5$}{100000}}\label{sec:medium}
-For three primes above $157$ we check the $2$-primary assumption of \Cref{prop:DS41} as follows.
-
-\begin{lemma}\label{lem:oddorder}
-Let $(p,a)$ be one of $(163,8)$, $(167,2)$ and $(181,64)$. Then $(\dm a-1)J_1(p)(\Q)$ is finite and has odd order.
-\end{lemma}
-
-\begin{proof}
-The group is finite by \Cref{lem:finite}, as $163$ and $167$ are not strange, and $\dm{64}$ is trivial on the characters of order $6$ modulo $181$, which are the strange ones. For $p\in\{163,167\}$ we \gitlink{degree19/odd_anti163_character_norms.m}{compute} (\gitlink{degree20/anti167.m}{$p=167$}) that $A_3$ restricts to an isogeny of odd degree on $(\dm a-1)J_1(p)$, so \Cref{lem:oddiso} applies with $\beta=A_3$. For $p=181$ the operator $A_3$ has even degree on some components, and we use instead $\beta=EA_{11}+(45-E)A_3$, where $u=\dm2^2$ (of order $45$) and $E=5N_{u^5}-N_u$, $N_g$ denoting the sum of the powers of $g$. On the components of $H_1(X_1(181),\Q)$ belonging to characters of order $5$ and $10$, $E$ acts as $45$, and on the other components of $(\dm{64}-1)J_1(181)$ it acts as $0$. We \gitlink{degree21/anti181.m}{compute} that $A_{11}$, respectively $A_3$, has odd determinant on these components, so \Cref{lem:oddiso} applies.
-\end{proof}
 
 \begin{proposition}\label{prop:medium}
-Let $9\leq d\leq 22$, and let $p<10^5$ be a prime which is neither one of the primes listed for $d$ in \Cref{thm:main} nor one of the primes listed for $d$ in \Cref{table:local}, and such that $(d,p)\notin\{(14,127),(16,127),(16,193)\}$. Then $p\notin S(d)$.
+Let $9\leq d\leq 22$, and let $p<10^5$ be a prime which is neither one of the primes listed for $d$ in \Cref{thm:main} nor one of the primes listed for $d$ in \Cref{table:local}, and such that $(d,p)\neq(16,193)$. Then $p\notin S(d)$.
 \end{proposition}
 
 \begin{proof}
-Let $p\in S_{new}(d')$ for some $d'\mid d$. If $p^2>\kappa d+1$, then by \Cref{prop:DS75} and \cite[Table 2]{DSt}, and as $(d,p)\neq(16,193)$, $p$ is one of $181$ (for $d=15$), $409$ and $1021$ (for $d=17$). We \gitlink{degree22/verify_prime_coverage.py}{check} this for all $p<10^5$, using that the possible exceptions b) of \Cref{prop:DS75} are in $S(d)$. For these three primes we have $(p-1)/(2\str(p))=d$, so \Cref{prop:DS75} c) gives a non-cuspidal rational point on $X_0(p)$, which does not exist by Mazur's theorem \cite[Theorem 1]{mazur78}.
+Let $p\in S_{new}(d')$ for some $d'\mid d$. If $p^2>\kappa d+1$, then by \Cref{prop:DS75} and \cite[Table 2]{DSt}, and as $(d,p)$ is neither $(16,193)$ nor $(10,101)$, which is in \Cref{table:local}, $p$ is one of $181$ (for $d=15$), $409$ and $1021$ (for $d=17$). We \gitlink{gonality/verify_medium.py}{check} this for all $p<10^5$, using that the possible exceptions b) of \Cref{prop:DS75} are in $S(d)$. For these three primes we have $(p-1)/(2\str(p))=d$, so \Cref{prop:DS75} c) gives a non-cuspidal rational point on $X_0(p)$, which does not exist by Mazur's theorem \cite[Theorem 1]{mazur78}.
 
-The remaining primes satisfy $p^2\leq \kappa d+1$, and as $(d,p)\notin\{(14,127),(16,127)\}$, they are either in \Cref{table:local} or in \Cref{table:medium}. For $(p,a,\ell,n)$ and $d$ as in \Cref{table:medium}, the assumptions of \Cref{prop:DS41} hold: $(\dm a-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite} (the only strange $p$ in the table is $181$, and $\dm a$ is trivial on the characters of order $6$ modulo $181$), the gonality bound holds by \Cref{prop:gonality} a) (for $p\in\{163,173\}$ and $d=22$ we need its second bound), and the $2$-primary assumption holds by \Cref{lem:torsion} b) for $p\leq 157$ and by \Cref{lem:oddorder} for the larger $p$ with $\ell=2$. Hence the trace divisor $D$ of degree $d'$ is invariant under $\dm a$. As $p>67$, \Cref{lem:orbits} shows that the orbits of $\dm a$ on its support have length $\ord(a)$, which is listed in \Cref{table:medium} and does not divide $d'$. This is a contradiction.
+The remaining primes satisfy $p^2\leq \kappa d+1$, so they are either in \Cref{table:local} or in \Cref{table:medium} (we \gitlink{gonality/verify_medium.py}{check} this as well). For $(p,a,\ell,n)$ and $d$ as in \Cref{table:medium}, the assumptions of \Cref{prop:DS41} hold: $(\dm a-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite} (the only strange $p$ in the table are $97$ and $101$, and $\dm a$ is trivial on their strange characters, which have orders $12$ and $10$), $\gon_\Q X_1(p)\geq(p^2-1)/120>nd\geq nd'$ by \Cref{prop:gonality} a), and the $2$-primary assumption holds by \Cref{lem:torsion} b), as $p\leq 157$. Hence the trace divisor $D$ of degree $d'$ is invariant under $\dm a$. As $p>67$, \Cref{lem:orbits} shows that the orbits of $\dm a$ on its support have length $\ord(a)$, which is listed in \Cref{table:medium}. It does not divide $d'$, except when $(d',p)$ is one of $(11,89)$, $(14,113)$ and $(18,109)$, where $\ord(a)=d'$. In these three cases $D$ is a single orbit of $\dm a$, so its image on $X_0(p)$ is a non-cuspidal rational point, which does not exist \cite[Theorem 1]{mazur78}.
 \end{proof}
 
 \begin{table}[H]
@@ -202,25 +183,19 @@ The remaining primes satisfy $p^2\leq \kappa d+1$, and as $(d,p)\notin\{(14,127)
 \toprule
 $p$ & $a$ & $\ell$ & $n$ & $d$ & $\ord(a)$\\
 \midrule
-$103$ & $2$ & $2$ & $5$ & $9,10$ & $51$\\
-$107$ & $2$ & $2$ & $5$ & $9$--$11$ & $53$\\
-$109$ & $2$ & $2$ & $5$ & $9$--$11$ & $18$\\
-$113$ & $2$ & $2$ & $5$ & $9$--$12$ & $14$\\
-$127$ & $2$ & $2$ & $5$ & $10$--$13$, $15$ & $7$\\
-$131$ & $2$ & $2$ & $5$ & $11$--$17$ & $65$\\
-$137$ & $2$ & $2$ & $5$ & $12$--$18$ & $34$\\
-$139$ & $2$ & $2$ & $5$ & $12$--$19$ & $69$\\
-$149$ & $2$ & $2$ & $5$ & $14$--$22$ & $74$\\
-$151$ & $6$ & $2$ & $6$ & $15$ & $75$\\
-$151$ & $2$ & $2$ & $5$ & $16$--$22$ & $15$\\
-$157$ & $2$ & $2$ & $5$ & $16$--$22$ & $26$\\
-$163$ & $3$ & $3$ & $7$ & $17,18$ & $81$\\
-$163$ & $8$ & $2$ & $6$ & $19$--$22$ & $27$\\
-$167$ & $3$ & $3$ & $7$ & $18,19$ & $83$\\
-$167$ & $2$ & $2$ & $5$ & $20$--$22$ & $83$\\
-$173$ & $3$ & $3$ & $7$ & $19$--$22$ & $86$\\
-$179$ & $3$ & $3$ & $7$ & $20$--$22$ & $89$\\
-$181$ & $64$ & $2$ & $6$ & $21,22$ & $15$\\
+$79$ & $2$ & $2$ & $5$ & $9,10$ & $39$\\
+$83$ & $2$ & $2$ & $5$ & $9$--$11$ & $41$\\
+$89$ & $2$ & $2$ & $5$ & $9$--$13$ & $11$\\
+$97$ & $33$ & $2$ & $6$ & $10,11,13$ & $4$\\
+$101$ & $6$ & $2$ & $6$ & $11$--$14$ & $5$\\
+$103$ & $2$ & $2$ & $5$ & $12$--$17$ & $51$\\
+$107$ & $2$ & $2$ & $5$ & $12$--$19$ & $53$\\
+$109$ & $2$ & $2$ & $5$ & $13$--$19$ & $18$\\
+$113$ & $2$ & $2$ & $5$ & $14$--$21$ & $14$\\
+$127$ & $3$ & $2$ & $6$ & $17$--$22$ & $63$\\
+$131$ & $2$ & $2$ & $5$ & $18$--$22$ & $65$\\
+$137$ & $2$ & $2$ & $5$ & $20$--$22$ & $34$\\
+$139$ & $2$ & $2$ & $5$ & $21,22$ & $69$\\
 \bottomrule
 \end{tabular}
 \medskip
@@ -228,28 +203,12 @@ $181$ & $64$ & $2$ & $6$ & $21,22$ & $15$\\
 \label{table:medium}
 \end{table}
 
-\begin{lemma}\label{lem:gon127}
-Let $Y=X_1(127)/\dm2$, where $\dm2$ has order $7$. Then $\gon_\Q Y\geq20$.
-\end{lemma}
-
-\begin{proof}
-We \gitlink{degree14/quotient127.m}{compute} that $X_1(127)_{\F_2}$ has $48$ supersingular closed points of degree $14$, each fixed by $\dm2$, and that they map to $48$ distinct closed points of degree $2$ on $Y_{\F_2}$. Hence $\#Y(\F_4)\geq96$, so $\gon_{\F_4}Y\geq96/5$, and $\gon_\Q Y\geq\gon_{\F_2}Y\geq\gon_{\F_4}Y\geq20$.
-\end{proof}
-
-\begin{proposition}\label{prop:127medium}
-We have $127\notin S(14)$ and $127\notin S(16)$.
-\end{proposition}
-
-\begin{proof}
-Let $d\in\{14,16\}$, and suppose that $127\in S(d)$. As $127\notin S(d')$ for $d'\leq 8$, there is a trace divisor $D$ of a point of order $127$ over a number field of degree $d$ which is a closed point of degree $d$. Note that $\ord(\dm2)=7$, that $127$ is not strange, and that $\gon_\Q X_1(127)\geq84>5d$ by \Cref{prop:gonality} a). So \Cref{prop:DS41} with $(a,\ell,n)=(2,2,5)$ applies (the $2$-primary assumption holds by \Cref{lem:torsion} b)), and $D$ is $\dm2$-invariant. By \Cref{lem:orbits} its support consists of orbits of length $7$, so $d=14$, and $D$ is a pullback from $Y=X_1(127)/\dm 2$, of an effective divisor $D'$ of degree $2$. The image of $\dm 3$ in $\Delta(127)/\dm2$ has order $9$, $(\dm3-1)J_Y(\Q)$ is finite by \Cref{lem:finite}, and $\gon_\Q Y\geq20>7\cdot2$ by \Cref{lem:gon127}, so \Cref{prop:DS41} on $Y$ with $(a,\ell,n)=(3,3,7)$ shows that $D'$ is a sum of $\dm3$-orbits. These have length $9$ or $3$, which is a contradiction.
-\end{proof}
-
 \begin{proposition}\label{prop:193}
 We have $193\notin S(16)$.
 \end{proposition}
 
 \begin{proof}
-Suppose the opposite. As $193\notin S(d')$ for $d'\leq 8$, we have $193\in S_{new}(16)$. As $\str(193)=12$ \cite[Table 2]{DSt}, \Cref{prop:DS75} shows that the image of the point on $Y=X_H$, where $H\subseteq\Delta(193)$ is the subgroup of order $8$, is a non-cuspidal point $y$ of degree $2$. If $y$ had non-cuspidal reduction modulo $2$, then a point above it on $X_1(193)_{\F_2}$ would have degree at most $16$ and $j$-invariant in $\F_4$, and we \gitlink{degree16/census193.m}{compute} that there are no such points. The non-rational cusps of $Y_{\F_2}$ have degree $6$, so the trace divisor of $y$ reduces to a sum of two rational cusps of $Y$. We \gitlink{degree16/quotient193.m}{compute} an element $\alpha$ of the Hecke algebra of $J_Y$ with $\alpha J_Y(\Q)$ finite, and check that $f_{t,2}$ with $t=\alpha A_3$ is a formal immersion at all these divisors. As $t(J_Y(\Q))=0$ by \Cref{lem:torsion} b), \Cref{lem:fi} b) shows that the trace divisor of $y$ is a rational cuspidal divisor, which is a contradiction.
+Suppose the opposite. As $193\notin S(d')$ for $d'\leq 8$, we have $193\in S_{new}(16)$. As $\str(193)=12$ \cite[Table 2]{DSt}, \Cref{prop:DS75} shows that the image of the point on $X_{H_8}$, where $H_8\subseteq\Delta(193)$ is the subgroup of order $8$, is a non-cuspidal point of degree $2$. Let $H_{16}\supseteq H_8$ be the subgroup of order $16$, let $Y=X_{H_{16}}$, and let $y$ be the image of the point on $Y$, a non-cuspidal point of degree at most $2$. The characters modulo $193$ which are trivial on $H_{16}$ have order dividing $6$, while the strange characters have order $12$, so $(\dm a-1)J_Y(\Q)$ is finite for every $a\in\Delta(193)/H_{16}$ by \Cref{lem:finite}. Let $a$ be a generator of $\Delta(193)/H_{16}$, which has order $6$. By \Cref{prop:gonality} a) we have $\gon_\Q Y\geq(193^2-1)/1920>19>8\cdot2$, so \Cref{prop:DS41} on $Y$ with $\ell=3$, for which $n\leq 8$, shows that $y$ is invariant under $\dm a$. If $g\in\Delta(193)$ fixes a geometric point of $y$, then $gx=hx$ for a point $x$ of $X_1(193)$ above it and some $h\in H_{16}$, and as $x$ has degree $16<(193-1)/3$, \Cref{lem:CM} shows that $g=h$. So $\Delta(193)/H_{16}$ acts freely on the geometric points of $y$, its orbits have length $6>2$, and this is a contradiction.
 \end{proof}
 
 \begin{table}[H]
@@ -258,23 +217,23 @@ Suppose the opposite. As $193\notin S(d')$ for $d'\leq 8$, we have $193\in S_{ne
 \toprule
 $d$ & primes $p$ treated in \Cref{sec:local,sec:exceptions}\\
 \midrule
-$9$ & $37,41,43,47,53,59,61,67,71,73,79,83,89,97,101$\\
-$10$ & $41,43,47,53,59,61,67,71,73,79,83,89,97,101$\\
-$11$ & $37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103$\\
-$12$ & $41,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109$\\
-$13$ & $41,43,47,53,\dots,113$\\
-$14$ & $47,53,\dots,113$\\
-$15$ & $41,47,53,\dots,113$\\
-$16$ & $41,43,47,53,\dots,113$\\
-$17$ & $47,53,\dots,113,127$\\
-$18$ & $47,53,\dots,113,127,131$\\
-$19$ & $47,53,\dots,113,127,131,137$\\
-$20$ & $53,59,67,71,\dots,113,127,131,137,139$\\
-$21$ & $53,59,61,67,\dots,113,127,131,137,139$\\
-$22$ & $59,61,71,73,\dots,113,127,131,137,139$\\
+$9$ & $37,41,43,47,53,\dots,73$\\
+$10$ & $41,43,47,53,\dots,73,101$\\
+$11$ & $37,41,43,47,53,\dots,79$\\
+$12$ & $41,47,53,\dots,83,97$\\
+$13$ & $41,43,47,53,\dots,83$\\
+$14$ & $47,53,\dots,97$\\
+$15$ & $41,47,53,\dots,101$\\
+$16$ & $41,43,47,53,\dots,101$\\
+$17$ & $47,53,\dots,101$\\
+$18$ & $47,53,\dots,103$\\
+$19$ & $47,53,\dots,103$\\
+$20$ & $53,59,67,71,\dots,109$\\
+$21$ & $53,59,61,67,\dots,109$\\
+$22$ & $59,61,71,73,\dots,113$\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The primes that remain after \Cref{prop:large,prop:medium,prop:127medium,prop:193}. Here $53,\dots,113$ denotes all the primes from $53$ to $113$.}
+\caption{The primes that remain after \Cref{prop:large,prop:medium,prop:193}. Here $a,\dots,b$ denotes all the primes from $a$ to $b$.}
 \label{table:local}
 \end{table}

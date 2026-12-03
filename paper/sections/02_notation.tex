@@ -78,16 +78,16 @@ If a curve $X$ over $\Q$ has good reduction at a prime $\ell$, then $\gon_\Q X\g
 
 \begin{proposition}\label{prop:gonality}
 \begin{itemize}
-\item[a)] We have $\gon_\Q X_1(p)\geq\frac{325}{2^{16}}(p^2-1)$, and if $p\leq 880$, then $\gon_\Q X_1(p)\geq\frac{1}{192}(p^2-1)$.
-\item[b)] We have $\gon_\Q X_1(37)=18$, $\gon_\Q X_1(43)=24$ and $\gon_\Q X_1(53)\geq 20$.
+\item[a)] Let $H\subseteq\Delta(p)$ be a subgroup. Then $\gon_\Q X_H\geq\frac{p^2-1}{120\#H}$. In particular $\gon_\Q X_1(p)\geq\frac{p^2-1}{120}$.
+\item[b)] We have $\gon_\Q X_1(37)=18$ and $\gon_\Q X_1(43)=24$.
 \end{itemize}
 \end{proposition}
 
 \begin{proof}
-The first statement of a) is \cite[Theorem 3.3]{DSt}. Its proof uses the bound $\gon_\C X_1(p)\geq\frac{\lambda}{24}\cdot\frac{p^2-1}{2}$ from the proof of \cite[Theorem 0.1]{abramovich}, which holds if $\lambda\leq\frac14$ and the Laplacian on $X_1(p)$ has no eigenvalues in $(0,\lambda)$, with $\lambda=\frac{975}{4096}$. Booker, Lee and Strömbergsson \cite[Theorem 1.1]{BLS} proved the Selberg eigenvalue conjecture for $\Gamma_1(N)$ with $N\leq 880$, so for $p\leq 880$ we can take $\lambda=\frac14$ (see also \cite[Remark 3.4]{DSt}), which gives the second statement. The first two statements of b) are \cite[Table 1]{DvH} and \cite[Theorem D]{varivoda}.
-
-The curve $X_1(53)_{\F_2}$ has $26$ rational points, the reductions of the rational cusps, and no closed points of degree between $2$ and $8$. Let $f$ be a function of degree $e\leq 19$ on $X_1(53)_{\F_2}$. One of the fibres of $f$ above the three points of $\PP^1(\F_2)$ contains at least $9$ rational points, and after composing $f$ with an automorphism of $\PP^1$ we can assume that this is the fibre above $\infty$. Its non-rational part then has degree at most $10$, so it is $0$, a closed point of degree $9$, or a closed point of degree $10$. Hence the divisor of poles of $f$ is bounded by $C_{53}+E$, where $C_{53}$ is the sum of all the rational points and $E$ is either an effective divisor of degree $10$ supported on the rational points, or the sum of a rational point and a closed point of degree $9$, or a closed point of degree $10$. Using the action of $\Delta(53)$ we \gitlink{degree16/gonality53_rat.py}{compute} that $\ell(C_{53}+E)=1$ in the first case, and \gitlink{degree16/gonality53_nonrat.py}{also} in the other two, so $f$ does not exist. Hence $\gon_\Q X_1(53)\geq\gon_{\F_2}X_1(53)\geq20$.
+Over $\C$, the curve $X_H$ is the modular curve $X_\Gamma$, where $\Gamma\subseteq\Gamma_0(p)$ is the group of matrices whose lower right entry is congruent modulo $p$ to an element of the preimage of $H$ in $(\torz p)^\times$. It has level $p$, and the map $X_H\to X(1)$ has degree $(p^2-1)/(2\#H)$, which is the index of the image of $\Gamma$ in $\mathrm{PSL}_2(\Z)$. As $6\nmid p$, \cite[Theorem 1.2]{NajmanBounds} gives $\gon_\C X_H\geq\frac{p^2-1}{120\#H}$, and $\gon_\Q X_H\geq\gon_\C X_H$. This proves a), and b) is \cite[Table 1]{DvH} and \cite[Theorem D]{varivoda}.
 \end{proof}
+
+The bound of a) is better than the bound $\gon_\Q X_1(p)\geq\frac{325}{2^{16}}(p^2-1)$ of \cite[Theorem 3.3]{DSt}, which comes from Abramovich's bound \cite{abramovich} and the eigenvalue bound of Kim and Sarnak, and for $p\leq 880$ also better than the bound $\gon_\Q X_1(p)\geq\frac{1}{192}(p^2-1)$, which follows in the same way from the results of Booker, Lee and Strömbergsson \cite[Theorem 1.1]{BLS}.
 
 \subsection{Stabilizers}
 The following is trivial.
@@ -128,6 +128,8 @@ Let $D$ be the trace divisor of a point of order $p$ over a number field of degr
 \begin{proof}
 As $\overline D-\overline C=Z$ is fixed by $h$, \Cref{lem:stabgen} applies with $X=X_1(p)$, $s=h$ and $e=d$, and under the assumptions on the gonality it gives $hD+C=D+hC$. As $D$ has no cusps in its support, $hD=D$ and $hC=C$. Finally, $\Delta(p)$ acts freely on the rational cusps, so $C$ is a sum of orbits of length $\ord(h)$.
 \end{proof}
+
+When $X$ is $X_1(p)$ or a quotient $X_H$ and $s$ is induced by a diamond operator, we check condition iii) of \Cref{lem:stabgen} with $\beta=A_3$, which kills $J(\Q)_\tor$ by \Cref{lem:torsion} b). To show that $A_3$ has odd degree on $(s-1)J$ we compute its determinant on the rational homology of $(s-1)J$, which is the sum of the components of $H_1(X,\Q)$ belonging to the characters $\chi$ with $\chi(s)\neq1$, and on each of them the determinant is an element of the field of values of $\chi$ whose norm is odd.
 
 \subsection{Non-principal divisors}
 The following criterion, which we also used in \cite{N69}, is our main tool for showing that a divisor of degree $0$ over a finite field is not principal when the genus is large. For a curve $X$ we write $R_i=H^0(X,iK_X)$, where $K_X$ is a canonical divisor.
