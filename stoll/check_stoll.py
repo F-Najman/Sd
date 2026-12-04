@@ -1,4 +1,4 @@
-"""Compare the strange characters modulo p < 400000 of M. Stoll with the proof of Proposition 4.13.
+"""Compare the strange characters modulo p < 400000 of M. Stoll with the proof of Proposition 4.12.
 
 Usage, from the root of the repository:
 
@@ -12,11 +12,14 @@ The script checks:
 1. below 10^5 the table agrees with Table 2 of Derickx-Stoll (audit11/derickx_stoll_table2.txt);
 2. for every prime 10^5 < p < 4*10^5, h(p) = (p-1)/(2 str(p)) > 22, where str(p) is the lcm of
    the orders of the strange characters (the order of the group they generate), and
-   p^2 > kappa*22+1 with kappa = 2^19/325, and p > 3*22+1; so by Corollary 7.5 of
-   Derickx-Stoll (Proposition 4.8 of the paper) p is not in S(d) for any d <= 22;
-3. none of the character orders n, for which the proof of Proposition 4.13 shows that the
-   characters of order n modulo p are not strange (the files large_selected_orders.json),
-   is the order of a strange character in the table, for p < 4*10^5.
+   p^2 > kappa*22+1 with kappa = 2^19/325 (hence also with kappa = 720, as in the paper), and
+   p > 3*22+1; so by Corollary 7.5 of Derickx-Stoll (Proposition 4.8 of the paper) p is not in
+   S(d) for any d <= 22;
+3. none of the character orders n, for which the computations show that the characters of
+   order n modulo p are not strange (the files large_selected_orders.json), is the order of a
+   strange character in the table, for p < 4*10^5. The proof of Proposition 4.12 uses the
+   files for d = 18, ..., 22; those for d = 11, 12 are from earlier versions of the paper,
+   which did not use reduction modulo 2 for these degrees.
 Only the Python standard library is used.
 """
 
@@ -111,8 +114,8 @@ def main():
           % ((len(interval),) + hmin))
     print("hence none of them is in S(d) for d <= 22 (Derickx-Stoll, Corollary 7.5)")
 
-    # 3. The characters shown not to be strange in the proof of Proposition 4.13.
-    pairs = set()
+    # 3. The characters shown not to be strange in the computations of Lemma 4.11.
+    pairs, used = set(), set()
     for d, path in SELECTIONS.items():
         sel = json.load(open(path, encoding="utf-8"))
         tot_p = len(sel["primes"])
@@ -123,10 +126,14 @@ def main():
             clash = set(r["orders"]) & set(strange.get(r["p"], {}))
             assert not clash, (d, r["p"], sorted(clash))
             pairs.update((r["p"], n) for n in r["orders"])
+            if d >= 18:
+                used.update((r["p"], n) for n in r["orders"])
         print("d = %2d: %4d of %4d primes below 4*10^5, %5d of %5d character orders, no clash"
               % (d, len(cov), tot_p, sum(len(r["orders"]) for r in cov), tot_n))
     print("distinct pairs (p, n) compared: %d, at %d primes; none is strange"
           % (len(pairs), len({p for p, _ in pairs})))
+    print("of these, used in the proof of Proposition 4.12 (d = 18, ..., 22): %d, at %d primes"
+          % (len(used), len({p for p, _ in used})))
     print("PASS")
 
 
