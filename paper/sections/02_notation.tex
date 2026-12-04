@@ -100,19 +100,13 @@ Let $X$ be a curve over a field $F$, and let $D_1$ and $D_2$ be effective diviso
 We will often use the following lemma, which is a variant of the argument of \cite[Proposition 4.1]{DSt}.
 
 \begin{lemma}\label{lem:stabgen}
-Let $X$ be a curve over $\Q$ with good reduction at $2$, let $J$ be its Jacobian, and let $s$ be an automorphism of $X$ defined over $\Q$, of order $m$, such that $(s-1)J(\Q)$ is finite. Let $D$ and $C$ be effective divisors on $X$, defined over $\Q$, of degrees $e$ and $c$, such that $s(\overline D-\overline C)=\overline D-\overline C$, and put $y=[s(D-C)-(D-C)]\in J(\Q)$.
-\begin{itemize}
-\item[a)] Then $2y=0$, and $y=0$ if reduction modulo $2$ is injective on $J(\Q)_\tor$.
-\item[b)] If $y=0$ and $\gon_\Q X>e+c$, or if $\gon_\Q X>2(e+c)$, then $sD+C=D+sC$.
-\end{itemize}
+Let $X$ be a curve over $\Q$ with good reduction at a prime $\ell$, let $J$ be its Jacobian, and let $s$ be an automorphism of $X$ defined over $\Q$, of order $m$, such that $(s-1)J(\Q)$ is finite. Let $D$ and $C$ be effective divisors on $X$, defined over $\Q$, of degrees $e$ and $c$, such that $s$ fixes the reduction of $D-C$ modulo $\ell$. Suppose that $\ell$ is odd, or that reduction modulo $2$ is injective on $J(\Q)_\tor$. If $\gon_\Q X>e+c$, then $sD+C=D+sC$.
 \end{lemma}
 
 \begin{proof}
-Put $Z_0=D-C$ and $N=1+s+\dots+s^{m-1}$. Note that $Z_0$ need not have degree $0$, but $mZ_0-NZ_0$ does, and
+Put $Z_0=D-C$, $N=1+s+\dots+s^{m-1}$ and $y=[sZ_0-Z_0]\in J(\Q)$. Note that $Z_0$ need not have degree $0$, but $mZ_0-NZ_0$ does, and
 $$my=(s-1)[mZ_0-NZ_0],$$
-so $y$ is torsion. The reduction of $y$ is the class of $s(\overline D-\overline C)-(\overline D-\overline C)=0$, so $2y=0$ by \Cref{lem:torsion} a), and $y=0$ if reduction modulo $2$ is injective on $J(\Q)_\tor$.
-
-If $y=0$, then $sD+C\sim D+sC$, and if $2y=0$, then $2sD+2C\sim 2D+2sC$. These divisors are effective and defined over $\Q$, so under the assumptions of b) \Cref{lem:closed} shows that $sD+C=D+sC$.
+so $y$ is torsion. The reduction of $y$ modulo $\ell$ is $0$, so $y=0$ by \Cref{lem:torsion} a) if $\ell$ is odd, and by assumption if $\ell=2$. Hence $sD+C\sim D+sC$. These divisors are effective of degree $e+c$ and defined over $\Q$, so $sD+C=D+sC$ by \Cref{lem:closed}.
 \end{proof}
 
 For trace divisors we use \Cref{lem:stabgen} in the following form.
@@ -122,7 +116,7 @@ Let $D$ be the trace divisor of a point of order $p$ over a number field of degr
 \end{lemma}
 
 \begin{proof}
-As $\overline D-\overline C=Z$ is fixed by $h$, \Cref{lem:stabgen} applies with $X=X_1(p)$, $s=h$ and $e=d$. Reduction modulo $2$ is injective on $J_1(p)(\Q)_\tor$ by \Cref{lem:torsion} d), so $y=0$, and it gives $hD+C=D+hC$. As $D$ has no cusps in its support, $hD=D$ and $hC=C$. Finally, $\Delta(p)$ acts freely on the rational cusps, so $C$ is a sum of orbits of length $\ord(h)$.
+As $\overline D-\overline C=Z$ is fixed by $h$, and reduction modulo $2$ is injective on $J_1(p)(\Q)_\tor$ by \Cref{lem:torsion} d), \Cref{lem:stabgen} applies with $X=X_1(p)$, $\ell=2$, $s=h$ and $e=d$, and it gives $hD+C=D+hC$. As $D$ has no cusps in its support, $hD=D$ and $hC=C$. Finally, $\Delta(p)$ acts freely on the rational cusps, so $C$ is a sum of orbits of length $\ord(h)$.
 \end{proof}
 
 \subsection{Non-principal divisors}
