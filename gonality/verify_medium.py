@@ -200,8 +200,18 @@ for p, o in ORD2.items():
 assert hits == [(9, 73), (18, 73), (22, 89)]
 assert all(2 * (2 * d - 16) < gon(97) for d in range(16, 23)) and all(2 * d % 24 for d in range(16, 23))   # Prop 6.9
 assert order(5, 97) == 48 and order(pow(5, 2, 97), 97) == 24 and 22 < (97 - 1) // 3          # Prop 6.9
-assert 2 * 22 < gon(101) and 4 * 20 < gon(101) and 50 > 2 * 20                               # Prop 6.10 (101)
-assert all(2 * (44 - e) < gon(113) for e in (8, 15, 16, 22)) and order(40, 113) == 8           # Prop 6.11
+# Proposition 5.2, Z = 0 without formal immersions: J_1(p)(Q) finite and d < gon at 41, 47, 59, 71; at 101 the
+# diamond of order 5 (5 | d leaves 15, 20, then Prop 4.15 with e = 5); at 97 the diamond of order 4 (leaves 16, 20,
+# both covered by the degree-20 formal immersion, degree20/check_fi.log)
+for p in (41, 47, 59, 71):
+    assert p not in STR and all(d < max(gon(p), GON_VARIVODA.get(p, 0)) for d in TABLE4 if p in TABLE4[d])
+assert sum(p in TABLE4[d] for d in TABLE4 for p in (41, 47, 59, 71)) == 39
+for p, o in ((101, 5), (97, 4)):
+    ds = [d for d in TABLE4 if p in TABLE4[d]]
+    assert ((p - 1) // 2) // STR[p] == o and all(2 * d < gon(p) for d in ds)
+    assert [d for d in ds if d % o == 0] == ([15, 20] if p == 101 else [16, 20])
+assert all(4 * d < gon(101) and 2 * d < 50 for d in (15, 20)) and STR[101] == 10
+assert all(2 * (44 - e) < gon(113) for e in (8, 15, 16, 22)) and order(40, 113) == 8           # Prop 6.10
 print("Primes p < 10^5, 9 <= d <= 22:", counts)
 print("Cases c) of Proposition 4.8:", sorted(exceptions))
 print("Single orbits (Mazur) in Table 3:", sorted(SINGLE_ORBIT))

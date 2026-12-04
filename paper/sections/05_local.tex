@@ -46,14 +46,22 @@ For each $(d,p)$ we \gitlink{degree22/make_support_inventory.py}{enumerate} all 
 If $Z=0$, we use \Cref{lem:fi} b) on $X_1(p)$ or on an intermediate curve $X_H$, with $t=\alpha A_q$ for an element $\alpha$ of the Hecke algebra with $\alpha J_H(\Q)$ finite and a prime $q\neq p$ which is odd, or equal to $2$ if $\#H$ is odd (\Cref{lem:torsion} b)), or with a tuple of such maps, and we \gitlink{degree22/check_fi.py}{check} the criterion of \cite[Proposition 5.3]{DKSS} for all the multiplicity vectors $(d_k)$ of total degree $d$. Using the action of $\Delta(p)$ we may assume that $d_0=\max_kd_k$. When the number of vectors is too large, we instead compute all the linear relations modulo $2$ between the vectors of $q$-expansion coefficients and check that each of them involves more than $d$ coefficients in total (see \cite[Lemma 5.5]{DKSS}).
 
 \begin{proposition}\label{prop:cusps}
-Let $(d,p)$ be a pair in \Cref{table:local} with $p\leq71$ and $p\neq53$, with $p=97$, or with $p=101$ and $d\leq19$. Then for a suitable subgroup $H\subseteq\Delta(p)$ and a suitable tuple $t$ as above, $f_{t,d}$ is a formal immersion at every sum of rational cusps of degree $d$ on $X_H$. In particular, if $D$ is the trace divisor of a point of order $p$ over a number field of degree $d$, then $Z\neq0$.
+Let $(d,p)$ be a pair in \Cref{table:local} with $p\leq71$ and $p\neq53$, or with $p\in\{97,101\}$, and let $D$ be the trace divisor of a point of order $p$ over a number field of degree $d$. Then $Z\neq0$.
 \end{proposition}
 
 \begin{proof}
-The subgroups $H$, the maps $t$ and the numbers of multiplicity vectors are in the files \path{formal_immersion.json} in the repository. In several cases (for example at $p=71$ for $d\geq21$) the computation on the intermediate curve we first tried fails, and we work on $X_1(p)$ itself. If $Z=0$, then the image of $D$ on $X_H$ is equal to the rational cuspidal divisor with the same reduction by \Cref{lem:fi} b), which is impossible as $D$ has no cusps in its support.
+Suppose that $Z=0$, so that $\overline D=\overline C$ and $c=d$.
+
+Let $p\in\{41,47,59,71\}$. Then $J_1(p)(\Q)$ is finite (\Cref{lem:finite}), so the class $[D-C]$ is torsion, and as its reduction is $0$, it is $0$ by \Cref{lem:torsion} d). As $d$ is smaller than $\gon_\Q X_1(p)$, which is at least $22$, $29$, $29$ and $42$, respectively (\Cref{prop:gonality}), \Cref{lem:closed} gives $D=C$, which is impossible as $D$ has no cusps in its support.
+
+Let $p=101$, let $\sigma$ be a generator of $\Delta(101)$, and let $h=\sigma^{10}$, of order $5$. The strange characters modulo $101$ have order $10$, so they are trivial on $h$, and $(h-1)J_1(101)(\Q)$ is finite by \Cref{lem:finite}. As $hZ=Z$ and $d+c=2d\leq44<10200/120\leq\gon_\Q X_1(101)$ (\Cref{prop:gonality} a)), \Cref{lem:stab} gives $5\mid d$, so $d\in\{15,20\}$ by \Cref{table:local}. As $4d\leq80<\gon_\Q X_1(101)$, the last paragraph of the proof of \Cref{prop:subcover}, with $e=5$, shows that $50$ divides $2d$, which is a contradiction.
+
+Let $p=97$, let $\sigma$ be a generator of $\Delta(97)$, and let $h=\sigma^{12}$, of order $4$. The strange characters modulo $97$ have order $12$, so as before $(h-1)J_1(97)(\Q)$ is finite, and as $2d\leq44<9408/120\leq\gon_\Q X_1(97)$, \Cref{lem:stab} gives $4\mid d$, so $d\in\{16,20\}$.
+
+In the remaining cases, i.e.\ for $p\in\{37,43,61,67\}$ and for $(d,p)\in\{(16,97),(20,97)\}$, there are a subgroup $H\subseteq\Delta(p)$ and a tuple $t$ as above such that $f_{t,d}$ is a formal immersion at every sum of rational cusps of degree $d$ on $X_H$. The subgroups $H$, the maps $t$ and the numbers of multiplicity vectors are in the files \path{formal_immersion.json} in the repository, apart from $p=97$, where we \gitlink{degree20/check_fi.log}{compute} this for $d=20$ (see also \githubbare{degree20/fi_matrices_independent.json}), which covers $d=16$ by the remark after \Cref{lem:fi}. In several cases the computation on the intermediate curve we first tried fails, and we work on $X_1(p)$ itself. By \Cref{lem:fi} b), the image of $D$ on $X_H$ is equal to the rational cuspidal divisor with the same reduction, which is impossible as $D$ has no cusps in its support.
 \end{proof}
 
-The other cases are treated in \Cref{prop:53,prop:nonordinary,prop:cusps2}.
+The other cases are treated in \Cref{prop:53,prop:nonordinary}.
 
 \subsection{The Hecke obstruction}
 For $Z\neq0$ we use the following form of \cite[Lemma 8.6]{DKSS}.
@@ -94,7 +102,7 @@ Let $(d,p)$ be a pair from \Cref{table:local}, and let $D$ be the trace divisor 
 By \Cref{prop:cusps}, $Z\neq0$, apart from the cases listed in the table. For all the other possibilities for $Z$ given by the census, we \gitlink{degree22/full_sieve.py}{compute} that $\alpha A_3Z$ (or, in a few cases, $\alpha A_5Z$ or $\alpha A_7Z$) is not principal (\gitlink{degree22/pair_sieve.py}{pairs and triples}, \gitlink{degree20/mixed_sieve.py}{mixed supports}, \gitlink{degree22/generic113_mixed_sieve.py}{mixed supports at $113$ for $d=22$}), which contradicts \Cref{lem:hecke}. Each of these computations depends only on $Z$, so a computation made for one $d$ applies to all larger $d$ as well. For example, at $p=43$, if $Z$ is one of the three non-rational cusps, then up to sign and a diamond operator $(\dm 3-1)A_3Z$ is $2(2\dm3Z-\dm9Z-Z)$, and we \gitlink{degree13/cusp43.m}{compute} that this divisor is not principal, which excludes $Z=NC_7$ in all degrees.
 \end{proof}
 
-These computations involve a very large number of divisors, on curves of genus up to $477$. For example, for $d=22$ alone there are $59642$ new orbits under $\Delta(p)$ of ordinary closed points of degree $22$. Note that the test cannot succeed if $Z$ is the reduction of a divisor $D_1$ defined over $\Q$, for example of a point of smaller degree on $X_1(p)$ plus some rational cusps. In fact, some of the ordinary points in \Cref{table:exceptions} are reductions of points of degree $10$, $12$ and $14$ on $X_1(37)$, $X_1(41)$ and $X_1(43)$, and the others have a large stabilizer in $\Delta(p)$.
+These computations involve a very large number of divisors, on curves of genus up to $477$. For example, for $d=22$ alone there are $59642$ new orbits under $\Delta(p)$ of ordinary closed points of degree $22$. Note that the test cannot succeed if $Z$ is the reduction of a divisor $D_1$ defined over $\Q$, for example of a point of smaller degree on $X_1(p)$ plus some rational cusps. In fact, some of the ordinary points in \Cref{table:exceptions} are reductions of points of degree $d$ on $X_1(p)$ for $(d,p)\in\{(10,37),(14,41),(12,43),(14,43)\}$, and the others have a large stabilizer in $\Delta(p)$.
 
 \begin{table}[H]
 \centering
@@ -115,7 +123,6 @@ $79$ & $0$ & $11$--$22$\\
 $83$ & $0$ & $12$--$22$\\
 $89$ & sums of $SS_{22}$ and $NC_{11}$, including $0$ & $14$--$22$\\
 $97$ & $SS_{16}$ & $16$--$22$\\
-$101$ & $0$ & $20$--$22$\\
 $103$ & $0$ & $18$--$22$\\
 $107$ & $0$ & $20$--$22$\\
 $109$ & sums of $SS_9$, $SS_{12}$ and $NC_{18}$, including $0$ & $20$--$22$\\

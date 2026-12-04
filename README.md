@@ -68,7 +68,7 @@ only in the Dataverse deposit.
 | Section 4.3, comparison with Stoll's list of strange characters (`10^5 < p < 4·10^5`) | `stoll/check_stoll.py`, `stoll/check_stoll.log`, see [`notes/stoll_crosscheck_2026-11-05.md`](notes/stoll_crosscheck_2026-11-05.md) |
 | Props. 4.12, 4.13, Lemma 4.14, Prop. 4.15 (primes below `10^5`, Table 3) and the computations and inequalities of Section 6 that use no certificates | `gonality/verify_medium.py`, `gonality/verify_medium.log` |
 | Lemma 5.1 (`<2>` fixes the supersingular points and the non-rational cusps modulo 2) | no computation |
-| Prop. 5.2, 5.4 | `census_sources.m`, `full_sieve.py`, `pair_sieve.py`, `mixed_sieve.py`, `formal_immersion.json`, `support_coverage.json` in each folder; `degree22/generic113_mixed_sieve.py` |
+| Prop. 5.2 (`Z = 0`; formal immersions only at 37, 43, 61, 67 and at 97 in degree 20, the other levels by the finite Jacobian or a diamond operator), Prop. 5.4 | `census_sources.m`, `full_sieve.py`, `pair_sieve.py`, `mixed_sieve.py`, `formal_immersion.json`, `support_coverage.json` in each folder; `degree20/check_fi.log` and `degree20/fi_matrices_independent.json` (`N = 97`); `degree22/generic113_mixed_sieve.py` |
 | Prop. 6.1 (`p = 37`) | `audit11/stabilizers.m`, `audit11/decic37.m`, `audit11/decic37_jets.m` |
 | Prop. 6.2 (`p = 41`) | `degree15/lift41_charzero.m`, `degree15/known41_lifting.m` (the reductions of the known points) |
 | Prop. 6.3 (`p = 43`) | `degree16/lift43_14.m`, `degree16/known43_cot.m` |
@@ -76,8 +76,7 @@ only in the Dataverse deposit.
 | Prop. 6.5 (`p = 61`) | `degree15/quotient61/verify_reduction.m`, `degree21/relative61_ss20.m`, `degree21/relative61_o20.m` (that `SS_20` and `O_20` are pullbacks from `X_1(61)/<3>`) |
 | Lemma 6.6 (`p = 73`), Lemma 6.7 (`p = 89`, by Najman-Vukorepa, Section 9.4, and the Weil pairing), Prop. 6.8 (reductions without ordinary points at the primes `p >= 73` other than 97 and 101) | `gonality/verify_medium.py` |
 | Prop. 6.9 (`p = 97`) | no computation besides the inequalities in `gonality/verify_medium.py` |
-| Prop. 6.10 (`p = 101`, reductions supported on the rational cusps) | no computation besides the inequalities in `gonality/verify_medium.py` |
-| Prop. 6.11 (`p = 113`) | no computation besides the inequalities in `gonality/verify_medium.py` |
+| Prop. 6.10 (`p = 113`) | no computation besides the inequalities in `gonality/verify_medium.py` |
 
 ## Rerunning the computations
 
@@ -139,7 +138,8 @@ the formal immersions at known points `degree16/known41_lifting.m` (`d = 16`), t
 `degree12/krylov.cpp`); at 53, `degree17/relative53.m`, `degree20/relative53.m`, `degree19/full_cusps53.m` and
 `degree20/full_cusps53.m` (the degree-21 computations cover these degrees), and the formal immersions at the rational
 cusps at 53 for `d <= 18` and the parts with `q = 2, 5, 7` of `degree21/relative53.m` and `degree21/full_cusps53.m`;
-the formal immersions at the rational cusps at 73, 79, 83, 89, 107, 109 and 113 (`formal_immersion.json`), and the
+the formal immersions at the rational cusps at 41, 47, 59, 71, 73, 79, 83, 89, 101, 107, 109 and 113, and at 97 except
+in degree 20 (`formal_immersion.json`), and the
 Hecke obstruction and the other arguments for the reductions without ordinary points at 89 (`SS_22`, `NC_11`,
 `2NC_11`), and for `SS_12` at 109 and `SS_7` at 113; `degree18/quotient_quadratic.m` (73);
 `degree22/quotient89_cusps.m` (89); `degree09/P37/rational_isogeny_fibers.m` (37); the intersection matrices for
