@@ -19,7 +19,7 @@ $43$ & $SS_7$ ($3$), $SS_{14}$ & $NC_7$ ($3$)\\
 $53$ & $SS_{13}$ ($1$) & \\
 $61$ & $SS_{15}$ ($1$), $SS_{20}$ & \\
 $73$ & $SS_6$, $SS_{18}$ & $NC_9$\\
-$89$ & $SS_{22}$ ($15$) & $NC_{11}$ ($4$)\\
+$89$ & $SS_{22}$ & $NC_{11}$\\
 $97$ & $SS_{16}$ ($2$) & \\
 $109$ & $SS_9$ ($3$), $SS_{12}$ ($3$) & $NC_{18}$ ($3$)\\
 $113$ & $SS_7$ ($4$) & $NC_{14}$ ($4$)\\
@@ -46,7 +46,7 @@ For each $(d,p)$ we \gitlink{degree22/make_support_inventory.py}{enumerate} all 
 If $Z=0$, we use \Cref{lem:fi} b) on $X_1(p)$ or on an intermediate curve $X_H$, with $t=\alpha A_q$ for an element $\alpha$ of the Hecke algebra with $\alpha J_H(\Q)$ finite and a prime $q\neq p$ which is odd, or equal to $2$ if $\#H$ is odd (\Cref{lem:torsion} b)), or with a tuple of such maps, and we \gitlink{degree22/check_fi.py}{check} the criterion of \cite[Proposition 5.3]{DKSS} for all the multiplicity vectors $(d_k)$ of total degree $d$. Using the action of $\Delta(p)$ we may assume that $d_0=\max_kd_k$. When the number of vectors is too large, we instead compute all the linear relations modulo $2$ between the vectors of $q$-expansion coefficients and check that each of them involves more than $d$ coefficients in total (see \cite[Lemma 5.5]{DKSS}).
 
 \begin{proposition}\label{prop:cusps}
-Let $(d,p)$ be a pair in \Cref{table:local} with $p\notin\{53,73,103,109,113\}$, other than $p=101$ with $d\geq 20$. Then for a suitable subgroup $H\subseteq\Delta(p)$ and a suitable tuple $t$ as above, $f_{t,d}$ is a formal immersion at every sum of rational cusps of degree $d$ on $X_H$. In particular, if $D$ is the trace divisor of a point of order $p$ over a number field of degree $d$, then $Z\neq0$.
+Let $(d,p)$ be a pair in \Cref{table:local} with $p\leq71$ and $p\neq53$, with $p=97$, or with $p=101$ and $d\leq19$. Then for a suitable subgroup $H\subseteq\Delta(p)$ and a suitable tuple $t$ as above, $f_{t,d}$ is a formal immersion at every sum of rational cusps of degree $d$ on $X_H$. In particular, if $D$ is the trace divisor of a point of order $p$ over a number field of degree $d$, then $Z\neq0$.
 \end{proposition}
 
 \begin{proof}
@@ -111,16 +111,19 @@ $53$ & $0$, $SS_{13}$ & $9$--$21$\\
 $61$ & $SS_{15}$ & $15$--$19$, $21$, $22$\\
 $61$ & $SS_{20}$, $O_{20}$ & $21,22$\\
 $73$ & sums of $SS_6$, $SS_{18}$ and $NC_9$, including $0$ & $9$--$22$\\
-$89$ & $NC_{11}$, $2NC_{11}$, $SS_{22}$ & $14$--$22$\\
+$79$ & $0$ & $11$--$22$\\
+$83$ & $0$ & $12$--$22$\\
+$89$ & sums of $SS_{22}$ and $NC_{11}$, including $0$ & $14$--$22$\\
 $97$ & $SS_{16}$ & $16$--$22$\\
 $101$ & $0$ & $20$--$22$\\
 $103$ & $0$ & $18$--$22$\\
+$107$ & $0$ & $20$--$22$\\
 $109$ & sums of $SS_9$, $SS_{12}$ and $NC_{18}$, including $0$ & $20$--$22$\\
 $113$ & sums of $SS_7$ and $NC_{14}$, including $0$ & $22$\\
 $113$ & $O_8$, $2O_8$, $O_8+SS_7$, $O_8+NC_{14}$ & $22$\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The reductions $Z$ that are not excluded by \Cref{prop:cusps,prop:sieve} (at $73$, $109$ and $113$ we list all the reductions with no ordinary point in their support), and the degrees $d$ in which they have to be considered. Here $O_k$ denotes the exceptional ordinary closed points described in \Cref{sec:exceptions}, and $Z=0$ means that $\overline D$ is supported on the rational cusps.}
+\caption{The reductions $Z$ that are not excluded by \Cref{prop:cusps,prop:sieve} (at the primes $p\geq73$ other than $97$ and $101$ we list all the reductions with no ordinary point in their support), and the degrees $d$ in which they have to be considered. Here $O_k$ denotes the exceptional ordinary closed points described in \Cref{sec:exceptions}, and $Z=0$ means that $\overline D$ is supported on the rational cusps.}
 \label{table:exceptions}
 \end{table}

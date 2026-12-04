@@ -10,8 +10,8 @@ For every 9 <= d <= 22 and every prime p < 10^5 which is not in S(d) by Theorem 
   - or excluded by Proposition 4.13 (rank zero) or Proposition 4.15 ((12,97), (10,101), (16,193)),
   - or listed for d in Table 4 (the local method),
 and it checks the intersection matrices of Corollary 4.7 for d = 11, 12, the finite field computations of Lemma 4.14
-and Lemma 6.6, the point counts of Proposition 6.8, and the inequalities with the gonality bound used in Section 4.4
-and in Section 6.
+and Lemma 6.6, the orders in Lemma 6.7 and Proposition 6.8, and the inequalities with the gonality bound used in
+Section 4.4 and in Section 6.
 
 Standard library only:  python3 gonality/verify_medium.py   (from the root of the repository)
 """
@@ -182,25 +182,25 @@ assert all(21 - d >= 0 and (d - 13) + (21 - d) == 8 for d in range(13, 22)) and 
 # Lemma 6.6: Y = X_1(73)/<2> modulo 3
 assert traces(73, 9, 3) == set() and traces(73, 9, 9) == {0} and cusp_degree(73, 9, 3) == 2
 assert order(3, 73) == 6 and pow(9, 9, 73) in (1, 72) and gon(73, 9) > 4 and 2 * 9 < (73 - 1) // 3
-# Proposition 6.8: Y = X_1(89)/<2>, the Hecke obstruction at the images of the non-rational cusps
-assert cusp_degree(89, 11, 2) == 1 and cusp_degree(89, 11, 3) == 4 and (89 * 89 - 1) // 24 == 330
-worst = 0
-for U in ([1, 0, 0, 0], [2, 0, 0, 0], [1, 1, 0, 0], [1, 0, 1, 0]):       # degree 1 or 2, up to rotation
-    W = [-2 * (U[i] - 2 * U[i - 1] + U[i - 2]) for i in range(4)]         # -2 (g-1)^2 U
-    assert sum(W) == 0 and any(W)
-    worst = max(worst, sum(w for w in W if w > 0))
-assert worst == 8 and 4 + 3 * worst < 330 // 11 + 8
+# Lemma 6.7: Y = X_1(89)/<2>; U = preimage of <2> in F_89^x has order 22 and index 4, lifts of quadratic points
+# of Y have degree <= 22 < (89 - 1)/3
+assert order(2, 89) == 11 and len({pow(2, k, 89) * s % 89 for k in range(11) for s in (1, 88)}) == 22
+assert 88 // 22 == 4 and 3 * 22 < 89 - 1 and 89 not in MAZUR
 assert math.ceil(gon(61)) == 31 and all(2 * d - 15 < 31 for d in (16, 17, 18, 19, 21, 22))   # Prop 6.5
 assert 22 + 2 < 31 and 30 < 31                                                               # Prop 6.5
-for p, ds, o in ((73, range(9, 23), 9), (109, (20, 21, 22), 18), (113, (22,), 14)):            # Prop 6.7
-    assert list(ds) == [d for d in TABLE4 if p in TABLE4[d]]
-    assert p not in STR and order(2, p) == o and 2 * max(ds) < gon(p) and 3 * max(ds) < p - 1
-    assert [d for d in ds if d % o == 0] == ([9, 18] if p == 73 else [])
-assert all(2 * d - 11 < gon(89) for d in range(14, 23)) and gon(89, 11) > 4                 # Prop 6.8
+# Proposition 6.8: <2> at the primes p >= 73 of Table 4 other than 97 and 101
+ORD2 = {73: 9, 79: 39, 83: 41, 89: 11, 103: 51, 107: 53, 109: 18, 113: 14}
+assert sorted({p for v in TABLE4.values() for p in v if p >= 73} - {97, 101}) == sorted(ORD2)
+assert {97, 101} <= set(STR) and not set(ORD2) & set(STR)
+hits = []
+for p, o in ORD2.items():
+    ds = [d for d in TABLE4 if p in TABLE4[d]]
+    assert order(2, p) == o and 2 * max(ds) < gon(p) and 3 * max(ds) < p - 1
+    hits += [(d, p) for d in ds if d % o == 0]
+assert hits == [(9, 73), (18, 73), (22, 89)]
 assert all(2 * (2 * d - 16) < gon(97) for d in range(16, 23)) and all(2 * d % 24 for d in range(16, 23))   # Prop 6.9
 assert order(5, 97) == 48 and order(pow(5, 2, 97), 97) == 24 and 22 < (97 - 1) // 3          # Prop 6.9
-assert 2 * 22 < gon(101) and 4 * 20 < gon(101) and 50 > 2 * 20                               # Prop 6.10 at 101
-assert all(2 * d < gon(103) for d in range(18, 23))                                          # Prop 6.10 at 103
+assert 2 * 22 < gon(101) and 4 * 20 < gon(101) and 50 > 2 * 20                               # Prop 6.10 (101)
 assert all(2 * (44 - e) < gon(113) for e in (8, 15, 16, 22)) and order(40, 113) == 8           # Prop 6.11
 print("Primes p < 10^5, 9 <= d <= 22:", counts)
 print("Cases c) of Proposition 4.8:", sorted(exceptions))

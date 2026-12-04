@@ -74,10 +74,9 @@ only in the Dataverse deposit.
 | Prop. 6.3 (`p = 43`) | `degree16/lift43_14.m`, `degree16/known43_cot.m` |
 | Prop. 6.4 (`p = 53`, `Z = 0` or `SS_13`, `9 <= d <= 21`) | `degree21/verify53_q3.py` (rebuilds `t = (<10>-1)A_3` from the `q`-expansions in `degree21/full53/units_data.m` and checks all the profiles with it); the original computations `degree21/relative53.m` and `degree21/full_cusps53.m`, with `q = 2, 3, 5, 7`, checked in `degree21/verify_intrinsic.py` and `degree21/verify_profile_spaces.py` |
 | Prop. 6.5 (`p = 61`) | `degree15/quotient61/verify_reduction.m`, `degree21/relative61_ss20.m`, `degree21/relative61_o20.m` (that `SS_20` and `O_20` are pullbacks from `X_1(61)/<3>`) |
-| Lemma 6.6 (`p = 73`), Prop. 6.7 (`p = 73, 109, 113`, reductions without ordinary points) | `gonality/verify_medium.py` |
-| Prop. 6.8 (`p = 89`) | `gonality/verify_medium.py` |
+| Lemma 6.6 (`p = 73`), Lemma 6.7 (`p = 89`, by Najman-Vukorepa, Section 9.4, and the Weil pairing), Prop. 6.8 (reductions without ordinary points at the primes `p >= 73` other than 97 and 101) | `gonality/verify_medium.py` |
 | Prop. 6.9 (`p = 97`) | no computation besides the inequalities in `gonality/verify_medium.py` |
-| Prop. 6.10 (`p = 101, 103`, reductions supported on the rational cusps) | no computation besides the inequalities in `gonality/verify_medium.py` |
+| Prop. 6.10 (`p = 101`, reductions supported on the rational cusps) | no computation besides the inequalities in `gonality/verify_medium.py` |
 | Prop. 6.11 (`p = 113`) | no computation besides the inequalities in `gonality/verify_medium.py` |
 
 ## Rerunning the computations
@@ -140,8 +139,9 @@ the formal immersions at known points `degree16/known41_lifting.m` (`d = 16`), t
 `degree12/krylov.cpp`); at 53, `degree17/relative53.m`, `degree20/relative53.m`, `degree19/full_cusps53.m` and
 `degree20/full_cusps53.m` (the degree-21 computations cover these degrees), and the formal immersions at the rational
 cusps at 53 for `d <= 18` and the parts with `q = 2, 5, 7` of `degree21/relative53.m` and `degree21/full_cusps53.m`;
-the formal immersions at the rational cusps at 73, 109 and 113 (`formal_immersion.json`), and the Hecke obstruction
-for `SS_12` at 109 and `SS_7` at 113; `degree18/quotient_quadratic.m` (73);
+the formal immersions at the rational cusps at 73, 79, 83, 89, 107, 109 and 113 (`formal_immersion.json`), and the
+Hecke obstruction and the other arguments for the reductions without ordinary points at 89 (`SS_22`, `NC_11`,
+`2NC_11`), and for `SS_12` at 109 and `SS_7` at 113; `degree18/quotient_quadratic.m` (73);
 `degree22/quotient89_cusps.m` (89); `degree09/P37/rational_isogeny_fibers.m` (37); the intersection matrices for
 `M = 181` (`degree17/`, `degree18/`, `degree19/` `dyadic_jets.json`).
 The changes made after the review of 3 November 2026 are listed in
