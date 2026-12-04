@@ -1,6 +1,6 @@
 \section{Reduction to finitely many primes}\label{sec:global}
 
-In this section we show that for each $9\leq d\leq 22$ it is enough to rule out the primes in \Cref{table:local} below. We put $\kappa=960$, so that \Cref{prop:gonality} a) says that $\gon_\Q X_1(p)\geq 8(p^2-1)/\kappa$.
+In this section we show that for each $9\leq d\leq 22$ it is enough to rule out the primes in \Cref{table:local} below. We put $\kappa=720$, so that \Cref{prop:gonality} a) says that $\gon_\Q X_1(p)\geq 6(p^2-1)/\kappa$.
 
 \subsection{Oesterl\'e's bound and a version at the prime \texorpdfstring{$2$}{2}}\label{sec:dyadic}
 Let $\T\subseteq\operatorname{End}J_0(p)$ be the Hecke algebra generated over $\Z$ by the Hecke operators $T_n$, let $e\in H_1(X_0(p),\Q)$ be the winding element, i.e.\ the class of the path from $0$ to $i\infty$, let $I=\Ann_\T(e)$, and let
@@ -116,7 +116,7 @@ $22$ & $2$ & $229$ & $20152$ & $2099200$ & $1488$\\
 \end{table}
 
 \subsection{The results of Derickx and Stoll}
-We will use the following two results of Derickx and Stoll, which we state in our notation (see \Cref{lem:torsion}). For $d\geq 1$, let $S_{new}(d)$ be the set of primes $p$ such that $X_1(p)$ has a non-cuspidal closed point of degree $d$, so that $S(d)=\bigcup_{d'\mid d}S_{new}(d')$. Derickx and Stoll state the first result with $2^{19}/325$ in place of $\kappa$. Their proof shows that one of b) and c) holds whenever $8d<\gon_\Q X_1(p)$ (by \cite[Corollary 7.3]{DSt}, in which one can always take $n\leq 8$), and then uses the gonality bound of \cite[Theorem 3.3]{DSt}. With \Cref{prop:gonality} a) in its place, the same proof gives the statement below.
+We will use the following two results of Derickx and Stoll, which we state in our notation (see \Cref{lem:torsion}). For $d\geq 1$, let $S_{new}(d)$ be the set of primes $p$ such that $X_1(p)$ has a non-cuspidal closed point of degree $d$, so that $S(d)=\bigcup_{d'\mid d}S_{new}(d')$. Derickx and Stoll state the first result with $2^{19}/325$ in place of $\kappa$. Their proof shows that one of b) and c) holds whenever $nd<\gon_\Q X_1(p)$, where $n$ is as in the second result for a generator $a$ of the subgroup of $\Delta(p)$ on which all the strange characters are trivial, with $\ell=2$ if its assumption on the $2$-primary part holds (see \cite[Corollary 7.3]{DSt}). They then use $n\leq 8$ and the gonality bound of \cite[Theorem 3.3]{DSt}. By \Cref{lem:torsion} b) we can always take $\ell=2$, so that $n\leq 6$, and with \Cref{prop:gonality} a) the same proof gives the statement below.
 
 \begin{proposition}[{\cite[Corollary 7.5 and its proof]{DSt}}]\label{prop:DS75}
 Let $d\geq1$ and $p\in S_{new}(d)$. Then one of the following holds:
@@ -131,7 +131,7 @@ Let $d\geq1$ and $p\in S_{new}(d)$. Then one of the following holds:
 Let $a\in\Delta(p)$ and $\ell\in\{2,3\}$, and put $n=2\ell+1$ if $a\in\{\ell,\ell^{-1}\}$ and $n=2\ell+2$ otherwise. Suppose that $(\dm a-1)J_1(p)(\Q)$ is finite and, if $\ell=2$, that its $2$-primary part is killed by $A_2$. Let $D$ be an effective divisor of degree $d$ on $X_1(p)$, defined over $\Q$, with no cusps in its support. If $nd<\gon_\Q X_1(p)$, then $\dm aD=D$. The same holds with $X_1(p)$ replaced by $X_H$ for a subgroup $H\subseteq\Delta(p)$ and $a\in\Delta(p)/H$.
 \end{proposition}
 
-By \Cref{lem:torsion} b) the assumption for $\ell=2$ holds if $p\leq 157$, and we will use $\ell=2$ only for such $p$.
+By \Cref{lem:torsion} b) the assumption for $\ell=2$ holds on $X_1(p)$, and on $X_H$ if $\#H$ is odd.
 
 \subsection{Primes above \texorpdfstring{$10^5$}{100000}}\label{sec:large}
 
@@ -168,13 +168,13 @@ Michael Stoll has sent us the list of the strange characters modulo all primes $
 \subsection{Primes below \texorpdfstring{$10^5$}{100000}}\label{sec:medium}
 
 \begin{proposition}\label{prop:medium}
-Let $9\leq d\leq 22$, and let $p<10^5$ be a prime which is neither one of the primes listed for $d$ in \Cref{thm:main} nor one of the primes listed for $d$ in \Cref{table:local}, and such that $(d,p)\neq(16,193)$. Then $p\notin S(d)$.
+Let $9\leq d\leq 22$, and let $p<10^5$ be a prime which is neither one of the primes listed for $d$ in \Cref{thm:main} nor one of the primes listed for $d$ in \Cref{table:local}. Suppose that $(d,p)$ is none of $(16,193)$, $(12,97)$, $(10,101)$, $(9,47)$, $(9,59)$ and $(d,71)$ with $9\leq d\leq 13$. Then $p\notin S(d)$.
 \end{proposition}
 
 \begin{proof}
-Let $p\in S_{new}(d')$ for some $d'\mid d$. If $p^2>\kappa d+1$, then by \Cref{prop:DS75} and \cite[Table 2]{DSt}, and as $(d,p)$ is neither $(16,193)$ nor $(10,101)$, which is in \Cref{table:local}, $p$ is one of $181$ (for $d=15$), $409$ and $1021$ (for $d=17$). We \gitlink{gonality/verify_medium.py}{check} this for all $p<10^5$, using that the possible exceptions b) of \Cref{prop:DS75} are in $S(d)$. For these three primes we have $(p-1)/(2\str(p))=d$, so \Cref{prop:DS75} c) gives a non-cuspidal rational point on $X_0(p)$, which does not exist by Mazur's theorem \cite[Theorem 1]{mazur78}.
+Let $p\in S_{new}(d')$ for some $d'\mid d$. If $p^2>\kappa d+1$, then by \Cref{prop:DS75} and \cite[Table 2]{DSt}, and as $(d,p)$ is none of $(16,193)$, $(12,97)$ and $(10,101)$, $p$ is one of $181$ (for $d=15$), $409$ and $1021$ (for $d=17$). We \gitlink{gonality/verify_medium.py}{check} this for all $p<10^5$, using that the possible exceptions b) of \Cref{prop:DS75} are in $S(d)$. For these three primes we have $(p-1)/(2\str(p))=d$, so \Cref{prop:DS75} c) gives a non-cuspidal rational point on $X_0(p)$, which does not exist by Mazur's theorem \cite[Theorem 1]{mazur78}.
 
-The remaining primes satisfy $p^2\leq \kappa d+1$, so they are either in \Cref{table:local} or in \Cref{table:medium} (we \gitlink{gonality/verify_medium.py}{check} this as well). For $(p,a,\ell,n)$ and $d$ as in \Cref{table:medium}, the assumptions of \Cref{prop:DS41} hold: $(\dm a-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite} (the only strange $p$ in the table are $97$ and $101$, and $\dm a$ is trivial on their strange characters, which have orders $12$ and $10$), $\gon_\Q X_1(p)\geq(p^2-1)/120>nd\geq nd'$ by \Cref{prop:gonality} a), and the $2$-primary assumption holds by \Cref{lem:torsion} b), as $p\leq 157$. Hence the trace divisor $D$ of degree $d'$ is invariant under $\dm a$. As $p>67$, \Cref{lem:orbits} shows that the orbits of $\dm a$ on its support have length $\ord(a)$, which is listed in \Cref{table:medium}. It does not divide $d'$, except when $(d',p)$ is one of $(11,89)$, $(14,113)$ and $(18,109)$, where $\ord(a)=d'$. In these three cases $D$ is a single orbit of $\dm a$, so its image on $X_0(p)$ is a non-cuspidal rational point, which does not exist \cite[Theorem 1]{mazur78}.
+The remaining primes satisfy $p^2\leq \kappa d+1$, so they are in \Cref{table:local} or in \Cref{table:medium}, or $(d,p)$ is one of the pairs $(9,47)$, $(9,59)$ and $(d,71)$ excluded in the statement (we \gitlink{gonality/verify_medium.py}{check} this as well). For $(p,a,\ell,n)$ and $d$ as in \Cref{table:medium}, the assumptions of \Cref{prop:DS41} hold: $(\dm a-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite}, as none of the primes in the table is strange, $\gon_\Q X_1(p)\geq(p^2-1)/120>nd\geq nd'$ by \Cref{prop:gonality} a), and the $2$-primary assumption holds by \Cref{lem:torsion} b). Hence the trace divisor $D$ of degree $d'$ is invariant under $\dm a$. As $p>67$, \Cref{lem:orbits} shows that the orbits of $\dm a$ on its support have length $\ord(a)$, which is listed in \Cref{table:medium}. It does not divide $d'$, except when $(d',p)$ is $(11,89)$ or $(18,109)$, where $\ord(a)=d'$. In these two cases $D$ is a single orbit of $\dm a$, so its image on $X_0(p)$ is a non-cuspidal rational point, which does not exist \cite[Theorem 1]{mazur78}.
 \end{proof}
 
 \begin{table}[H]
@@ -184,24 +184,26 @@ The remaining primes satisfy $p^2\leq \kappa d+1$, so they are either in \Cref{t
 $p$ & $a$ & $\ell$ & $n$ & $d$ & $\ord(a)$\\
 \midrule
 $79$ & $2$ & $2$ & $5$ & $9,10$ & $39$\\
-$83$ & $2$ & $2$ & $5$ & $9$--$11$ & $41$\\
-$89$ & $2$ & $2$ & $5$ & $9$--$13$ & $11$\\
-$97$ & $33$ & $2$ & $6$ & $10,11,13$ & $4$\\
-$101$ & $6$ & $2$ & $6$ & $11$--$14$ & $5$\\
-$103$ & $2$ & $2$ & $5$ & $12$--$17$ & $51$\\
-$107$ & $2$ & $2$ & $5$ & $12$--$19$ & $53$\\
-$109$ & $2$ & $2$ & $5$ & $13$--$19$ & $18$\\
-$113$ & $2$ & $2$ & $5$ & $14$--$21$ & $14$\\
-$127$ & $3$ & $2$ & $6$ & $17$--$22$ & $63$\\
-$131$ & $2$ & $2$ & $5$ & $18$--$22$ & $65$\\
-$137$ & $2$ & $2$ & $5$ & $20$--$22$ & $34$\\
-$139$ & $2$ & $2$ & $5$ & $21,22$ & $69$\\
+$83$ & $2$ & $2$ & $5$ & $10,11$ & $41$\\
+$89$ & $2$ & $2$ & $5$ & $11$--$13$ & $11$\\
+$103$ & $2$ & $2$ & $5$ & $15$--$17$ & $51$\\
+$107$ & $2$ & $2$ & $5$ & $16$--$19$ & $53$\\
+$109$ & $2$ & $2$ & $5$ & $17$--$19$ & $18$\\
+$113$ & $2$ & $2$ & $5$ & $18$--$21$ & $14$\\
 \bottomrule
 \end{tabular}
 \medskip
 \caption{The applications of \Cref{prop:DS41}. Here $\ord(a)$ is the order of $a$ in $\Delta(p)$.}
 \label{table:medium}
 \end{table}
+
+\begin{proposition}\label{prop:rankzero}
+Let $p\in\{41,47,59,71\}$, and let $d\geq1$ be such that $3d<\gon_\Q X_1(p)$. Then $p\notin S(d)$. In particular $47\notin S(9)$, $59\notin S(9)$, and $71\notin S(d)$ for $9\leq d\leq 13$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ be the trace divisor of a point of order $p$ over a number field of degree $d$. As $J_1(p)(\Q)$ is finite (\Cref{lem:finite}), the class $[D-dc_0]$ is torsion, so it is killed by $A_2$ (\Cref{lem:torsion} b)), and $A_2c_0=0$ (\Cref{lem:torsion} c)). Hence $A_2D$ is principal, i.e.\ $T_2D\sim D+2\dm2D$. These are effective divisors of degree $3d$ defined over $\Q$, so $T_2D=D+2\dm2D$ by \Cref{lem:closed}, i.e.\ $A_2D=0$ as a divisor. By \cite[Proposition 2.2]{DSt} (with $h_1=x$ and $h_2=1+2\dm2$), $D$ is supported on the cusps, which is a contradiction. The last statement follows from $\gon_\Q X_1(47)=29$ (\Cref{prop:gonality} b)) and from $\gon_\Q X_1(59)\geq 29$ and $\gon_\Q X_1(71)\geq 42$ (\Cref{prop:gonality} a)).
+\end{proof}
 
 \begin{proposition}\label{prop:193}
 We have $193\notin S(16)$.
@@ -211,17 +213,35 @@ We have $193\notin S(16)$.
 Suppose the opposite. As $193\notin S(d')$ for $d'\leq 8$, we have $193\in S_{new}(16)$. As $\str(193)=12$ \cite[Table 2]{DSt}, \Cref{prop:DS75} shows that the image of the point on $X_{H_8}$, where $H_8\subseteq\Delta(193)$ is the subgroup of order $8$, is a non-cuspidal point of degree $2$. Let $H_{16}\supseteq H_8$ be the subgroup of order $16$, let $Y=X_{H_{16}}$, and let $y$ be the image of the point on $Y$, a non-cuspidal point of degree at most $2$. The characters modulo $193$ which are trivial on $H_{16}$ have order dividing $6$, while the strange characters have order $12$, so $(\dm a-1)J_Y(\Q)$ is finite for every $a\in\Delta(193)/H_{16}$ by \Cref{lem:finite}. Let $a$ be a generator of $\Delta(193)/H_{16}$, which has order $6$. By \Cref{prop:gonality} a) we have $\gon_\Q Y\geq(193^2-1)/1920>19>8\cdot2$, so \Cref{prop:DS41} on $Y$ with $\ell=3$, for which $n\leq 8$, shows that $y$ is invariant under $\dm a$. If $g\in\Delta(193)$ fixes a geometric point of $y$, then $gx=hx$ for a point $x$ of $X_1(193)$ above it and some $h\in H_{16}$, and as $x$ has degree $16<(193-1)/3$, \Cref{lem:CM} shows that $g=h$. So $\Delta(193)/H_{16}$ acts freely on the geometric points of $y$, its orbits have length $6>2$, and this is a contradiction.
 \end{proof}
 
+\begin{lemma}\label{lem:subcover}
+Let $(p,h,r)$ be $(97,4,3)$ or $(101,5,2)$, and let $H\subseteq\Delta(p)$ be the subgroup of order $h$. Then $X_H$ modulo $2$ has no non-cuspidal closed points of degree at most $r$, and its cusps which are not reductions of rational cusps have degree greater than $r$.
+\end{lemma}
+
+\begin{proof}
+Let $\widetilde H$ be the preimage of $H$ in $(\torz p)^\times$, let $q=2^j$ with $j\leq r$, and suppose that a non-cuspidal point of $X_H$ modulo $2$ is defined over $\F_q$. It is the image of a pair $(E,P)$, and as $j(E)\in\F_q$ we can take $E$ to be defined over $\F_q$. Let $F$ be the $q$-power Frobenius endomorphism of $E$. As the point is defined over $\F_q$, the pair $(E,F(P))$ is isomorphic to $(E,bP)$ for some $b\in\widetilde H$, so there is an automorphism $\varepsilon$ of $E$ with $\varepsilon F(P)=bP$. The endomorphism $\varepsilon F$ has degree $q$, so it satisfies $(\varepsilon F)^2-t\varepsilon F+q=0$ for an integer $t$ with $t^2\leq 4q$, and applying this to $P$ gives $b^2-tb+q\equiv0\pmod p$. We \gitlink{gonality/verify_medium.py}{check} that there are no such $b\in\widetilde H$ and $t$. The non-rational cusps of $X_1(p)$ form one orbit of $\Delta(p)$, on which the Frobenius at $2$ acts as $\dm2^{\pm1}$, so their images on $X_H$ reduce to closed points of degree equal to the order of $2$ in $(\torz p)^\times/\widetilde H$, which is $6$ for $p=97$ and $10$ for $p=101$.
+\end{proof}
+
+\begin{proposition}\label{prop:subcover}
+We have $97\notin S(12)$ and $101\notin S(10)$.
+\end{proposition}
+
+\begin{proof}
+Let $(d,p,h,a,e)$ be $(12,97,4,33,6)$ or $(10,101,5,6,5)$, let $H\subseteq\Delta(p)$ be the subgroup of order $h$, and let $\pi:X_1(p)\to X_H$ be the quotient map. Suppose that $p\in S(d)$. As $p\notin S(d')$ for $d'\leq 8$, the trace divisor $D$ of a point of order $p$ over a number field of degree $d$ is a closed point of degree $d$. The element $\dm a$ generates $H$, and the strange characters modulo $p$, which have order $2e$, are trivial on $H$, so $(\dm a-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite}. As $\gon_\Q X_1(p)\geq(p^2-1)/120>6d$, \Cref{prop:DS41} with $\ell=2$ shows that $D$ is invariant under $\dm a$, and as $d<(p-1)/3$, $D=\pi^*D'$ for a closed point $D'$ of degree $d/h$ on $X_H$ (\Cref{lem:orbits}). By \Cref{lem:subcover}, the reduction of $D'$ is supported on the reductions of the rational cusps of $X_H$, so $\overline D$ is supported on the rational cusps of $X_1(p)_{\F_2}$, i.e.\ $Z=0$ and $c=d$.
+
+Let $\sigma$ be a generator of $\Delta(p)$, let $u=\sigma^e$, and let $\alpha=(\sigma-1)(1+u)$. For the strange characters $\chi$ we have $\chi(u)=-1$, so $\alpha$ kills the trivial and the strange characters, and $\alpha J_1(p)(\Q)$ is finite by \Cref{lem:finite}. As $D-C$ has degree $0$, the class $[\alpha(D-C)]$ lies in $\alpha J_1(p)(\Q)$, so it is torsion, and its reduction is $\alpha(C'-C')=0$. Hence $[\alpha(D-C)]=0$ by \Cref{lem:torsion} d), i.e.\ $\sigma(D+uD)+C+uC\sim D+uD+\sigma(C+uC)$. These are effective divisors of degree $4d<\gon_\Q X_1(p)$, so they are equal by \Cref{lem:closed}, and as $D$ has no cusps in its support, $\sigma(D+uD)=D+uD$. As $d<(p-1)/3$, $\Delta(p)$ acts freely on the support of $D+uD$ by \Cref{lem:CM}, so this support is a union of orbits of length $(p-1)/2>2d$, which is a contradiction.
+\end{proof}
+
 \begin{table}[H]
 \centering
 \begin{tabular}{rl}
 \toprule
 $d$ & primes $p$ treated in \Cref{sec:local,sec:exceptions}\\
 \midrule
-$9$ & $37,41,43,47,53,\dots,73$\\
-$10$ & $41,43,47,53,\dots,73,101$\\
-$11$ & $37,41,43,47,53,\dots,79$\\
-$12$ & $41,47,53,\dots,83,97$\\
-$13$ & $41,43,47,53,\dots,83$\\
+$9$ & $37,41,43,53,61,67,73$\\
+$10$ & $41,43,47,53,59,61,67,73$\\
+$11$ & $37,41,43,47,53,59,61,67,73,79$\\
+$12$ & $41,47,53,59,61,67,73,79,83$\\
+$13$ & $41,43,47,53,59,61,67,73,79,83$\\
 $14$ & $47,53,\dots,97$\\
 $15$ & $41,47,53,\dots,101$\\
 $16$ & $41,43,47,53,\dots,101$\\
@@ -234,6 +254,6 @@ $22$ & $59,61,71,73,\dots,113$\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The primes that remain after \Cref{prop:large,prop:medium,prop:193}. Here $a,\dots,b$ denotes all the primes from $a$ to $b$.}
+\caption{The primes that remain after \Cref{prop:large,prop:medium,prop:rankzero,prop:193,prop:subcover}. Here $a,\dots,b$ denotes all the primes from $a$ to $b$.}
 \label{table:local}
 \end{table}
