@@ -1,0 +1,4 @@
+the q = 3 block of relative53_data.m equals (<10>-1)A_3 rebuilt from the q-expansions
+SS_13 + C_8: all 26 profiles PASS with t = (<10>-1)A_3 (1 s)
+C_21: all 78626 profiles PASS with t = (<10>-1)A_3 (12 s)
+PROP_6_4_Q3_PASS

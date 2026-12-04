@@ -176,8 +176,9 @@ assert all(2 ** f + 1 <= 4225 for f in range(1, 12))                       # tor
 v5 = lambda n: next(k for k in range(60) if n % 5 ** (k + 1))
 assert all(v5(j) == 0 and v5(j - 1728) == 1 for j in (-7 * 11 ** 3, -7 * 137 ** 3 * 2083 ** 3))   # Prop 6.1 (37)
 assert GON_VARIVODA[41] > 16 and 13 + 1 < 24 and 16 + 4 < 24                                 # Props 6.2, 6.3
-assert all(21 - d >= 0 and (d - 13) + (21 - d) == 8 for d in range(13, 22))                     # Prop 6.4
-assert all(21 - d >= 0 and d - 13 >= 6 for d in range(19, 22)) and 21 < 2 * 13                # Prop 6.10
+assert [d for d in TABLE4 if 53 in TABLE4[d]] == list(range(9, 22))
+assert order(10, 53) == 13 and 10 in [pow(4, k, 53) for k in range(26)] + [53 - pow(4, k, 53) for k in range(26)]
+assert all(21 - d >= 0 and (d - 13) + (21 - d) == 8 for d in range(13, 22)) and 21 < 2 * 13 == 21 + 5   # Prop 6.4
 # Lemma 6.6: Y = X_1(73)/<2> modulo 3
 assert traces(73, 9, 3) == set() and traces(73, 9, 9) == {0} and cusp_degree(73, 9, 3) == 2
 assert order(3, 73) == 6 and pow(9, 9, 73) in (1, 72) and gon(73, 9) > 4 and 2 * 9 < (73 - 1) // 3
@@ -191,14 +192,16 @@ for U in ([1, 0, 0, 0], [2, 0, 0, 0], [1, 1, 0, 0], [1, 0, 1, 0]):       # degre
 assert worst == 8 and 4 + 3 * worst < 330 // 11 + 8
 assert math.ceil(gon(61)) == 31 and all(2 * d - 15 < 31 for d in (16, 17, 18, 19, 21, 22))   # Prop 6.5
 assert 22 + 2 < 31 and 30 < 31                                                               # Prop 6.5
-assert all(2 * d - e < gon(73) for d in range(9, 23) for e in (6, 9, 12, 15, 18, 21) if e <= d)   # Prop 6.7
+for p, ds, o in ((73, range(9, 23), 9), (109, (20, 21, 22), 18), (113, (22,), 14)):            # Prop 6.7
+    assert list(ds) == [d for d in TABLE4 if p in TABLE4[d]]
+    assert p not in STR and order(2, p) == o and 2 * max(ds) < gon(p) and 3 * max(ds) < p - 1
+    assert [d for d in ds if d % o == 0] == ([9, 18] if p == 73 else [])
 assert all(2 * d - 11 < gon(89) for d in range(14, 23)) and gon(89, 11) > 4                 # Prop 6.8
 assert all(2 * (2 * d - 16) < gon(97) for d in range(16, 23)) and all(2 * d % 24 for d in range(16, 23))   # Prop 6.9
 assert order(5, 97) == 48 and order(pow(5, 2, 97), 97) == 24 and 22 < (97 - 1) // 3          # Prop 6.9
 assert 2 * 22 < gon(101) and 4 * 20 < gon(101) and 50 > 2 * 20                               # Prop 6.10 at 101
 assert all(2 * d < gon(103) for d in range(18, 23))                                          # Prop 6.10 at 103
-assert all(2 * d - e < gon(109) for d in (20, 21, 22) for e in (9, 18, 21) if e <= d)        # Prop 6.11
-assert all(2 * (44 - e) < gon(113) for e in (8, 14, 15, 16, 21))                             # Prop 6.12
+assert all(2 * (44 - e) < gon(113) for e in (8, 15, 16, 22)) and order(40, 113) == 8           # Prop 6.11
 print("Primes p < 10^5, 9 <= d <= 22:", counts)
 print("Cases c) of Proposition 4.8:", sorted(exceptions))
 print("Single orbits (Mazur) in Table 3:", sorted(SINGLE_ORBIT))

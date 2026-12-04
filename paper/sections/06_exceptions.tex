@@ -1,6 +1,6 @@
 \section{The remaining reductions}\label{sec:exceptions}
 
-For the pairs $(d,p)$ of \Cref{table:local}, \Cref{prop:sieve} shows that the reduction $Z$ of a trace divisor is one of the divisors in \Cref{table:exceptions}, and the propositions of this section exclude them. Most of the cases are dealt with by \Cref{lem:stab}, in which case we give the element $h$ and the relevant inequality for the gonality, which always comes from \Cref{prop:gonality}. All the statements that $h$ fixes a closed point of $X_1(p)_{\F_2}$ are \gitlink{degree19/stabilizers.m}{checked} on the elliptic curves representing these points.
+For the pairs $(d,p)$ of \Cref{table:local}, \Cref{prop:sieve} shows that the reduction $Z$ of a trace divisor is one of the divisors in \Cref{table:exceptions}, and the propositions of this section exclude them. Most of the cases are dealt with by \Cref{lem:stab}, in which case we give the element $h$ and the relevant inequality for the gonality, which always comes from \Cref{prop:gonality}. All the statements that $h$ fixes a closed point of $X_1(p)_{\F_2}$, apart from those that follow from \Cref{lem:frob2}, are \gitlink{degree19/stabilizers.m}{checked} on the elliptic curves representing these points.
 
 \subsection{The prime \texorpdfstring{$37$}{37}}
 
@@ -41,13 +41,15 @@ It remains to deal with $d=16$ and $Z=O_{14}$. The $21$ closed points $O_{14}$ a
 \subsection{The primes \texorpdfstring{$53$}{53} and \texorpdfstring{$61$}{61}}
 
 \begin{proposition}\label{prop:53}
-Let $13\leq d\leq 21$, and let $D$ be the trace divisor of a point of order $53$ over a number field of degree $d$. Then $Z\neq SS_{13}$.
+Let $9\leq d\leq 21$, and let $D$ be the trace divisor of a point of order $53$ over a number field of degree $d$. Then $Z\notin\{0,SS_{13}\}$.
 \end{proposition}
 
 \begin{proof}
-There is a unique supersingular closed point $SS_{13}$ of degree $13$, and $h=\dm4$, of order $13$, acts simply transitively on its geometric points. Suppose that $Z=SS_{13}$, so $c=d-13$. Let $\pi:X_1(53)\to Y=X_1(53)/\dm4$ be the quotient map, let $h'=\dm{10}=h^{11}$, which also generates $\dm4$, and let $t=((h'-1)A_q)_{q\in\{2,3,5,7\}}$. As $53$ is not strange, $(h'-1)J_1(53)(\Q)$ is finite, so $t$ kills $J_1(53)(\Q)$ (\Cref{lem:torsion} b)), and $t$ also kills $\pi^*J_Y$.
+Let $h=\dm{10}$, of order $13$, let $\pi:X_1(53)\to Y=X_1(53)/\dm h$ be the quotient map, and let $t=(h-1)A_3$. As $53$ is not strange, $(h-1)J_1(53)(\Q)$ is finite, so $t$ kills $J_1(53)(\Q)$ (\Cref{lem:torsion} b)), and $t$ also kills $\pi^*J_Y$. There is a unique supersingular closed point $SS_{13}$ of degree $13$, and $\dm h$ acts simply transitively on its geometric points, so $SS_{13}$ is a fibre of the reduction of $\pi$, and so is each of the two orbits of $\dm h$ on the $\F_2$-rational cusps.
 
-We work in degree $21$. Put $B=(21-d)c_0$, $D_1=D+B$ and $C_1=C+B$, so that $\overline{D_1}=SS_{13}+\overline{C_1}$ and $C_1$ has degree $8$. We use \Cref{lem:relD} with $L=C_1+\pi^*Y$. Here $f_{t,21}$ vanishes on $L$, since $h'-1$ kills $\pi^*E_0$ and $A_q$ kills rational cuspidal divisors, so that $t[C_1+\pi^*E_0-21c_0]=0$ for every point $E_0$ of $Y$. We \gitlink{degree21/relative53.m}{compute} that the rank condition holds at $SS_{13}+\overline{C_1}$ for all the effective divisors $\overline{C_1}$ of degree $8$ supported on the rational cusps, so $D_1$ lies on $L$, i.e.\ $D+B=C+B+\pi^*y$ for a point $y$ of $Y$. Hence $D=C+\pi^*y$, and as $D$ has no cusps in its support, $C=0$, $d=13$ and $D=\pi^*y$. As $\pi_*D=13y$, the point $y$ is rational and non-cuspidal, and its image on $X_0(53)$ is a non-cuspidal rational point, which does not exist \cite[Theorem 1]{mazur78}.
+Suppose that $Z\in\{0,SS_{13}\}$. We work in degree $21$, and put $B=(21-d)c_0$, so that $\overline{D+B}=Z+\overline{C+B}$, where $C+B$ is a rational cuspidal divisor. As $21<2\cdot13$, the divisor $\overline{D+B}$ contains at most one fibre of the reduction of $\pi$. Suppose first that it contains none. Then $Z=0$, and we \gitlink{degree21/verify53_q3.py}{compute} that $f_{t,21}$ is a formal immersion at every sum of rational cusps of degree $21$ which contains no full orbit of $\dm h$, so $D+B=C+B$ by \Cref{lem:fi} b), which is impossible as $D$ has no cusps in its support.
+
+Otherwise $\overline{D+B}=F+\overline R$, where $F$ is $SS_{13}$ or a full orbit of $\dm h$ on the rational cusps, and $R$ is a rational cuspidal divisor of degree $8$. We use \Cref{lem:relD} with $L=R+\pi^*Y$, on which $f_{t,21}$ vanishes (see the discussion after \Cref{lem:relD}). We \gitlink{degree21/verify53_q3.py}{compute} that the rank condition holds at all these divisors $F+\overline R$, so $D+B=R+\pi^*y$ for a point $y$ of $Y$. Then $\pi_*(D+B-R)=13y$ is defined over $\Q$, so $y$ is a rational point of $Y$. It is not a cusp, as otherwise $D+B$, and hence $D$, would be supported on cusps. So the image of $y$ on $X_0(53)$ is a non-cuspidal rational point, which does not exist \cite[Theorem 1]{mazur78}.
 \end{proof}
 
 \begin{proposition}\label{prop:61}
@@ -62,7 +64,7 @@ Suppose first that $d\geq16$ and $Z=SS_{15}$, so that $c=d-15\in\{1,2,3,4,6,7\}$
 It remains to deal with $d=15$ and $Z=SS_{15}$, so $c=0$. As $61\notin S(1)\cup S(3)\cup S(5)$, $D$ is a closed point of degree $15$. Let $\sigma$ be a generator of $\Delta(61)$, which has order $30$, let $u=\sigma^{15}$, and let $\alpha=(\sigma-1)(1+u)$. For the trivial character $\chi$ we have $\chi(\sigma-1)=0$, and for the strange characters $\chi$, which have order $6$, we have $\chi(u)=\chi(\sigma)^{15}=-1$, so $\chi(\alpha)=0$. Hence $\alpha J_1(61)(\Q)$ is finite by \Cref{lem:finite}. As $\alpha\overline D=\alpha SS_{15}=0$ and $2d=30<\gon_\Q X_1(61)$, \Cref{lem:stabgen} with $C=0$, $\ell=2$ and $k=2$ gives $\alpha D=0$, i.e.\ $\sigma(D+uD)=D+uD$. As $D$ and $uD$ are closed points of odd degree $15$, no point of their supports is fixed by a non-trivial element of $\Delta(61)$ (\Cref{lem:CM}). So the support of $D+uD$ is a union of orbits of $\Delta(61)$, all of length $30$, and as $D+uD$ has degree $30$, it is a single orbit, with multiplicity $1$. This orbit is the fibre of $X_1(61)\to X_0(61)$ above a point, which is then a non-cuspidal rational point of $X_0(61)$. This contradicts Mazur's theorem \cite[Theorem 1]{mazur78}.
 \end{proof}
 
-\subsection{The prime \texorpdfstring{$73$}{73}}
+\subsection{Reductions without ordinary points at \texorpdfstring{$73$}{73}, \texorpdfstring{$109$}{109} and \texorpdfstring{$113$}{113}}
 
 \begin{lemma}\label{lem:Y73}
 Let $Y=X_1(73)/\dm2$, where $\dm2$ has order $9$. Then every non-cuspidal point of $Y$ has degree at least $3$.
@@ -76,14 +78,12 @@ We first describe $Y$ modulo $3$. As in the proof of \Cref{lem:subcover}, a non-
 Now let $B$ be a non-cuspidal point of $Y$ of degree $r\leq 2$, viewed as an effective divisor of degree $r$ defined over $\Q$. By the above, its reduction modulo $3$ is the sum of a divisor fixed by $s$ and of a divisor supported on the reductions of the rational cusps, which is the reduction of a rational cuspidal divisor $C$ of degree at most $r$. As $\gon_\Q Y>4\geq r+\deg C$, \Cref{lem:stabgen} with $G=\dm s$, $\ell=3$, $k=1$ and $\alpha=s-1$ gives $sB+C=B+sC$, so $sB=B$. A point in the support of $B$ which is fixed by $s$ lies below a point of $X_1(73)$ of degree at most $18$ fixed by a non-trivial element of $\Delta(73)$, which is impossible by \Cref{lem:CM}, as $18<(73-1)/3$. Hence $s$ acts freely on the support of $B$, so $r=2$ and $B$ is a single orbit of $s$. Its image on $Y/\dm s$ is then a rational point, which maps to a non-cuspidal rational point of $X_0(73)$, and such points do not exist \cite[Theorem 1]{mazur78}.
 \end{proof}
 
-\begin{proposition}\label{prop:73}
-Let $9\leq d\leq 22$, and let $D$ be the trace divisor of a point of order $73$ over a number field of degree $d$. Then $Z$ is not a non-zero sum of points $SS_6$, $NC_9$ and $SS_{18}$.
+\begin{proposition}\label{prop:nonordinary}
+Let $p\in\{73,109,113\}$, let $(d,p)$ be a pair in \Cref{table:local}, and let $D$ be the trace divisor of a point of order $p$ over a number field of degree $d$. Then the support of $Z$ contains an ordinary point.
 \end{proposition}
 
 \begin{proof}
-Let $h=\dm2$, of order $9$. It fixes each of the $4$ supersingular closed points of degree $6$ and the $4$ non-rational cusps (of degree $9$), and the points of degree $18$. As $73$ is not strange, $(h-1)J_1(73)(\Q)$ is finite, and $\gon_\Q X_1(73)\geq 5328/120>44$ by \Cref{prop:gonality} a). As $d<24=(73-1)/3$, the orbits of $\dm 2$ on the support of $D$ have length $9$ (\Cref{lem:orbits}).
-
-Suppose that $Z$ is a non-zero sum of points $SS_6$, $NC_9$ and $SS_{18}$, and let $e=\deg Z$, so $c=d-e$ and $e\geq6$. Then $d+c=2d-e\leq 38<\gon_\Q X_1(73)$, so \Cref{lem:stab} gives $hD=D$ and $9\mid c$, and as the orbits of $h$ have length $9$, $9$ divides $d$. Hence $d\in\{9,18\}$, and by \Cref{lem:orbits} $D$ is a pullback from $Y=X_1(73)/\dm2$, of an effective divisor of degree $d/9\leq2$ with no cusps in its support. This contradicts \Cref{lem:Y73}.
+By \Cref{table:local}, $9\leq d\leq 22$ if $p=73$, $20\leq d\leq 22$ if $p=109$, and $d=22$ if $p=113$. Let $h=\dm2$, which has order $9$, $18$ and $14$, respectively. Suppose that no ordinary point is in the support of $Z$. Then $hZ=Z$ by \Cref{lem:frob2}. As $p$ is not strange, $(h-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite}, and $d+c\leq 2d\leq 44<5328/120\leq\gon_\Q X_1(p)$ by \Cref{prop:gonality} a), so $hD=D$ by \Cref{lem:stab}. As $d<(p-1)/3$, the group $\dm h$ acts freely on the support of $D$, and $D$ is a pullback from $X_1(p)/\dm h$ (\Cref{lem:orbits}), so $\ord(h)$ divides $d$. For $p\in\{109,113\}$ this is a contradiction. For $p=73$ it follows that $d\in\{9,18\}$ and that $D$ is the pullback of an effective divisor of degree $d/9\leq2$ on $Y=X_1(73)/\dm2$ with no cusps in its support, which contradicts \Cref{lem:Y73}.
 \end{proof}
 
 \subsection{The primes \texorpdfstring{$89$}{89} and \texorpdfstring{$97$}{97}}
@@ -110,41 +110,31 @@ Let $\sigma$ be a generator of $\Delta(97)$, which is cyclic of order $48$. It p
 Suppose that $Z=SS_{16}$. Then $\alpha$ kills $\overline D-\overline C=SS_{16}$, $c=d-16\leq 6$, and $2(d+c)\leq 56<9408/120\leq\gon_\Q X_1(97)$ (\Cref{prop:gonality} a)), so \Cref{lem:stabgen} with $\ell=2$ and $k=2$ gives $\alpha D=0$, i.e.\ $\sigma^2(D+uD)=D+uD$. As $d<(97-1)/3$, the group generated by $\sigma^2$, which has order $24$, acts freely on the support of $D+uD$ (\Cref{lem:CM}), so $24$ divides $\deg(D+uD)=2d$, which is impossible as $16\leq d\leq 22$.
 \end{proof}
 
-\subsection{Reductions supported on the rational cusps at \texorpdfstring{$53$}{53}, \texorpdfstring{$101$}{101} and \texorpdfstring{$103$}{103}}
+\subsection{Reductions supported on the rational cusps at \texorpdfstring{$101$}{101} and \texorpdfstring{$103$}{103}}
 
 \begin{proposition}\label{prop:cusps2}
-Let $(d,p)$ be one of $(19,53)$, $(20,53)$, $(21,53)$, $(20,101)$, $(21,101)$ and $(22,101)$, or let $p=103$ and $18\leq d\leq 22$. Let $D$ be the trace divisor of a point of order $p$ over a number field of degree $d$. Then $Z\neq 0$.
+Let $(d,p)$ be one of $(20,101)$, $(21,101)$ and $(22,101)$, or let $p=103$ and $18\leq d\leq 22$. Let $D$ be the trace divisor of a point of order $p$ over a number field of degree $d$. Then $Z\neq 0$.
 \end{proposition}
 
 \begin{proof}
 Suppose that $Z=0$, i.e.\ that $\overline D=C'$ is supported on the rational cusps.
-
-Let $p=53$, $h=\dm4$, of order $13$, $\pi:X_1(53)\to Y=X_1(53)/\dm4$, and $t=((h'-1)A_q)_{q\in\{2,3,5,7\}}$ with $h'=\dm{10}=h^{11}$, as in the proof of \Cref{prop:53}. We \gitlink{degree21/full_cusps53.m}{compute} that $f_{t,21}$ is a formal immersion at every sum of rational cusps of degree $21$ that does not contain a full orbit of $\dm4$, while at the others the rank condition of \Cref{lem:relD} holds with $L=R_1+\pi^*Y$, where $R_1\neq0$ is the rest of the divisor. Here $f_{t,21}$ vanishes on $L$, as $h'-1$ kills $\pi^*J_Y$ and the pullbacks $\pi^*E_0$, and $A_q$ kills rational cuspidal divisors. Let $B$ be the rational cuspidal divisor of degree $21-d$ supported at one of the cusps in the support of $C$, and put $D_1=D+B$ and $C_1=C+B$, so that $\overline{D_1}=\overline{C_1}$ and the support of $\overline{C_1}$ is that of $C'$. If $C'$ contains no full orbit of $\dm4$, then $D_1=C_1$ by \Cref{lem:fi} b), so $D=C$. Otherwise, as $21<2\cdot13$, $C=F+R$ with $F$ a full orbit of $\dm4$ and $R\neq0$ (as $c=d\geq19$), and \Cref{lem:relD} with $R_1=R+B$ gives $D+B=R+B+\pi^*y$ for a point $y$ of $Y$, so $D$ contains $R$. In both cases $D$ contains a cusp, which is a contradiction.
 
 Let $p=101$, and let $\sigma$ be a generator of $\Delta(101)$. The strange characters modulo $101$ have order $10$, and $\gon_\Q X_1(101)\geq 10200/120=85$ by \Cref{prop:gonality} a). Here $c=d$. If $d\in\{21,22\}$, let $h=\sigma^{10}$, of order $5$, which is trivial on the strange characters, so that $(h-1)J_1(101)(\Q)$ is finite by \Cref{lem:finite}. As $hZ=Z$ and $d+c=2d\leq 44<85$, \Cref{lem:stab} gives $5\mid c=d$, which is a contradiction. If $d=20$, let $u=\sigma^5$ and $\alpha=(\sigma-1)(1+u)$, which kills the trivial and the strange characters, as $\chi(u)=-1$ for the latter, so that $\alpha J_1(101)(\Q)$ is finite by \Cref{lem:finite}. As $\overline D-\overline C=0$ and $2(d+c)=80<85$, \Cref{lem:stabgen} with $\ell=2$ and $k=2$ gives $\alpha C=0$, and as in the proof of \Cref{prop:subcover} it follows that $50$ divides $2d=40$, which is a contradiction.
 
 Let $p=103$, and let $h$ be a generator of $\Delta(103)$, which has order $51$. As $103$ is not strange, $(h-1)J_1(103)(\Q)$ is finite by \Cref{lem:finite}, and $hZ=Z$ as $Z=0$. Here $c=d$, so $d+c=2d\leq 44<10608/120\leq\gon_\Q X_1(103)$ by \Cref{prop:gonality} a), and \Cref{lem:stab} gives $51\mid c=d$, which is a contradiction.
 \end{proof}
 
-\subsection{The primes \texorpdfstring{$109$}{109} and \texorpdfstring{$113$}{113}}
-
-\begin{proposition}\label{prop:109}
-Let $20\leq d\leq 22$, and let $D$ be the trace divisor of a point of order $109$ over a number field of degree $d$. Then $Z\notin\{SS_9,NC_{18},2SS_9,SS_9+SS_{12}\}$.
-\end{proposition}
-
-\begin{proof}
-All of these divisors are fixed by $h=\dm{23}$, of order $18$, $(h-1)J_1(109)(\Q)$ is finite as $109$ is not strange, and $\gon_\Q X_1(109)\geq 11880/120=99$ by \Cref{prop:gonality} a). Here $c=d-\deg Z\leq 13$, so $d+c\leq 35<99$, and \Cref{lem:stab} gives $hD=D$. As $d<(109-1)/3$, the orbits of $h$ on the support of $D$ have length $18$ by \Cref{lem:orbits}, and $18$ divides none of $20$, $21$ and $22$, which is a contradiction.
-\end{proof}
+\subsection{The prime \texorpdfstring{$113$}{113}}
 
 \begin{proposition}\label{prop:113}
-Let $D$ be the trace divisor of a point of order $113$ over a number field of degree $22$. Then $Z$ is not one of the divisors listed for $113$ in \Cref{table:exceptions}.
+Let $D$ be the trace divisor of a point of order $113$ over a number field of degree $22$. Then $Z\notin\{O_8,2O_8,O_8+SS_7,O_8+NC_{14}\}$.
 \end{proposition}
 
 \begin{proof}
-Here $O_8$ denotes one of the $7$ ordinary closed points of degree $8$ which are fixed by $h_8=\dm{40}$, of order $8$ (the other $28$ ordinary closed points of degree $8$, alone or together with non-ordinary points, are excluded by \Cref{prop:sieve}), and $\gon_\Q X_1(113)\geq 12768/120>106$ by \Cref{prop:gonality} a). The element $h_2=\dm2$, of order $14$, fixes the closed points $SS_7$ and $NC_{14}$. As $113$ is not strange, $(h_8-1)J_1(113)(\Q)$ is finite. Each of the divisors $Z$ listed for $113$ in \Cref{table:exceptions} is of the form $Z_8+Z_2$, where $Z_8\in\{0,O_8,2O_8\}$ is fixed by $h_8$ and $Z_2$ is a sum of points $SS_7$ and $NC_{14}$, so it is fixed by $h_2$, and $c=22-\deg Z\leq 14$.
+Here $O_8$ denotes one of the $7$ ordinary closed points of degree $8$ which are fixed by $h_8=\dm{40}$, of order $8$ (the other $28$ ordinary closed points of degree $8$, alone or together with non-ordinary points, are excluded by \Cref{prop:sieve}), and $\gon_\Q X_1(113)\geq 12768/120>106$ by \Cref{prop:gonality} a). The element $h_2=\dm2$, of order $14$, fixes the closed points $SS_7$ and $NC_{14}$ by \Cref{lem:frob2}. As $113$ is not strange, $(h_8-1)J_1(113)(\Q)$ is finite. Each of the divisors $Z$ in the statement is of the form $Z_8+Z_2$, where $Z_8\in\{O_8,2O_8\}$ is fixed by $h_8$ and $Z_2\in\{0,SS_7,NC_{14}\}$ is fixed by $h_2$, and $c=22-\deg Z\leq 14$.
 
 Let $\alpha=(h_8-1)(h_2-1)=h_8h_2+1-h_8-h_2$. Then $\alpha J_1(113)(\Q)\subseteq(h_8-1)J_1(113)(\Q)$ is finite, $\alpha$ kills $\overline D-\overline C=Z$, and $2(d+c)\leq 72<106$, so \Cref{lem:stabgen} with $\ell=2$ and $k=2$ gives $\alpha D=0$, i.e.\ $h_8h_2D+D=h_8D+h_2D$. Hence every point of the support of $D$ lies in the support of $h_8D$ or of $h_2D$. The points of the support of $D$ which lie in the support of $h_8D$ form a Galois stable set, and $\Gal(\Qbar/\Q)$ acts transitively on the support of $D$. As all the points of $D$, $h_8D$ and $h_2D$ have the same multiplicity, it follows that $h_8D=D$ or $h_2D=D$. As $d<(113-1)/3$, the orbits of $h_8$ and $h_2$ on the support of $D$ have lengths $8$ and $14$ (\Cref{lem:orbits}), neither of which divides $22$, which is a contradiction.
 \end{proof}
 
 \subsection{Proof of \texorpdfstring{\Cref{thm:main}}{Theorem 1.1}}
-By \Cref{prop:lower} all the primes listed in \Cref{thm:main} are in $S(d)$. Conversely, let $9\leq d\leq 22$ and let $p\in S(d)$ be a prime which is not listed. By \Cref{prop:large,prop:medium,prop:rankzero,prop:subcover}, $p$ is one of the primes of \Cref{table:local}. Let $D$ be the trace divisor of a point of order $p$ over a number field of degree $d$. By \Cref{prop:sieve}, $Z$ is one of the divisors listed in \Cref{table:exceptions}, and these are excluded by \Cref{prop:37,prop:41,prop:43,prop:53,prop:61,prop:73,prop:89,prop:97,prop:cusps2,prop:109,prop:113}.
+By \Cref{prop:lower} all the primes listed in \Cref{thm:main} are in $S(d)$. Conversely, let $9\leq d\leq 22$ and let $p\in S(d)$ be a prime which is not listed. By \Cref{prop:large,prop:medium,prop:rankzero,prop:subcover}, $p$ is one of the primes of \Cref{table:local}. Let $D$ be the trace divisor of a point of order $p$ over a number field of degree $d$. By \Cref{prop:sieve}, $Z$ is one of the divisors listed in \Cref{table:exceptions}, and these are excluded by \Cref{prop:37,prop:41,prop:43,prop:53,prop:61,prop:nonordinary,prop:89,prop:97,prop:cusps2,prop:113}.

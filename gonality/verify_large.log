@@ -1,4 +1,5 @@
 M = 157, m = 26: all 156 matrices have rank 26 modulo 2 (equal to degree13/dyadic_jets.json)
 M = 229, m = 44: all 228 matrices have rank 44 modulo 2 (equal to degree22/dyadic_jets.json)
+Proposition 4.11: the verification records for d = 18, ..., 22 cover exactly the 615, 1147, 3020, 5289 and 10065 selected character orders (10991 pairs (p, n) in total)
 Proposition 4.11: m/L_p does not divide d for all 3059 pairs (d, p), at 1488 primes, with 10991 certified pairs (p, n)
 SECTION_4_LARGE_CHECK_PASS

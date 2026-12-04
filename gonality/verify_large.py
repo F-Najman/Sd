@@ -7,7 +7,10 @@
 2. Proposition 4.11: for each of the N(d) candidate primes p of Corollary 4.7 (degree18, ..., degree22
    large_selected_orders.json) let m = (p-1)/2, let E_p be the set of character orders n | m for which Lemma 4.10
    shows (in any degree) that the characters of order n are not strange, and let L_p be the lcm of the divisors of m
-   that are not in E_p. Then str(p) | L_p, and we check that m/L_p does not divide d.
+   that are not in E_p. Then str(p) | L_p, and we check that m/L_p does not divide d. The certified orders are taken
+   from the verification records of the five degrees (degree18/large_order_coverage_verified.json, made by
+   degree18/verify_coverage.py, and degreeNN/large_verified.json for NN = 19, ..., 22, made by degreeNN/verify_large.py,
+   degree22/verify_large_simd.py), and we check that each record covers exactly the orders selected for its degree.
 
 Standard library only:  python3 gonality/verify_large.py   (from the root of the repository)
 """
@@ -62,11 +65,25 @@ def divisors(n):
     return sorted(set(small + [n // k for k in small]))
 
 candidates, certified = {}, {}
-for d in range(18, 23):
+for d, n_orders in zip(range(18, 23), (615, 1147, 3020, 5289, 10065)):
     rows = json.loads((ROOT / f"degree{d}/large_selected_orders.json").read_text())["primes"]
     candidates[d] = [r["p"] for r in rows]
-    for r in rows:
-        certified.setdefault(r["p"], set()).update(r["orders"])
+    selected = {(r["p"], n) for r in rows for n in r["orders"]}
+    if d == 18:
+        record = json.loads((ROOT / "degree18/large_order_coverage_verified.json").read_text())
+        assert record["status"] == "PASS" and record["character_orders"] == n_orders
+        verified = {(r["p"], n) for r in record["selected_prime_data"] for n in r["orders"]}
+    else:
+        record = json.loads((ROOT / f"degree{d}/large_verified.json").read_text())
+        assert record["status"] == "PASS" and record["missing"] == [] and record["required"] == record["verified"] == n_orders
+        verified = {(r["p"], r["order"]) for r in record["results"]}
+        assert len(verified) == len(record["results"])
+    assert selected == verified and len(selected) == n_orders, d
+    for p, n in verified:
+        certified.setdefault(p, set()).add(n)
+assert sum(map(len, certified.values())) == 10991
+print("Proposition 4.11: the verification records for d = 18, ..., 22 cover exactly the 615, 1147, 3020, 5289 and 10065 "
+      "selected character orders (10991 pairs (p, n) in total)")
 N = {18: 81, 19: 196, 20: 444, 21: 850, 22: 1488}                           # Table 2
 assert {d: len(v) for d, v in candidates.items()} == N
 pairs = 0
