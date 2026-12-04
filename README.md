@@ -68,16 +68,16 @@ only in the Dataverse deposit.
 | Section 4.3, comparison with Stoll's list of strange characters (`10^5 < p < 4·10^5`) | `stoll/check_stoll.py`, `stoll/check_stoll.log`, see [`notes/stoll_crosscheck_2026-11-05.md`](notes/stoll_crosscheck_2026-11-05.md) |
 | Props. 4.13, 4.14, Lemma 4.15, Prop. 4.16 (primes below `10^5`, Table 3) and the computations and inequalities of Section 6 that use no certificates | `gonality/verify_medium.py`, `gonality/verify_medium.log` |
 | Prop. 5.1, 5.3 | `census_sources.m`, `full_sieve.py`, `pair_sieve.py`, `mixed_sieve.py`, `formal_immersion.json`, `support_coverage.json` in each folder; `degree22/generic113_mixed_sieve.py` |
-| Lemma 6.1, Prop. 6.2 (`p = 37`) | `audit11/stabilizers.m`, `audit11/decic37.m`, `audit11/decic37_jets.m`, `degree09/P37/rational_isogeny_fibers.m` |
-| Prop. 6.3 (`p = 41`) | `degree15/lift41_charzero.m`, `degree15/known41_lifting.m` (the reductions of the known points) |
-| Prop. 6.4 (`p = 43`) | `degree16/lift43_14.m`, `degree16/known43_cot.m` |
-| Prop. 6.5 (`p = 53`) | `degree21/relative53.m`, checked in `degree21/verify_intrinsic.py` and `degree21/verify_profile_spaces.py` |
-| Prop. 6.6 (`p = 61`) | `degree15/quotient61/verify_reduction.m`, `degree21/relative61_ss20.m`, `degree21/relative61_o20.m` (that `SS_20` and `O_20` are pullbacks from `X_1(61)/<3>`) |
-| Lemma 6.7, Prop. 6.8 (`p = 73`) | `gonality/verify_medium.py` |
-| Prop. 6.9 (`p = 89`) | `gonality/verify_medium.py` |
-| Prop. 6.10 (`p = 97`) | no computation besides the inequalities in `gonality/verify_medium.py` |
-| Prop. 6.11 (`p = 53, 101, 103`, reductions supported on the rational cusps) | `degree21/full_cusps53.m`, checked in `degree21/verify_intrinsic.py` and `degree21/verify_profile_spaces.py` |
-| Prop. 6.12, 6.13 (`p = 109, 113`) | no computation besides the inequalities in `gonality/verify_medium.py` |
+| Prop. 6.1 (`p = 37`) | `audit11/stabilizers.m`, `audit11/decic37.m`, `audit11/decic37_jets.m` |
+| Prop. 6.2 (`p = 41`) | `degree15/lift41_charzero.m`, `degree15/known41_lifting.m` (the reductions of the known points) |
+| Prop. 6.3 (`p = 43`) | `degree16/lift43_14.m`, `degree16/known43_cot.m` |
+| Prop. 6.4 (`p = 53`) | `degree21/relative53.m`, checked in `degree21/verify_intrinsic.py` and `degree21/verify_profile_spaces.py` |
+| Prop. 6.5 (`p = 61`) | `degree15/quotient61/verify_reduction.m`, `degree21/relative61_ss20.m`, `degree21/relative61_o20.m` (that `SS_20` and `O_20` are pullbacks from `X_1(61)/<3>`) |
+| Lemma 6.6, Prop. 6.7 (`p = 73`) | `gonality/verify_medium.py` |
+| Prop. 6.8 (`p = 89`) | `gonality/verify_medium.py` |
+| Prop. 6.9 (`p = 97`) | no computation besides the inequalities in `gonality/verify_medium.py` |
+| Prop. 6.10 (`p = 53, 101, 103`, reductions supported on the rational cusps) | `degree21/full_cusps53.m`, checked in `degree21/verify_intrinsic.py` and `degree21/verify_profile_spaces.py` |
+| Prop. 6.11, 6.12 (`p = 109, 113`) | no computation besides the inequalities in `gonality/verify_medium.py` |
 
 ## Rerunning the computations
 
@@ -138,7 +138,7 @@ the formal immersions at known points `degree16/known41_lifting.m` (`d = 16`), t
 3, 5, 7 (`audit11/verify_large_odd_bound.py`, `degree12/prepare_bound.py`, `audit11/large_order.m`, `degree12/large_order.m`,
 `degree12/krylov.cpp`); at 53, `degree17/relative53.m`, `degree20/relative53.m`, `degree19/full_cusps53.m` and
 `degree20/full_cusps53.m` (the degree-21 computations cover these degrees); `degree18/quotient_quadratic.m` (73);
-`degree22/quotient89_cusps.m` (89).
+`degree22/quotient89_cusps.m` (89); `degree09/P37/rational_isogeny_fibers.m` (37).
 The changes made after the review of 3 November 2026 are listed in
 [`notes/review_response_2026-11-03.md`](notes/review_response_2026-11-03.md), and the check of all the references of
 the paper against their sources in [`notes/reference_check_2026-11-03.md`](notes/reference_check_2026-11-03.md).

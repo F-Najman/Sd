@@ -10,7 +10,7 @@ For every 9 <= d <= 22 and every prime p < 10^5 which is not in S(d) by Theorem 
   - or excluded by Proposition 4.14 (rank zero) or Proposition 4.16 ((12,97), (10,101), (16,193)),
   - or listed for d in Table 4 (the local method),
 and it checks the intersection matrices of Corollary 4.7 for d = 11, 12, the finite field computations of Lemma 4.15
-and Lemma 6.7, the point counts of Proposition 6.9, and the inequalities with the gonality bound used in Section 4.4
+and Lemma 6.6, the point counts of Proposition 6.8, and the inequalities with the gonality bound used in Section 4.4
 and in Section 6.
 
 Standard library only:  python3 gonality/verify_medium.py   (from the root of the repository)
@@ -173,13 +173,15 @@ assert (2 ** 6 + 1) ** 2 == 4225 < 2 * 22 * M == 6908 and 2 * 24 * M == 7536
 assert all(2 ** f + 1 <= 4225 for f in range(1, 12))                       # toric orders 2^f +- 1, f < d <= 12
 
 # The inequalities of Section 6 (Lemma 2.9 needs gon_Q X_1(p) > d + c)
-assert GON_VARIVODA[41] > 16 and 13 + 1 < 24 and 16 + 4 < 24                                 # Props 6.3, 6.4
-assert math.ceil(gon(53)) == 24 and all(2 * d - 13 < 24 for d in range(14, 19))               # Prop 6.5
-assert all(21 - d >= 0 and d - 13 >= 6 for d in range(19, 22)) and 21 < 2 * 13                # Props 6.5, 6.11
-# Lemma 6.7: Y = X_1(73)/<2> modulo 3
+v5 = lambda n: next(k for k in range(60) if n % 5 ** (k + 1))
+assert all(v5(j) == 0 and v5(j - 1728) == 1 for j in (-7 * 11 ** 3, -7 * 137 ** 3 * 2083 ** 3))   # Prop 6.1 (37)
+assert GON_VARIVODA[41] > 16 and 13 + 1 < 24 and 16 + 4 < 24                                 # Props 6.2, 6.3
+assert math.ceil(gon(53)) == 24 and all(2 * d - 13 < 24 for d in range(14, 19))               # Prop 6.4
+assert all(21 - d >= 0 and d - 13 >= 6 for d in range(19, 22)) and 21 < 2 * 13                # Props 6.4, 6.10
+# Lemma 6.6: Y = X_1(73)/<2> modulo 3
 assert traces(73, 9, 3) == set() and traces(73, 9, 9) == {0} and cusp_degree(73, 9, 3) == 2
 assert order(3, 73) == 6 and pow(9, 9, 73) in (1, 72) and gon(73, 9) > 4 and 2 * 9 < (73 - 1) // 3
-# Proposition 6.9: Y = X_1(89)/<2>, the Hecke obstruction at the images of the non-rational cusps
+# Proposition 6.8: Y = X_1(89)/<2>, the Hecke obstruction at the images of the non-rational cusps
 assert cusp_degree(89, 11, 2) == 1 and cusp_degree(89, 11, 3) == 4 and (89 * 89 - 1) // 24 == 330
 worst = 0
 for U in ([1, 0, 0, 0], [2, 0, 0, 0], [1, 1, 0, 0], [1, 0, 1, 0]):       # degree 1 or 2, up to rotation
@@ -187,15 +189,15 @@ for U in ([1, 0, 0, 0], [2, 0, 0, 0], [1, 1, 0, 0], [1, 0, 1, 0]):       # degre
     assert sum(W) == 0 and any(W)
     worst = max(worst, sum(w for w in W if w > 0))
 assert worst == 8 and 4 + 3 * worst < 330 // 11 + 8
-assert math.ceil(gon(61)) == 31 and all(2 * d - 15 < 31 for d in (16, 17, 18, 19, 21, 22))   # Prop 6.6
-assert 22 + 2 < 31 and 30 < 31                                                               # Prop 6.6
-assert all(2 * d - e < gon(73) for d in range(9, 23) for e in (6, 9, 12, 15, 18, 21) if e <= d)   # Prop 6.8
-assert all(2 * d - 11 < gon(89) for d in range(14, 23)) and gon(89, 11) > 4                 # Prop 6.9
-assert all(2 * (2 * d - 16) < gon(97) for d in range(16, 23)) and all(2 * d % 3 for d in (16, 20))   # Prop 6.10
-assert 2 * 22 < gon(101) and 4 * 20 < gon(101) and 50 > 2 * 20                               # Prop 6.11 at 101
-assert all(2 * d < gon(103) for d in range(18, 23))                                          # Prop 6.11 at 103
-assert all(2 * d - e < gon(109) for d in (20, 21, 22) for e in (9, 18, 21) if e <= d)        # Prop 6.12
-assert all(2 * (44 - e) < gon(113) for e in (8, 14, 15, 16, 21))                             # Prop 6.13
+assert math.ceil(gon(61)) == 31 and all(2 * d - 15 < 31 for d in (16, 17, 18, 19, 21, 22))   # Prop 6.5
+assert 22 + 2 < 31 and 30 < 31                                                               # Prop 6.5
+assert all(2 * d - e < gon(73) for d in range(9, 23) for e in (6, 9, 12, 15, 18, 21) if e <= d)   # Prop 6.7
+assert all(2 * d - 11 < gon(89) for d in range(14, 23)) and gon(89, 11) > 4                 # Prop 6.8
+assert all(2 * (2 * d - 16) < gon(97) for d in range(16, 23)) and all(2 * d % 3 for d in (16, 20))   # Prop 6.9
+assert 2 * 22 < gon(101) and 4 * 20 < gon(101) and 50 > 2 * 20                               # Prop 6.10 at 101
+assert all(2 * d < gon(103) for d in range(18, 23))                                          # Prop 6.10 at 103
+assert all(2 * d - e < gon(109) for d in (20, 21, 22) for e in (9, 18, 21) if e <= d)        # Prop 6.11
+assert all(2 * (44 - e) < gon(113) for e in (8, 14, 15, 16, 21))                             # Prop 6.12
 print("Primes p < 10^5, 9 <= d <= 22:", counts)
 print("Cases c) of Proposition 4.8:", sorted(exceptions))
 print("Single orbits (Mazur) in Table 3:", sorted(SINGLE_ORBIT))

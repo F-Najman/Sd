@@ -100,14 +100,14 @@ Let $X$ be a curve over a field $F$, and let $D_1$ and $D_2$ be effective diviso
 We will often use the following lemma, which is a variant of the argument of \cite[Proposition 4.1]{DSt}.
 
 \begin{lemma}\label{lem:stabgen}
-Let $X$ be a curve over $\Q$ with good reduction at a prime $\ell$, let $J$ be its Jacobian, and let $s$ be an automorphism of $X$ defined over $\Q$, of order $m$, such that $(s-1)J(\Q)$ is finite. Let $D$ and $C$ be effective divisors on $X$, defined over $\Q$, of degrees $e$ and $c$, such that $s$ fixes the reduction of $D-C$ modulo $\ell$. Suppose that $\ell$ is odd, or that reduction modulo $2$ is injective on $J(\Q)_\tor$. If $\gon_\Q X>e+c$, then $sD+C=D+sC$.
+Let $X$ be a curve over $\Q$ with good reduction at a prime $\ell$, let $J$ be its Jacobian, and let $G$ be a finite group of automorphisms of $X$ defined over $\Q$. Let $k\geq1$, let $\alpha=\sum_{i=1}^kg_i-\sum_{i=1}^kg_i'$ with $g_i,g_i'\in G$, and suppose that $\alpha J(\Q)$ is finite. Let $D$ and $C$ be effective divisors on $X$, defined over $\Q$, of degrees $e$ and $c$, such that $\alpha$ kills the reduction of $D-C$ modulo $\ell$. Suppose that $\ell$ is odd, or that reduction modulo $2$ is injective on $J(\Q)_\tor$. If $\gon_\Q X>k(e+c)$, then $\alpha(D-C)=0$, i.e.\ $\sum_ig_iD+\sum_ig_i'C=\sum_ig_i'D+\sum_ig_iC$.
 \end{lemma}
 
 \begin{proof}
-Put $Z_0=D-C$, $N=1+s+\dots+s^{m-1}$ and $y=[sZ_0-Z_0]\in J(\Q)$. Note that $Z_0$ need not have degree $0$, but $mZ_0-NZ_0$ does, and
-$$my=(s-1)[mZ_0-NZ_0],$$
-so $y$ is torsion. The reduction of $y$ modulo $\ell$ is $0$, so $y=0$ by \Cref{lem:torsion} a) if $\ell$ is odd, and by assumption if $\ell=2$. Hence $sD+C\sim D+sC$. These divisors are effective of degree $e+c$ and defined over $\Q$, so $sD+C=D+sC$ by \Cref{lem:closed}.
+Put $T=D-C$ and $N=\sum_{g\in G}g$. Then $\alpha N=0$, and $\#G\cdot T-NT$ has degree $0$, so $\#G\cdot[\alpha T]=\alpha[\#G\cdot T-NT]$ lies in the finite group $\alpha J(\Q)$, and the class $[\alpha T]$ is torsion. Its reduction modulo $\ell$ is $0$, so $[\alpha T]=0$ by \Cref{lem:torsion} a) if $\ell$ is odd, and by assumption if $\ell=2$. Hence $\sum_ig_iD+\sum_ig_i'C\sim\sum_ig_i'D+\sum_ig_iC$. These divisors are effective of degree $k(e+c)$ and defined over $\Q$, so they are equal by \Cref{lem:closed}.
 \end{proof}
+
+If $X=X_1(p)$ and $\ell=2$, the assumption on reduction modulo $2$ holds by \Cref{lem:torsion} d). If moreover $G=\Delta(p)$, $D$ has no cusps in its support and $C$ is cuspidal, then $\alpha(D-C)=0$ implies $\alpha D=0$ and $\alpha C=0$, as $\Delta(p)$ preserves the set of cusps.
 
 For trace divisors we use \Cref{lem:stabgen} in the following form.
 
@@ -116,7 +116,7 @@ Let $D$ be the trace divisor of a point of order $p$ over a number field of degr
 \end{lemma}
 
 \begin{proof}
-As $\overline D-\overline C=Z$ is fixed by $h$, and reduction modulo $2$ is injective on $J_1(p)(\Q)_\tor$ by \Cref{lem:torsion} d), \Cref{lem:stabgen} applies with $X=X_1(p)$, $\ell=2$, $s=h$ and $e=d$, and it gives $hD+C=D+hC$. As $D$ has no cusps in its support, $hD=D$ and $hC=C$. Finally, $\Delta(p)$ acts freely on the rational cusps, so $C$ is a sum of orbits of length $\ord(h)$.
+As $\overline D-\overline C=Z$ is fixed by $h$, and reduction modulo $2$ is injective on $J_1(p)(\Q)_\tor$ by \Cref{lem:torsion} d), \Cref{lem:stabgen} applies with $X=X_1(p)$, $G=\Delta(p)$, $\ell=2$, $k=1$, $\alpha=h-1$ and $e=d$, and it gives $hD+C=D+hC$. As $D$ has no cusps in its support, $hD=D$ and $hC=C$. Finally, $\Delta(p)$ acts freely on the rational cusps, so $C$ is a sum of orbits of length $\ord(h)$.
 \end{proof}
 
 \subsection{Non-principal divisors}
@@ -153,7 +153,7 @@ Let $X$ be $X_1(p)$ or $X_H$ for a subgroup $H\subseteq\Delta(p)$ such that $X_H
 Part a) is a slight generalization of \cite[Lemma 4.2]{DKSS}, and the proof carries over verbatim. In b) the points $f(D_1),f(D_2)\in t(J(\Q))$ have the same reduction, so they are equal, and b) follows from a) (see \cite[Corollaries 4.3 and 4.4, Lemma 8.2]{DKSS}).
 \end{proof}
 
-Typically $t=\alpha A_q$, where $\alpha\in\Z[\Delta(p)]$ has $\alpha J_H(\Q)$ finite (\Cref{lem:finite}) and $q$ is an odd prime. Then $t(J_H(\Q))=0$ by \Cref{lem:torsion} b). If $\overline x$ is a sum of rational cusps, $D_2$ is its rational lift, and \Cref{lem:fi} b) shows that no trace divisor reduces to $\overline x$. If $\overline x$ is the reduction of a known effective divisor $D_2$ which is not a trace divisor (for example the sum of a point of smaller degree and a rational cusp), it again shows that no trace divisor reduces to $\overline x$. Note that if $f$ is a formal immersion at $\overline x$, then it is a formal immersion at every effective $\overline x'\leq\overline x$, so a computation in degree $d$ covers all the cuspidal reductions in smaller degrees: pad a divisor of degree $d'<d$ by adding $d-d'$ to one of its multiplicities.
+Typically $t=\alpha A_q$, where $\alpha\in\Z[\Delta(p)]$ has $\alpha J_H(\Q)$ finite (\Cref{lem:finite}), and $q\neq p$ is an odd prime, or $q=2$ if $\#H$ is odd. Then $t(J_H(\Q))=0$ by \Cref{lem:torsion} b). If $\overline x$ is a sum of rational cusps, $D_2$ is its rational lift, and \Cref{lem:fi} b) shows that no trace divisor reduces to $\overline x$. If $\overline x$ is the reduction of a known effective divisor $D_2$ which is not a trace divisor (for example the sum of a point of smaller degree and a rational cusp), it again shows that no trace divisor reduces to $\overline x$. Note that if $f$ is a formal immersion at $\overline x$, then it is a formal immersion at every effective $\overline x'\leq\overline x$, so a computation in degree $d$ covers all the cuspidal reductions in smaller degrees: pad a divisor of degree $d'<d$ by adding $d-d'$ to one of its multiplicities.
 
 When $f$ is constant on a family of divisors through $\overline x$, for example on a family of pullbacks from a quotient of $X$, it cannot be a formal immersion at $\overline x$, and we use the following relative version, which is an integral form of the relative symmetric Chabauty method of Siksek \cite[Section 4]{siksek}.
 
