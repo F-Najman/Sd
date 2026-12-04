@@ -160,13 +160,13 @@ Michael Stoll has sent us the list of the strange characters modulo all primes $
 \subsection{Primes below \texorpdfstring{$10^5$}{100000}}\label{sec:medium}
 
 \begin{proposition}\label{prop:medium}
-Let $9\leq d\leq 22$, and let $p<10^5$ be a prime which is neither one of the primes listed for $d$ in \Cref{thm:main} nor one of the primes listed for $d$ in \Cref{table:local}. Suppose that $(d,p)$ is none of $(16,193)$, $(12,97)$, $(10,101)$, $(9,47)$, $(9,59)$ and $(d,71)$ with $9\leq d\leq 13$. Then $p\notin S(d)$.
+Let $9\leq d\leq 22$, and let $p<10^5$ be a prime which is neither one of the primes listed for $d$ in \Cref{thm:main} nor one of the primes listed for $d$ in \Cref{table:local}. Suppose that $(d,p)$ is none of $(16,193)$, $(12,97)$, $(10,101)$, $(9,47)$, $(9,59)$ and $(d,71)$ with $9\leq d\leq 13$, and none of the pairs of \Cref{prop:ss}. Then $p\notin S(d)$.
 \end{proposition}
 
 \begin{proof}
 Let $p\in S_{new}(d')$ for some $d'\mid d$. If $p^2>\kappa d+1$, then by \Cref{prop:DS75} and \cite[Table 2]{DSt}, and as $(d,p)$ is none of $(16,193)$, $(12,97)$ and $(10,101)$, $p$ is one of $181$ (for $d=15$), $409$ and $1021$ (for $d=17$). We \gitlink{gonality/verify_medium.py}{check} this for all $p<10^5$, using that the possible exceptions b) of \Cref{prop:DS75} are in $S(d)$. For these three primes we have $(p-1)/(2\str(p))=d$, so \Cref{prop:DS75} c) gives a non-cuspidal rational point on $X_0(p)$, which does not exist by Mazur's theorem \cite[Theorem 1]{mazur78}.
 
-The remaining primes satisfy $p^2\leq \kappa d+1$, so they are in \Cref{table:local} or in \Cref{table:medium}, or $(d,p)$ is one of the pairs $(9,47)$, $(9,59)$ and $(d,71)$ excluded in the statement (we \gitlink{gonality/verify_medium.py}{check} this as well). For $(p,a,\ell,n)$ and $d$ as in \Cref{table:medium}, the assumptions of \Cref{prop:DS41} hold: $(\dm a-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite}, as none of the primes in the table is strange, $\gon_\Q X_1(p)\geq(p^2-1)/120>nd\geq nd'$ by \Cref{prop:gonality} a), and the $2$-primary assumption holds by \Cref{lem:torsion} b). Hence the trace divisor $D$ of degree $d'$ is invariant under $\dm a$. As $p>67$, \Cref{lem:orbits} shows that the orbits of $\dm a$ on its support have length $\ord(a)$, which is listed in \Cref{table:medium}. It does not divide $d'$, except when $(d',p)$ is $(11,89)$ or $(18,109)$, where $\ord(a)=d'$. In these two cases $D$ is a single orbit of $\dm a$, so its image on $X_0(p)$ is a non-cuspidal rational point, which does not exist \cite[Theorem 1]{mazur78}.
+The remaining primes satisfy $p^2\leq \kappa d+1$, so they are in \Cref{table:local} or in \Cref{table:medium}, or $(d,p)$ is one of the pairs excluded in the statement (we \gitlink{gonality/verify_medium.py}{check} this as well). For $(p,a,\ell,n)$ and $d$ as in \Cref{table:medium}, the assumptions of \Cref{prop:DS41} hold: $(\dm a-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite}, as none of the primes in the table is strange, $\gon_\Q X_1(p)\geq(p^2-1)/120>nd\geq nd'$ by \Cref{prop:gonality} a), and the $2$-primary assumption holds by \Cref{lem:torsion} b). Hence the trace divisor $D$ of degree $d'$ is invariant under $\dm a$. As $p>67$, \Cref{lem:orbits} shows that the orbits of $\dm a$ on its support have length $\ord(a)$, which is listed in \Cref{table:medium}. It does not divide $d'$, except when $(d',p)$ is $(11,89)$ or $(18,109)$, where $\ord(a)=d'$. In these two cases $D$ is a single orbit of $\dm a$, so its image on $X_0(p)$ is a non-cuspidal rational point, which does not exist \cite[Theorem 1]{mazur78}.
 \end{proof}
 
 \begin{table}[H]
@@ -198,7 +198,7 @@ Let $D$ be the trace divisor of a point of order $p$ over a number field of degr
 \end{proof}
 
 \begin{lemma}\label{lem:subcover}
-Let $(p,h,r)$ be $(97,4,3)$, $(101,5,2)$ or $(193,8,2)$, and let $H\subseteq\Delta(p)$ be the subgroup of order $h$. Then $X_H$ modulo $2$ has no non-cuspidal closed points of degree at most $r$, and its cusps which are not reductions of rational cusps have degree greater than $r$.
+Let $(p,h,r)$ be $(97,4,3)$, $(101,5,3)$ or $(193,8,2)$, and let $H\subseteq\Delta(p)$ be the subgroup of order $h$. Then $X_H$ modulo $2$ has no non-cuspidal closed points of degree at most $r$, and its cusps which are not reductions of rational cusps have degree greater than $r$.
 \end{lemma}
 
 \begin{proof}
@@ -215,29 +215,81 @@ Let $(d,p,h,e)$ be $(12,97,4,6)$, $(10,101,5,5)$ or $(16,193,8,6)$. The strange 
 Let $\sigma$ be a generator of $\Delta(p)$, let $u=\sigma^e$, and let $\alpha=(\sigma-1)(1+u)=\sigma+\sigma u-1-u$. For the strange characters $\chi$ we have $\chi(u)=-1$, so $\alpha$ kills the trivial and the strange characters, and $\alpha J_1(p)(\Q)$ is finite by \Cref{lem:finite}. As $\overline D-\overline C=0$ and $2(d+c)=4d<\gon_\Q X_1(p)$ (\Cref{prop:gonality} a)), \Cref{lem:stabgen} with $\ell=2$ and $k=2$ gives $\alpha(D-C)=0$, so $\alpha C=0$, i.e.\ $\sigma(C+uC)=C+uC$. The divisor $C+uC$ is supported on the rational cusps, on which $\Delta(p)$ acts simply transitively, so it is a multiple of their sum, and as it is not $0$, $(p-1)/2$ divides its degree $2d$. This is a contradiction, as $2d<(p-1)/2$.
 \end{proof}
 
+\subsection{Supersingular points}\label{sec:ss}
+Let $h=\dm2$, let $\Phi$ be the $2$-power Frobenius of $X_1(p)_{\F_2}$, and let $S=(p^2-1)/24$. The curve $X_1(p)_{\overline\F_2}$ has $S$ supersingular points, and $\Phi^2=h$ at each of them \cite[Lemma 3.2]{NajmanBounds}. For a divisor $B$ on $X_1(p)_{\F_2}$ we write $\Phi^*B$ for its pullback, so that $\Phi^*B=2B$ if $B$ is defined over $\F_2$.
+
+\begin{lemma}\label{lem:T2}
+Let $D$ be an effective divisor on $X_1(p)$ defined over $\Q$. Then $\overline{T_2D}=\overline D+2h\overline D$.
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem 1.2.2]{conrad} (with $N=p$ and the Hecke prime $2$), $T_2$ extends to a finite flat correspondence on the smooth proper model of $X_1(p)$ over $\Z_{(2)}$. So it gives a morphism from this model to its third symmetric power, and its special fibre $t\colon X_1(p)_{\F_2}\to X_1(p)_{\F_2}^{(3)}$ satisfies $\overline{T_2D}=t(\overline D)$, with $t$ extended additively to divisors. The map $x\mapsto\Phi(x)+h\Phi^*(x)$ is also a morphism $X_1(p)_{\F_2}\to X_1(p)_{\F_2}^{(3)}$, and we show that it agrees with $t$ at the ordinary non-cuspidal points over $\overline\F_2$. As these are dense, it then agrees with $t$ everywhere, and as $\overline D$ is defined over $\F_2$, we get $\overline{T_2D}=\Phi(\overline D)+h\Phi^*(\overline D)=\overline D+2h\overline D$.
+
+Let $x=(\overline E,\overline P)$ be an ordinary non-cuspidal point over $\overline\F_2$, and lift it to a point $(E,P)$ over the ring of Witt vectors of $\overline\F_2$. One of the three subgroups of order $2$ of $E$ reduces to the kernel of the Frobenius isogeny $F\colon\overline E\to\overline E^{(2)}$, and the quotient by it reduces to $(\overline E^{(2)},F(\overline P))=\Phi(x)$. The other two reduce to the \'etale subgroup of order $2$ of $\overline E$, which is the kernel of the Verschiebung $V\colon\overline E\to\overline E'$, where $\overline E'^{(2)}=\overline E$, and the quotients by them reduce to $(\overline E',V(\overline P))$. Let $x'=(\overline E',\overline P')$ with $F(\overline P')=\overline P$, so that $\Phi(x')=x$ and $\Phi^*(x)=2x'$. As $V(\overline P)=V(F(\overline P'))=2\overline P'$, we get $t(x)=\Phi(x)+2hx'=\Phi(x)+h\Phi^*(x)$.
+\end{proof}
+
+The following lemma is a variant of the argument of \cite[Lemma 3.1]{NajmanBounds} for a prescribed divisor of poles.
+
+\begin{lemma}\label{lem:ss}
+Let $B$ be an effective divisor on $X_1(p)_{\F_2}$ defined over $\F_2$, let $e_0=1,e_1,\dots,e_m$ be positive integers with $e_{i+1}\leq4e_i$, and let $E=\sum_{i=0}^me_ih^iB$.
+\begin{enumerate}
+\item[a)] If $S>(4\sum_ie_i+1)\deg B$, then $h^0(X_1(p)_{\F_2},\mathcal O(E))=1$.
+\item[b)] Suppose that $S>(4\sum_ie_i+1)\deg B$, and let $D_1$ and $D_2$ be effective divisors on $X_1(p)$, defined over $\Q$, such that $D_1\sim D_2$ and $\overline{D_1}=E$. Then $D_1=D_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+a) Let $X=X_1(p)_{\F_2}$, and suppose that there is a non-constant $v\in H^0(X,\mathcal O(E))$. Then $w=v^4-v\circ h$ is not $0$, as $v^4$ and $v\circ h$ have degrees $4\deg v$ and $\deg v$. The poles of $v^4$ are bounded by $4E$ and those of $v\circ h$ by $h^{-1}E$, and as $e_{i+1}\leq4e_i$, we have $h^{-1}E\leq4E+h^{-1}B$. So $w$ is a section of $\mathcal O(M)$, where $M=4E+h^{-1}B$ has degree $(4\sum_ie_i+1)\deg B$. We show that this section vanishes at every supersingular point $x$, which gives $S\leq\deg M$, a contradiction. As $v$ is defined over $\F_2$, we have $v(\Phi(y))=v(y)^2$ for all $y$ outside the support of $E$. If $x$ is not in the support of $E$, then neither is $hx=\Phi^2(x)$, as $E$ is defined over $\F_2$, so $x$ is not in the support of $M$, and $w(x)=v(x)^4-v(\Phi^2(x))=0$. If $x$ is in the support of $E$, then, as $B$ is defined over $\F_2$ and $h^{-i}x=\Phi^{-2i}(x)$, all the divisors $h^iB$ have the same multiplicity $b\geq1$ at $x$, and $E$ and $h^{-1}E$ have the same multiplicity $\ord_xE$ at $x$. So $w$ has a pole of order at most $4\ord_xE=\ord_xM-b$ at $x$, and the section vanishes at $x$.
+
+b) The closure of $D_1$ in the smooth proper model $\mathcal X$ of $X_1(p)$ over $\Z_{(2)}$ is a relative effective Cartier divisor $\mathcal D_1$, and the restriction of $\mathcal O_{\mathcal X}(\mathcal D_1)$ to the special fibre is $\mathcal O(E)$. By the semicontinuity theorem \cite[Theorem III.12.8]{hartshorne} and a), $H^0(X_1(p),\mathcal O(D_1))$ has dimension $1$. As $D_2=D_1+\ddiv(f)$ with $f\in H^0(X_1(p),\mathcal O(D_1))$, the function $f$ is constant, and $D_1=D_2$.
+\end{proof}
+
+\begin{proposition}\label{prop:ss}
+Let $(d,p)$ be one of the pairs
+$$\begin{array}{c|cccccccccccc}
+p&59&71&73&79&83&89&97&101&103&107&109&113\\\hline
+d&10,11&14\text{--}16&9,10&11,12&12,13&14,15&14,15&15,16&18\text{--}21&20\text{--}22&20\text{--}22&22
+\end{array}$$
+Then $p\notin S(d)$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ be the trace divisor of a point of order $p$ over a number field of degree $d$, and let $B=\overline D$. The inequalities between $S$ and $d$ below are \gitlink{gonality/verify_medium.py}{checked} for all the pairs.
+
+Let $p\in\{59,71\}$. As in the proof of \Cref{prop:rankzero}, $T_2D\sim D+2hD$. By \Cref{lem:T2}, both divisors reduce to $B+2hB$, and as $S>13d$, \Cref{lem:ss} b) gives $T_2D=D+2hD$, which is impossible by \cite[Proposition 2.2]{DSt}, as in the proof of \Cref{prop:rankzero}.
+
+Let $p\in\{73,79,83,89,103,107,109,113\}$. As $p$ is not strange, $(h-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite}, so the class $(h-1)[D-dc_0]$ is torsion. It is killed by $A_2$ (\Cref{lem:torsion} b)), and $A_2c_0=0$ (\Cref{lem:torsion} c)), so $(h-1)A_2D$ is principal, i.e.
+$$hT_2D+D+hD\sim T_2D+2h^2D.$$
+By \Cref{lem:T2}, both divisors reduce to $B+2hB+2h^2B$, and as $S>21d$, \Cref{lem:ss} b) gives equality, i.e.\ $A_2(hD-D)=0$ as a divisor. By \cite[Proposition 2.2]{DSt} (with $h_1=x$ and $h_2=1+2h$), $hD-D$ is supported on the cusps, so $hD=D$. As $d<(p-1)/3$, $\dm h$ acts freely on the support of $D$ (\Cref{lem:orbits}), so $\ord(h)$ divides $d$. The order of $h$ is $9$, $39$, $41$, $11$, $51$, $53$, $18$ and $14$, respectively, so $(d,p)=(9,73)$, and $D$ is a single orbit of $\dm h$. Its image on $X_0(73)$ is then a non-cuspidal rational point, which does not exist \cite[Theorem 1]{mazur78}.
+
+Let $p\in\{97,101\}$, and let $a\in\Delta(p)$ be an element of order $4$ if $p=97$ and of order $5$ if $p=101$. As the strange characters modulo $p$ have order $12$ and $10$, respectively, they are trivial on $a$, and $(a-1)J_1(p)(\Q)$ is finite by \Cref{lem:finite}. As above, $(a-1)A_2D$ is principal, i.e.
+$$aT_2D+D+2hD\sim T_2D+aD+2ahD,$$
+and both divisors reduce to $F+2hF$, where $F=B+aB$ has degree $2d$. As $S>26d$, \Cref{lem:ss} b) (applied to $F$) gives equality, and as before $aD=D$ and $\ord(a)$ divides $d$. This leaves $(d,p)=(15,101)$. Then $D$ is the pullback of an effective divisor of degree $3$ on $X_H$, where $H=\dm a$, with no cusps in its support (\Cref{lem:orbits}). As in the proof of \Cref{prop:subcover}, \Cref{lem:subcover} shows that $Z=0$ and $c=d$, and the second paragraph of that proof, with $e=5$, gives a contradiction, as $4d=60<\gon_\Q X_1(101)$ and $2d<50$.
+\end{proof}
+
 \begin{table}[H]
 \centering
 \begin{tabular}{rl}
 \toprule
 $d$ & primes $p$ treated in \Cref{sec:local,sec:exceptions}\\
 \midrule
-$9$ & $37,41,43,53,61,67,73$\\
-$10$ & $41,43,47,53,59,61,67,73$\\
-$11$ & $37,41,43,47,53,59,61,67,73,79$\\
-$12$ & $41,47,53,59,61,67,73,79,83$\\
-$13$ & $41,43,47,53,59,61,67,73,79,83$\\
-$14$ & $47,53,\dots,97$\\
-$15$ & $41,47,53,\dots,101$\\
-$16$ & $41,43,47,53,\dots,101$\\
+$9$ & $37,41,43,53,61,67$\\
+$10$ & $41,43,47,53,61,67$\\
+$11$ & $37,41,43,47,53,61,67,73$\\
+$12$ & $41,47,53,59,61,67,73$\\
+$13$ & $41,43,47,53,59,61,67,73,79$\\
+$14$ & $47,53,59,61,67,73,79,83$\\
+$15$ & $41,47,53,59,61,67,73,79,83$\\
+$16$ & $41,43,47,53,59,61,67,73,79,83,89,97$\\
 $17$ & $47,53,\dots,101$\\
-$18$ & $47,53,\dots,103$\\
-$19$ & $47,53,\dots,103$\\
-$20$ & $53,59,67,71,\dots,109$\\
-$21$ & $53,59,61,67,\dots,109$\\
-$22$ & $59,61,71,73,\dots,113$\\
+$18$ & $47,53,\dots,101$\\
+$19$ & $47,53,\dots,101$\\
+$20$ & $53,59,67,71,\dots,101$\\
+$21$ & $53,\dots,101$\\
+$22$ & $59,61,71,\dots,103$\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The primes that remain after \Cref{prop:large,prop:medium,prop:rankzero,prop:subcover}. Here $a,\dots,b$ denotes all the primes from $a$ to $b$.}
+\caption{The primes that remain after \Cref{prop:large,prop:medium,prop:rankzero,prop:subcover,prop:ss}. Here $a,\dots,b$ denotes all the primes from $a$ to $b$.}
 \label{table:local}
 \end{table}

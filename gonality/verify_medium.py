@@ -8,10 +8,11 @@ For every 9 <= d <= 22 and every prime p < 10^5 which is not in S(d) by Theorem 
   - excluded by Proposition 4.8 (p^2 > 720 d + 1), apart from the cases listed in the proof of Proposition 4.12,
   - or excluded by a row of Table 3 (Proposition 4.9), checking all the conditions used in the proof,
   - or excluded by Proposition 4.13 (rank zero) or Proposition 4.15 ((12,97), (10,101), (16,193)),
+  - or excluded by Proposition 4.18 (supersingular points), checking the inequalities used in its proof,
   - or listed for d in Table 4 (the local method),
 and it checks the intersection matrices of Corollary 4.7 for d = 11, 12, the finite field computations of Lemma 4.14
-and Lemma 6.6, the orders in Lemma 6.7 and Proposition 6.8, and the inequalities with the gonality bound used in
-Section 4.4 and in Section 6.
+and Lemma 6.6, the orders in Lemma 6.7 and Proposition 6.8, and the inequalities with the gonality bound and with
+the number S = (p^2-1)/24 of supersingular points used in Section 4.4, 4.5 and in Section 6.
 
 Standard library only:  python3 gonality/verify_medium.py   (from the root of the repository)
 """
@@ -69,10 +70,21 @@ MAZUR = {11, 13, 17, 19, 37, 43, 67, 163}   # primes p with a non-cuspidal ratio
 
 # Table 4 (the primes treated by the local method)
 R = lambda lo, hi: [q for q in PRIMES if lo <= q <= hi]
-TABLE4 = {9: [37, 41, 43, 53, 61, 67, 73], 10: R(41, 67) + [73], 11: R(37, 67) + [73, 79], 12: [41] + R(47, 67) + [73, 79, 83],
-          13: [41, 43, 47] + R(53, 67) + [73, 79, 83], 14: [47] + R(53, 97), 15: [41, 47] + R(53, 101),
-          16: [41, 43, 47] + R(53, 101), 17: [47] + R(53, 101), 18: [47] + R(53, 103), 19: [47] + R(53, 103),
-          20: [53, 59] + R(67, 109), 21: R(53, 109), 22: [59, 61] + R(71, 113)}
+TABLE4 = {9: [37, 41, 43, 53, 61, 67], 10: [41, 43, 47, 53, 61, 67], 11: [37, 41, 43, 47, 53, 61, 67, 73],
+          12: [41, 47, 53, 59, 61, 67, 73], 13: [41, 43, 47, 53, 59, 61, 67, 73, 79], 14: [47, 53, 59, 61, 67, 73, 79, 83],
+          15: [41, 47, 53, 59, 61, 67, 73, 79, 83], 16: [41, 43, 47, 53, 59, 61, 67, 73, 79, 83, 89, 97],
+          17: [47] + R(53, 101), 18: [47] + R(53, 101), 19: [47] + R(53, 101), 20: [53, 59] + R(67, 101),
+          21: R(53, 101), 22: [59, 61] + R(71, 103)}
+# Proposition 4.18: p -> degrees d (the pairs that were in Table 4 before the supersingular argument)
+SS_PAIRS = {59: [10, 11], 71: [14, 15, 16], 73: [9, 10], 79: [11, 12], 83: [12, 13], 89: [14, 15], 97: [14, 15],
+            101: [15, 16], 103: [18, 19, 20, 21], 107: [20, 21, 22], 109: [20, 21, 22], 113: [22]}
+SS = {(d, p) for p, ds in SS_PAIRS.items() for d in ds}
+OLD_TABLE4 = {9: [37, 41, 43, 53, 61, 67, 73], 10: R(41, 67) + [73], 11: R(37, 67) + [73, 79], 12: [41] + R(47, 67) + [73, 79, 83],
+              13: [41, 43, 47] + R(53, 67) + [73, 79, 83], 14: [47] + R(53, 97), 15: [41, 47] + R(53, 101),
+              16: [41, 43, 47] + R(53, 101), 17: [47] + R(53, 101), 18: [47] + R(53, 103), 19: [47] + R(53, 103),
+              20: [53, 59] + R(67, 109), 21: R(53, 109), 22: [59, 61] + R(71, 113)}
+assert {(d, p) for d in OLD_TABLE4 for p in OLD_TABLE4[d]} == SS | {(d, p) for d in TABLE4 for p in TABLE4[d]}
+assert len(SS) == 28 and not SS & {(d, p) for d in TABLE4 for p in TABLE4[d]}
 # Table 3: (p, a, l, n, degrees)
 TABLE3 = [(79, 2, 2, 5, [9, 10]), (83, 2, 2, 5, [10, 11]), (89, 2, 2, 5, [11, 12, 13]), (103, 2, 2, 5, [15, 16, 17]),
           (107, 2, 2, 5, [16, 17, 18, 19]), (109, 2, 2, 5, [17, 18, 19]), (113, 2, 2, 5, [18, 19, 20, 21])]
@@ -103,7 +115,7 @@ assert SINGLE_ORBIT == {(11, 89), (18, 109)}, SINGLE_ORBIT
 for d, p in RANK0:
     assert p in (41, 47, 59, 71) and 3 * d < max(gon(p), GON_VARIVODA.get(p, 0)), (d, p)
 
-# Lemma 4.14 and Proposition 4.15. A non-cuspidal point of X_H over F_q, q = ell^j, gives an endomorphism of degree q
+# Lemma 4.14, Proposition 4.15 (and (15,101) in Proposition 4.18). A non-cuspidal point of X_H over F_q, q = ell^j, gives an endomorphism of degree q
 # (Frobenius composed with an automorphism) of an elliptic curve over F_q acting on P by an element b of the preimage
 # of H in (Z/pZ)^x, so b^2 - t b + q = 0 mod p for an integer t with t^2 <= 4q.
 def traces(p, h, q):
@@ -121,16 +133,33 @@ for (d, p), h in SUBCOVER.items():
     e = {97: 6, 101: 5, 193: 6}[p]      # u = sigma^e: chi(u) = zeta^e = -1 for the strange characters (order STR[p])
     assert e % STR[p] == STR[p] // 2
     assert 4 * d < gon(p) and m > 2 * d and d < (p - 1) // 3
+assert all(not traces(101, 5, 2 ** j) for j in (1, 2, 3)) and cusp_degree(101, 5, 2) > 3      # Lemma 4.14, r = 3
+
+# Proposition 4.18. S = number of supersingular points of X_1(p) mod 2 (Lemma 4.17 with weights (1,2), (1,2,2), (1,2))
+S2 = lambda p: (p * p - 1) // 24
+for (d, p) in SS:
+    assert (p * p - 1) % 24 == 0
+    if p in (59, 71):
+        assert S2(p) > 13 * d and STR.get(p) is None                       # J_1(p)(Q) finite (Lemma 2.4)
+    elif p in (97, 101):
+        a_ord = {97: 4, 101: 5}[p]                                         # the subgroup killed by the strange characters
+        assert ((p - 1) // 2) // STR[p] == a_ord and S2(p) > 26 * d and 3 * d < p - 1
+        assert d % a_ord or (d, p) == (15, 101)                            # (15,101): Lemma 4.14 with r = 3, Prop 4.15
+        assert 4 * 15 < gon(101) and 2 * 15 < 50
+    else:
+        assert p not in STR and S2(p) > 21 * d and 3 * d < p - 1
+        assert d % order(2, p) or ((d, p) == (9, 73) and order(2, 73) == 9 and 73 not in MAZUR)
 
 # Every prime p < 10^5 and every 9 <= d <= 22
-counts, exceptions = {"S(d)": 0, "Prop 4.8": 0, "Table 3": 0, "Prop 4.13": 0, "Prop 4.15": 0, "Table 4": 0}, []
+counts, exceptions = {"S(d)": 0, "Prop 4.8": 0, "Table 3": 0, "Prop 4.13": 0, "Prop 4.15": 0, "Prop 4.18": 0, "Table 4": 0}, []
 for d in range(9, 23):
     for p in PRIMES:
         if p in S[d]:
             counts["S(d)"] += 1
             continue
         where = [w for w, x in (("Table 3", (d, p) in row_of), ("Prop 4.13", (d, p) in RANK0),
-                                ("Prop 4.15", (d, p) in SUBCOVER), ("Table 4", p in TABLE4[d])) if x]
+                                ("Prop 4.15", (d, p) in SUBCOVER), ("Prop 4.18", (d, p) in SS),
+                                ("Table 4", p in TABLE4[d])) if x]
         assert len(where) <= 1, (d, p, where)
         if p * p > KAPPA * d + 1:
             assert where in ([], ["Prop 4.15"]), (d, p, where)
@@ -148,7 +177,7 @@ for d in range(9, 23):
 assert sorted(exceptions) == [(10, 101, 10, 2), (12, 97, 12, 3), (15, 181, 15, 1), (16, 193, 16, 2),
                               (17, 409, 17, 1), (17, 1021, 17, 1)], exceptions
 assert all(p not in MAZUR for d, p, dd, e in exceptions)
-assert sum(len(v) for v in TABLE4.values()) == 160
+assert sum(len(v) for v in TABLE4.values()) == 132 and counts["Prop 4.18"] == 28
 
 # Corollary 4.7 for d = 11, 12: the first 2d rows of the matrices of Lemma 4.1 for M = 157 have rank 2d modulo 2 for
 # all u (they are rows of the matrices for d = 13), and the 2-admissible primes for d <= 12 are at most (2^6+1)^2.
@@ -189,7 +218,7 @@ assert 88 // 22 == 4 and 3 * 22 < 89 - 1 and 89 not in MAZUR
 assert math.ceil(gon(61)) == 31 and all(2 * d - 15 < 31 for d in (16, 17, 18, 19, 21, 22))   # Prop 6.5
 assert 22 + 2 < 31 and 30 < 31                                                               # Prop 6.5
 # Proposition 6.8: <2> at the primes p >= 73 of Table 4 other than 97 and 101
-ORD2 = {73: 9, 79: 39, 83: 41, 89: 11, 103: 51, 107: 53, 109: 18, 113: 14}
+ORD2 = {73: 9, 79: 39, 83: 41, 89: 11, 103: 51}
 assert sorted({p for v in TABLE4.values() for p in v if p >= 73} - {97, 101}) == sorted(ORD2)
 assert {97, 101} <= set(STR) and not set(ORD2) & set(STR)
 hits = []
@@ -197,11 +226,16 @@ for p, o in ORD2.items():
     ds = [d for d in TABLE4 if p in TABLE4[d]]
     assert order(2, p) == o and 2 * max(ds) < gon(p) and 3 * max(ds) < p - 1
     hits += [(d, p) for d in ds if d % o == 0]
-assert hits == [(9, 73), (18, 73), (22, 89)]
+assert hits == [(18, 73), (22, 89)]
 assert all(2 * (2 * d - 16) < gon(97) for d in range(16, 23)) and all(2 * d % 24 for d in range(16, 23))   # Prop 6.9
 assert order(5, 97) == 48 and order(pow(5, 2, 97), 97) == 24 and 22 < (97 - 1) // 3          # Prop 6.9
-assert 2 * 22 < gon(101) and 4 * 20 < gon(101) and 50 > 2 * 20                               # Prop 6.10 (101)
-assert all(2 * (44 - e) < gon(113) for e in (8, 15, 16, 22)) and order(40, 113) == 8           # Prop 6.11
+# Proposition 6.10: Z = 0 at 97 and 101, Lemma 4.17 with weights (1,1) on F of degree 2d needs S > 18 d
+for p, o in ((97, 24), (101, 50)):
+    ds = [d for d in TABLE4 if p in TABLE4[d]]
+    assert order(2, p) == o and ds == list(range(16 if p == 97 else 17, 23))
+    for d in ds:
+        assert (2 * d) % o and (S2(p) > 18 * d or (d, p) == (22, 97))
+assert S2(97) <= 18 * 22 and 2 * 22 < gon(97) and 22 % 4 and ((97 - 1) // 2) // STR[97] == 4
 print("Primes p < 10^5, 9 <= d <= 22:", counts)
 print("Cases c) of Proposition 4.8:", sorted(exceptions))
 print("Single orbits (Mazur) in Table 3:", sorted(SINGLE_ORBIT))
