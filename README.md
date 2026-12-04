@@ -66,17 +66,18 @@ only in the Dataverse deposit.
 | Cor. 4.7 (intersection matrices, admissible primes) | `degree13/dyadic_jets.json` (`M = 157`) and `degree22/dyadic_jets.json` (`M = 229`) with `verify_dyadic.py` in these folders, both rebuilt in `gonality/verify_large.py`; `degree22/verify_prime_coverage.py` |
 | Lemma 4.10, Prop. 4.11 (characters that are not strange, primes above `10^5`) | `gonality/verify_large.py` (the divisibility test, and that the verification records of `d = 18, ..., 22` cover all the selected orders), `degree18/large_order.m` and `degree18/verify_coverage.py`, `degree19/verify_large.py`, `degree20/verify_large.py`, `degree21/verify_large.py`, `degree22/run_characters_simd.py` with `degree22/optimization/`, `degree22/verify_large_simd.py`, `degreeNN/large_selected_orders.json`, `degreeNN/independent_sequence_results.json` |
 | Section 4.3, comparison with Stoll's list of strange characters (`10^5 < p < 4·10^5`) | `stoll/check_stoll.py`, `stoll/check_stoll.log`, see [`notes/stoll_crosscheck_2026-11-05.md`](notes/stoll_crosscheck_2026-11-05.md) |
-| Props. 4.12, 4.13, Lemma 4.14, Prop. 4.15 (primes below `10^5`, Table 3), Prop. 4.18 (supersingular points; Lemmas 4.16 and 4.17 need no computation) and the computations and inequalities of Section 6 that use no certificates | `gonality/verify_medium.py`, `gonality/verify_medium.log` |
+| Props. 4.12, 4.13, Lemma 4.14, Prop. 4.15 (primes below `10^5`, Table 3) and the computations and inequalities of Section 6 that use no certificates | `gonality/verify_medium.py`, `gonality/verify_medium.log` |
 | Lemma 5.1 (`<2>` fixes the supersingular points and the non-rational cusps modulo 2) | no computation |
-| Prop. 5.2, 5.4 | `census_sources.m`, `full_sieve.py`, `pair_sieve.py`, `mixed_sieve.py`, `formal_immersion.json`, `support_coverage.json` in each folder |
+| Prop. 5.2, 5.4 | `census_sources.m`, `full_sieve.py`, `pair_sieve.py`, `mixed_sieve.py`, `formal_immersion.json`, `support_coverage.json` in each folder; `degree22/generic113_mixed_sieve.py` |
 | Prop. 6.1 (`p = 37`) | `audit11/stabilizers.m`, `audit11/decic37.m`, `audit11/decic37_jets.m` |
 | Prop. 6.2 (`p = 41`) | `degree15/lift41_charzero.m`, `degree15/known41_lifting.m` (the reductions of the known points) |
 | Prop. 6.3 (`p = 43`) | `degree16/lift43_14.m`, `degree16/known43_cot.m` |
 | Prop. 6.4 (`p = 53`, `Z = 0` or `SS_13`, `9 <= d <= 21`) | `degree21/verify53_q3.py` (rebuilds `t = (<10>-1)A_3` from the `q`-expansions in `degree21/full53/units_data.m` and checks all the profiles with it); the original computations `degree21/relative53.m` and `degree21/full_cusps53.m`, with `q = 2, 3, 5, 7`, checked in `degree21/verify_intrinsic.py` and `degree21/verify_profile_spaces.py` |
 | Prop. 6.5 (`p = 61`) | `degree15/quotient61/verify_reduction.m`, `degree21/relative61_ss20.m`, `degree21/relative61_o20.m` (that `SS_20` and `O_20` are pullbacks from `X_1(61)/<3>`) |
-| Lemma 6.6 (`p = 73`), Lemma 6.7 (`p = 89`, by Najman-Vukorepa, Section 9.4, and the Weil pairing on the Fricke involution), Prop. 6.8 (reductions without ordinary points at the primes `p >= 73` other than 97 and 101) | `gonality/verify_medium.py` |
+| Lemma 6.6 (`p = 73`), Lemma 6.7 (`p = 89`, by Najman-Vukorepa, Section 9.4, and the Weil pairing), Prop. 6.8 (reductions without ordinary points at the primes `p >= 73` other than 97 and 101) | `gonality/verify_medium.py` |
 | Prop. 6.9 (`p = 97`) | no computation besides the inequalities in `gonality/verify_medium.py` |
-| Prop. 6.10 (`p = 97, 101`, reductions supported on the rational cusps) | no computation besides the inequalities in `gonality/verify_medium.py` |
+| Prop. 6.10 (`p = 101`, reductions supported on the rational cusps) | no computation besides the inequalities in `gonality/verify_medium.py` |
+| Prop. 6.11 (`p = 113`) | no computation besides the inequalities in `gonality/verify_medium.py` |
 
 ## Rerunning the computations
 
@@ -120,8 +121,8 @@ reduction modulo 2 on `J_1(p)(Q)_tors` (the two preprints cited above) were avai
 Derickx-Stoll (Theorem 3.3) and Booker-Lee-Strömbergsson. The ledgers `final_coverage.json` and `support_coverage.json`
 record the arguments of that proof, which uses neither preprint (it is the proof of the first version of the paper).
 The present version of the paper does not use the following computations (Section 7 of the paper): the local
-computations for the pairs `(d,p)` now excluded by Props. 4.12, 4.13, 4.15 and 4.18, among them all those at
-`p = 107, 109, 113, 127, 131, 137, 139` (for example `degree22/generic113_mixed_sieve.py`), and at `p = 163` for `d = 22` (`degree22/full163/`); the odd-degree and 2-torsion computations
+computations for the pairs `(d,p)` now excluded by Props. 4.12, 4.13 and 4.15, among them all those at
+`p = 127, 131, 137, 139`, and at `p = 163` for `d = 22` (`degree22/full163/`); the odd-degree and 2-torsion computations
 `degree19/odd_anti163_character_norms.m`, `degree20/anti167.m`, `degree22/anti173.m`, `degree21/anti181.m`,
 `degree16/certify_anti89.m`, `degree16/certify_anti97.m`, `audit11/rational_two.m`, `degree13/two53_verified.json`,
 `degree15/quotient61/verify_sage.py` and the computations for `X_1(43)` (`degree16/torsion43_*.m`, `degree16/two43_h7.m`);
@@ -138,9 +139,9 @@ the formal immersions at known points `degree16/known41_lifting.m` (`d = 16`), t
 `degree12/krylov.cpp`); at 53, `degree17/relative53.m`, `degree20/relative53.m`, `degree19/full_cusps53.m` and
 `degree20/full_cusps53.m` (the degree-21 computations cover these degrees), and the formal immersions at the rational
 cusps at 53 for `d <= 18` and the parts with `q = 2, 5, 7` of `degree21/relative53.m` and `degree21/full_cusps53.m`;
-the formal immersions at the rational cusps at 73, 79, 83, 89, 97 and 101 (`formal_immersion.json`), and the
+the formal immersions at the rational cusps at 73, 79, 83, 89, 107, 109 and 113 (`formal_immersion.json`), and the
 Hecke obstruction and the other arguments for the reductions without ordinary points at 89 (`SS_22`, `NC_11`,
-`2NC_11`); `degree18/quotient_quadratic.m` (73);
+`2NC_11`), and for `SS_12` at 109 and `SS_7` at 113; `degree18/quotient_quadratic.m` (73);
 `degree22/quotient89_cusps.m` (89); `degree09/P37/rational_isogeny_fibers.m` (37); the intersection matrices for
 `M = 181` (`degree17/`, `degree18/`, `degree19/` `dyadic_jets.json`).
 The changes made after the review of 3 November 2026 are listed in
