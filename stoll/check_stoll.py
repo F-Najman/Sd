@@ -1,4 +1,4 @@
-"""Compare the strange characters modulo p < 400000 of M. Stoll with the proof of Proposition 4.12.
+"""Compare the strange characters modulo p < 400000 of M. Stoll with the proof of Proposition 4.11.
 
 Usage, from the root of the repository:
 
@@ -17,7 +17,7 @@ The script checks:
    S(d) for any d <= 22;
 3. none of the character orders n, for which the computations show that the characters of
    order n modulo p are not strange (the files large_selected_orders.json), is the order of a
-   strange character in the table, for p < 4*10^5. The proof of Proposition 4.12 uses the
+   strange character in the table, for p < 4*10^5. The proof of Proposition 4.11 uses the
    files for d = 18, ..., 22; those for d = 11, 12 are from earlier versions of the paper,
    which did not use reduction modulo 2 for these degrees.
 Only the Python standard library is used.
@@ -114,7 +114,7 @@ def main():
           % ((len(interval),) + hmin))
     print("hence none of them is in S(d) for d <= 22 (Derickx-Stoll, Corollary 7.5)")
 
-    # 3. The characters shown not to be strange in the computations of Lemma 4.11.
+    # 3. The characters shown not to be strange in the computations of Lemma 4.10.
     pairs, used = set(), set()
     for d, path in SELECTIONS.items():
         sel = json.load(open(path, encoding="utf-8"))
@@ -132,7 +132,7 @@ def main():
               % (d, len(cov), tot_p, sum(len(r["orders"]) for r in cov), tot_n))
     print("distinct pairs (p, n) compared: %d, at %d primes; none is strange"
           % (len(pairs), len({p for p, _ in pairs})))
-    print("of these, used in the proof of Proposition 4.12 (d = 18, ..., 22): %d, at %d primes"
+    print("of these, used in the proof of Proposition 4.11 (d = 18, ..., 22): %d, at %d primes"
           % (len(used), len({p for p, _ in used})))
     print("PASS")
 

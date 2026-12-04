@@ -12,5 +12,5 @@ d = 20:  289 of  444 primes below 4*10^5,  1924 of  3020 character orders, no cl
 d = 21:  480 of  850 primes below 4*10^5,  2881 of  5289 character orders, no clash
 d = 22:  676 of 1488 primes below 4*10^5,  4261 of 10065 character orders, no clash
 distinct pairs (p, n) compared: 5450, at 762 primes; none is strange
-of these, used in the proof of Proposition 4.12 (d = 18, ..., 22): 4839, at 676 primes
+of these, used in the proof of Proposition 4.11 (d = 18, ..., 22): 4839, at 676 primes
 PASS

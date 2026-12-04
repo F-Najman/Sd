@@ -1,6 +1,6 @@
 # Primes above 10^5
 
-For $18\leq d\leq 22$ these are the primes $p>10^5$ that are $2$-admissible (Corollary 4.7 of the paper) and are excluded by the character screen (Lemma 4.10 and Lemma 4.11). For $d\leq 17$ there are none. The lists for $d=11,12$ at the end of this file come from the bounds with reduction modulo $3$, $5$ and $7$ used in earlier versions of the paper, and are no longer needed.
+For $18\leq d\leq 22$ these are the primes $p>10^5$ that are $2$-admissible (Corollary 4.7 of the paper) and are excluded in the proof of Proposition 4.11, using Lemma 4.10. For $d\leq 17$ there are none. The lists for $d=11,12$ at the end of this file come from the bounds with reduction modulo $3$, $5$ and $7$ used in earlier versions of the paper, and are no longer needed.
 
 ## d = 11: 0 primes
 

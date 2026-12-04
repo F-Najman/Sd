@@ -1,4 +1,4 @@
-Primes p < 10^5, 9 <= d <= 22: {'S(d)': 188, 'Prop 4.8': 133909, 'Table 3': 21, 'Prop 4.14': 7, 'Prop 4.16': 3, 'Table 4': 160}
+Primes p < 10^5, 9 <= d <= 22: {'S(d)': 188, 'Prop 4.8': 133909, 'Table 3': 21, 'Prop 4.13': 7, 'Prop 4.15': 3, 'Table 4': 160}
 Cases c) of Proposition 4.8: [(10, 101, 10, 2), (12, 97, 12, 3), (15, 181, 15, 1), (16, 193, 16, 2), (17, 409, 17, 1), (17, 1021, 17, 1)]
 Single orbits (Mazur) in Table 3: [(11, 89), (18, 109)]
 SECTION_4_4_MEDIUM_CHECK_PASS
