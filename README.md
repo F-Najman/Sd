@@ -1,6 +1,6 @@
 # Points of prime order on elliptic curves over number fields of degree 9 to 22
 
-Code, ledgers and certificates for the paper
+Code, ledgers, computational certificates and a Lean formalization for the paper
 
 > M. Derickx, F. Najman and M. Stoll, *Points of prime order on elliptic curves over number fields of degree 9 to 22* (2026),
 
@@ -20,11 +20,21 @@ The paper proves:
 
 Together with Mazur, Kamienny, Parent, Derickx–Kamienny–Stein–Stoll and Khawaja this determines `S(d)` for all `d <= 22`.
 
+## Lean formalization
+
+The [Stage 3 Lean formalization](lean/README.md) proves that all 188 listed
+degree–prime pairs occur, without additional hypotheses. It proves all 14
+equalities in Theorem 1.1 **conditionally** on `Paper57.Stage3.Inputs`.
+The exclusions still use results from the literature, geometric identifications
+and computational evidence. See the [theorem statements](lean/Paper57/Stage3/Main.lean)
+and the [index of inputs](lean/INPUTS.md).
+
 ## Layout
 
 | Folder | Contents | Paper |
 |---|---|---|
 | `paper/` | LaTeX source (`main.tex`, `sections/`, `refs.bib`) and the compiled `main.pdf` | |
+| [`lean/`](lean/) | Lean sources, verification scripts and an index of the hypotheses | Theorem 1.1 |
 | `occurrences/` | index of the explicit points of order `p` over fields of degree `d` | Prop. 3.3, Table 1 |
 | `dyadic/` | an earlier write-up of the general mod-2 version of Oesterlé's bound, now proved in the paper | Cor. 4.6 |
 | `large_primes.md` | the admissible primes above `10^5` for each `d` | Cor. 4.7, Prop. 4.11 |
