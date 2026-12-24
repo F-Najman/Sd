@@ -1,0 +1,10 @@
+{
+  "p": 130987,
+  "order": 65493,
+  "status": "PASS",
+  "exit_code": null,
+  "exit_code_observed": false,
+  "bookkeeping_reconstructed_from_completed_log": true,
+  "reason": "The external resource handoff interrupted the launcher after the completed exact character assertion; the original successful calculation log is retained.",
+  "log_sha256": "9ad5a51df4f39ae3fda992fc2ebc54eb6e313c91cecd5b21bc0173dda178695f"
+}

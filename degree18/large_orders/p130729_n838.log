@@ -1,0 +1,4 @@
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/degree11/large_orders/strange_primes.magma"
+S18_SELECTED_CHARACTER_START p=130729 order=838 auxiliary_prime=4444753
+    order 838: dim S = 10892, linear complexity 10892 (trial 1; setup 17.680 s, total 54.650 s)
+S18_SELECTED_CHARACTER_NONSTRANGE p=130729 order=838 auxiliary_prime=4444753 rigorously_verified=true elapsed=54.720

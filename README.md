@@ -108,8 +108,10 @@ spaces and Krylov sequences) are not in this repository. They are deposited at H
 
 The files `proof_manifest.json(.gz)` record their SHA256 hashes.
 Some files needed to rerun checks cited in the paper without the deposit (the formal immersion parameters and the
-sieve results of `audit11/`, and the data of the formal immersion at the rational cusps for `(d,p) = (22,61)`) were
-added on 24 December 2026; see [`notes/archive_additions_2026-12-24.md`](notes/archive_additions_2026-12-24.md).
+sieve results of `audit11/`, the data of the formal immersion at the rational cusps for `(d,p) = (22,61)`, the 615
+per-pair logs of the degree-18 non-strangeness computations in `degree18/large_orders/`, and the degree-9 input
+`degree09/common/data/inputs/vanhoeij_nonic_input.m`) were added on 24 December 2026; see
+[`notes/archive_additions_2026-12-24.md`](notes/archive_additions_2026-12-24.md).
 
 ## Notes
 
