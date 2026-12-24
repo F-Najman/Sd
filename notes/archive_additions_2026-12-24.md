@@ -54,13 +54,15 @@ The proof of Prop. 4.11 uses `lem:nonstrange` for the 615 pairs `(p, n)` (81 pri
 (`work/degree18/large_orders/`); `degree19/large_verified.json` records the SHA256 of 555 of them. Added:
 `degree18/large_orders/`, with the 615 logs `p{p}_n{n}.log`, their records `p{p}_n{n}.json`, and the batch summaries
 `all_results.json` (first batch), `special_results.json` (the 16 characters at `p = 262657`, run with
-`large_order_special.m`, see `large_order_special_batch.log`) and `progress.json` (an interrupted earlier run), all
+`large_order_special.m`, see `large_order_special_batch.log`) and `progress.json` (a progress file of the batch), all
 copied unchanged. `degree18/verify_large_orders.py` (log: `degree18/verify_large_orders.log`) checks, without
 running Magma, that every pair has a complete log (auxiliary prime `q` prime, `q = 1 mod n`, `q` not dividing
 `6p(p-1)`; `dim S` equal to the linear complexity on trial 1; `rigorously_verified=true`) and a record with status
-`PASS`, and that the 555 hashes of `degree19/large_verified.json` match. 16 records (the special characters at
-262657) were rebuilt from the completed logs, as their bookkeeping says; the 8 pairs of the first batch at 262657 that
-did not pass are among the 16 of the special batch.
+`PASS`, and that the 555 hashes of `degree19/large_verified.json` match. 16 records (14 at `p = 130981` and 2 at
+`p = 130987`) have no exit code: the launcher was interrupted after the computations had finished, and the records
+were rebuilt from the completed logs, as their field `reason` says (they keep the SHA256 of the log, and all 16 logs
+are among the 555 whose hashes `degree19/large_verified.json` records). The 8 pairs of
+the first batch at 262657 that did not pass are among the 16 characters of the special batch.
 
 Two remarks on these logs.
 
