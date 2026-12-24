@@ -107,6 +107,9 @@ spaces and Krylov sequences) are not in this repository. They are deposited at H
 > <https://doi.org/10.7910/DVN/5HHEY4>
 
 The files `proof_manifest.json(.gz)` record their SHA256 hashes.
+Some files needed to rerun checks cited in the paper without the deposit (the formal immersion parameters and the
+sieve results of `audit11/`, and the data of the formal immersion at the rational cusps for `(d,p) = (22,61)`) were
+added on 24 December 2026; see [`notes/archive_additions_2026-12-24.md`](notes/archive_additions_2026-12-24.md).
 
 ## Notes
 

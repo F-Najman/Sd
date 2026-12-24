@@ -1,0 +1,26 @@
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/full41/units_data.m"
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/sources41.m"
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=2 degree=8 orbit=20 target_degrees=[ 8, 24 ] weights=[ 1, 1 ] elapsed=0.180
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=3 degree=8 orbit=20 target_degrees=[ 8, 24 ] weights=[ 1, 1 ] elapsed=0.360
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=4 degree=9 orbit=20 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=0.570
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=5 degree=9 orbit=20 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=0.800
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=6 degree=9 orbit=20 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=1.020
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=7 degree=10 orbit=20 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=1.200
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=8 degree=10 orbit=20 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=1.380
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=9 degree=10 orbit=20 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=1.550
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=10 degree=10 orbit=20 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=1.730
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=11 degree=10 orbit=20 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=1.910
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=12 degree=10 orbit=20 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=2.090
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=13 degree=10 orbit=20 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=2.270
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=14 degree=10 orbit=20 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=2.450
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=15 degree=11 orbit=20 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=2.680
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=16 degree=11 orbit=20 target_degrees=[ 44 ] weights=[ 1 ] elapsed=2.860
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=17 degree=11 orbit=20 target_degrees=[ 44 ] weights=[ 1 ] elapsed=3.000
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=18 degree=11 orbit=20 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=3.230
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=19 degree=11 orbit=20 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=3.460
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=20 degree=11 orbit=20 target_degrees=[ 44 ] weights=[ 1 ] elapsed=3.680
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=21 degree=11 orbit=20 target_degrees=[ 44 ] weights=[ 1 ] elapsed=3.870
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=22 degree=11 orbit=20 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=4.100
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=23 degree=11 orbit=20 target_degrees=[ 44 ] weights=[ 1 ] elapsed=4.300
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=41 source=24 degree=11 orbit=20 target_degrees=[ 44 ] weights=[ 1 ] elapsed=4.470
+AUDIT_ACTUAL_HECKE_JETS_COMPLETE N=41 sources=23 elapsed=4.490

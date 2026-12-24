@@ -1,0 +1,11 @@
+DECIC_FI_COMBINED_STEP p=61 Tn=2 q=3 rank=49 elapsed=1.980
+DECIC_FI_COMBINED_STEP p=61 Tn=2 q=5 rank=51 elapsed=2.100
+DECIC_FI_COMBINED_STEP p=61 Tn=2 q=7 rank=51 elapsed=2.230
+DECIC_FI_COMBINED_STEP p=61 Tn=3 q=3 rank=51 elapsed=2.760
+DECIC_FI_COMBINED_STEP p=61 Tn=3 q=5 rank=51 elapsed=2.880
+DECIC_FI_COMBINED_STEP p=61 Tn=3 q=7 rank=51 elapsed=3.010
+DECIC_FI_COMBINED_STEP p=61 Tn=5 q=3 rank=55 elapsed=3.710
+DECIC_FI_COMBINED_STEP p=61 Tn=5 q=5 rank=55 elapsed=3.830
+DECIC_FI_COMBINED_STEP p=61 Tn=5 q=7 rank=55 elapsed=3.950
+DECIC_FI_EXPORT p=61 index=15 Tn=2 q=3 cusp_generator=2 genus=56 rows=81 rank=55 killpoly=1 elapsed=4.020
+DECIC_FI_EXPORT_COMPLETE

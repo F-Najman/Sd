@@ -1,0 +1,8 @@
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/full79/units_data.m"
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/sources79.m"
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=79 source=1 degree=9 orbit=39 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=4.090
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=79 source=2 degree=9 orbit=39 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=8.180
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=79 source=3 degree=11 orbit=39 target_degrees=[ 44 ] weights=[ 1 ] elapsed=11.160
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=79 source=4 degree=11 orbit=39 target_degrees=[ 44 ] weights=[ 1 ] elapsed=13.690
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=79 source=5 degree=11 orbit=39 target_degrees=[ 44 ] weights=[ 1 ] elapsed=16.170
+AUDIT_ACTUAL_HECKE_JETS_COMPLETE N=79 sources=5 elapsed=16.200

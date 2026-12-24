@@ -1,0 +1,782 @@
+{
+  "N": 41,
+  "status": "PASS",
+  "canonical_genus": 51,
+  "alpha_coefficients": {
+    "0": 1
+  },
+  "section_degree": 2,
+  "dimension": 150,
+  "product_dimension": 350,
+  "Sturm_bound": 560,
+  "precision": 1300,
+  "source_orbits": 23,
+  "nonprincipal": 23,
+  "exceptions": [],
+  "results": [
+    {
+      "source": 2,
+      "degree": 8,
+      "orbit": 20,
+      "positive_degree": 32,
+      "positive_support": [
+        [
+          21,
+          1
+        ],
+        [
+          41,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          1,
+          1
+        ],
+        [
+          16,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 232,
+      "F": "0x6a8aeea2",
+      "H": [
+        "0x1197c21199dcfb089413e7d1f0f66a9e22cd99"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 3,
+      "degree": 8,
+      "orbit": 20,
+      "positive_degree": 32,
+      "positive_support": [
+        [
+          17,
+          1
+        ],
+        [
+          61,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          22,
+          1
+        ],
+        [
+          37,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 232,
+      "F": "0x1bbc641f1",
+      "H": [
+        "0x1db1b257d4f869980b552f770e92bd021e3a26"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 4,
+      "degree": 9,
+      "orbit": 20,
+      "positive_degree": 36,
+      "positive_support": [
+        [
+          101,
+          1
+        ],
+        [
+          121,
+          1
+        ],
+        [
+          141,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          81,
+          1
+        ],
+        [
+          96,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 236,
+      "F": "0x1dfb1ce12",
+      "H": [
+        "0x15647b0ae0f003f446a4d1a535387ddbdf32df"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 5,
+      "degree": 9,
+      "orbit": 20,
+      "positive_degree": 36,
+      "positive_support": [
+        [
+          90,
+          1
+        ],
+        [
+          108,
+          1
+        ],
+        [
+          161,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          130,
+          3
+        ],
+        [
+          135,
+          1
+        ]
+      ],
+      "rank": 150,
+      "columns": 236,
+      "F": "0x35c328973",
+      "H": [
+        "0xe2964824a65e85649da54974caa4fe34c257d"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 6,
+      "degree": 9,
+      "orbit": 20,
+      "positive_degree": 36,
+      "positive_support": [
+        [
+          100,
+          1
+        ],
+        [
+          127,
+          1
+        ],
+        [
+          181,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          105,
+          1
+        ],
+        [
+          120,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 236,
+      "F": "0x33f4f3dee",
+      "H": [
+        "0xdbbb20685119dbfbd3074e200fc135bbf8b3d"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 7,
+      "degree": 10,
+      "orbit": 20,
+      "positive_degree": 40,
+      "positive_support": [
+        [
+          221,
+          1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          201,
+          1
+        ],
+        [
+          216,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 240,
+      "F": "0xc435cbe7e0",
+      "H": [
+        "0x326358255f667844ee993b1ae40c6eae28bfcb"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 8,
+      "degree": 10,
+      "orbit": 20,
+      "positive_degree": 40,
+      "positive_support": [
+        [
+          281,
+          1
+        ],
+        [
+          301,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          261,
+          1
+        ],
+        [
+          276,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 240,
+      "F": "0xd2f4f3610b",
+      "H": [
+        "0x2eb060db669209f579da85e64962a4e652eea6"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 9,
+      "degree": 10,
+      "orbit": 20,
+      "positive_degree": 40,
+      "positive_support": [
+        [
+          341,
+          1
+        ],
+        [
+          361,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          321,
+          1
+        ],
+        [
+          336,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 240,
+      "F": "0x75540a7f45",
+      "H": [
+        "0x17170c7aa638f193dd04231cdbcdc3e8a12442"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 10,
+      "degree": 10,
+      "orbit": 20,
+      "positive_degree": 40,
+      "positive_support": [
+        [
+          401,
+          1
+        ],
+        [
+          421,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          381,
+          1
+        ],
+        [
+          396,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 240,
+      "F": "0x77a1dd1a8a",
+      "H": [
+        "0xf4d794bb2e258159e7ef9c00b9d3bfc055a89"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 11,
+      "degree": 10,
+      "orbit": 20,
+      "positive_degree": 40,
+      "positive_support": [
+        [
+          217,
+          1
+        ],
+        [
+          441,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          222,
+          1
+        ],
+        [
+          237,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 240,
+      "F": "0x1128afbc524",
+      "H": [
+        "0x29f702fc6034a42e9a7c091c52b21963a047c4"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 12,
+      "degree": 10,
+      "orbit": 20,
+      "positive_degree": 40,
+      "positive_support": [
+        [
+          273,
+          1
+        ],
+        [
+          461,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          293,
+          3
+        ],
+        [
+          298,
+          1
+        ]
+      ],
+      "rank": 150,
+      "columns": 240,
+      "F": "0x1890dd12988",
+      "H": [
+        "0x5f5ffba62dcfe4f9d30252ca4cb86051b4ee"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 13,
+      "degree": 10,
+      "orbit": 20,
+      "positive_degree": 40,
+      "positive_support": [
+        [
+          336,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          341,
+          1
+        ],
+        [
+          356,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 240,
+      "F": "0x1aa4d24ca1",
+      "H": [
+        "0x195e0eeccd648466a6829f5ab3e2c43cc76c16"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 14,
+      "degree": 10,
+      "orbit": 20,
+      "positive_degree": 40,
+      "positive_support": [
+        [
+          400,
+          1
+        ],
+        [
+          501,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          405,
+          1
+        ],
+        [
+          420,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 240,
+      "F": "0x1d2ddae1a5d",
+      "H": [
+        "0x2b8b868649096e5ca15981b2056b977b0f5a93"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 15,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          541,
+          1
+        ],
+        [
+          561,
+          1
+        ],
+        [
+          581,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          521,
+          1
+        ],
+        [
+          536,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x14cb192c535",
+      "H": [
+        "0xd6c47fe59a4c0e90714bf97052f46ed5030b2"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 16,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          621,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          601,
+          1
+        ],
+        [
+          616,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x8d077a0f5ce",
+      "H": [
+        "0x30b771ed0e2550c59849169ac7329fa6562164"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 17,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          661,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          641,
+          1
+        ],
+        [
+          656,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x107ff717143e",
+      "H": [
+        "0x25e460d1068b4300ef456b5b93db2c9e48bf5e"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 18,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          553,
+          1
+        ],
+        [
+          578,
+          1
+        ],
+        [
+          701,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          681,
+          1
+        ],
+        [
+          696,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x881dc14330d",
+      "H": [
+        "0x1b2b02b389af045a290c693d9ca7689ff1929d"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 19,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          533,
+          1
+        ],
+        [
+          681,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          553,
+          3
+        ],
+        [
+          558,
+          1
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x1dfd6a0e047f",
+      "H": [
+        "0x53ac2350d58fe9f0f7e0bdec7e0da277092a1"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 20,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          761,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          741,
+          1
+        ],
+        [
+          756,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0xd169e198b66",
+      "H": [
+        "0x18fa6cf265c91c786fccc92d8a646c635aa34"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 21,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          801,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          781,
+          1
+        ],
+        [
+          796,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x576080fad5d",
+      "H": [
+        "0x1aa1d6d5ce22483e1b17d531f05f609e5a29f2"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 22,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          537,
+          1
+        ],
+        [
+          700,
+          1
+        ],
+        [
+          821,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          562,
+          1
+        ],
+        [
+          577,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x6ac413646ba",
+      "H": [
+        "0x7c0edf9542b93cf332f195200690c2696ae7b"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 23,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          861,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          841,
+          1
+        ],
+        [
+          856,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x1c3e4839b4ba",
+      "H": [
+        "0xbbac7c1ef0301b507d48ef47d700bbe805a63"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 24,
+      "degree": 11,
+      "orbit": 20,
+      "positive_degree": 44,
+      "positive_support": [
+        [
+          901,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          881,
+          1
+        ],
+        [
+          896,
+          3
+        ]
+      ],
+      "rank": 150,
+      "columns": 244,
+      "F": "0x1bb374dcf4ba",
+      "H": [
+        "0x1cfcc2c4374e29b7d25986fa788934d9913532"
+      ],
+      "status": "NONPRINCIPAL"
+    }
+  ],
+  "elapsed": 3.6078157878946513
+}

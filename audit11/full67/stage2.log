@@ -1,0 +1,19 @@
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/full67/units_data.m"
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/sources67.m"
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=1 degree=7 orbit=33 target_degrees=[ 28 ] weights=[ 1 ] elapsed=1.100
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=2 degree=8 orbit=33 target_degrees=[ 8, 24 ] weights=[ 1, 1 ] elapsed=2.630
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=3 degree=8 orbit=33 target_degrees=[ 8, 24 ] weights=[ 1, 1 ] elapsed=4.180
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=4 degree=9 orbit=33 target_degrees=[ 36 ] weights=[ 1 ] elapsed=5.650
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=5 degree=9 orbit=33 target_degrees=[ 36 ] weights=[ 1 ] elapsed=7.070
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=6 degree=9 orbit=11 target_degrees=[ 36 ] weights=[ 1 ] elapsed=8.330
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=7 degree=10 orbit=33 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=9.920
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=8 degree=10 orbit=33 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=11.480
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=9 degree=11 orbit=33 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=13.510
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=10 degree=11 orbit=33 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=15.550
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=11 degree=11 orbit=33 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=17.630
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=12 degree=11 orbit=33 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=19.720
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=13 degree=11 orbit=33 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=21.760
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=14 degree=11 orbit=33 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=23.800
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=15 degree=11 orbit=33 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=25.830
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=67 source=16 degree=11 orbit=33 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=27.880
+AUDIT_ACTUAL_HECKE_JETS_COMPLETE N=67 sources=16 elapsed=27.940

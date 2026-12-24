@@ -1,0 +1,14 @@
+NONIC83_CANONICAL_UNIT_NEWFORMS dimensions=[ 1, 1, 5, 6, 14, 60, 60, 140 ] time=0.260
+NONIC83_CANONICAL_UNIT_EIGENFORM dimension=1 accumulated=1 time=0.450
+NONIC83_CANONICAL_UNIT_EIGENFORM dimension=1 accumulated=2 time=0.460
+NONIC83_CANONICAL_UNIT_EIGENFORM dimension=5 accumulated=7 time=0.660
+NONIC83_CANONICAL_UNIT_EIGENFORM dimension=6 accumulated=13 time=0.880
+NONIC83_CANONICAL_UNIT_EIGENFORM dimension=14 accumulated=27 time=1.180
+NONIC83_CANONICAL_UNIT_EIGENFORM dimension=60 accumulated=87 time=1.610
+NONIC83_CANONICAL_UNIT_EIGENFORM dimension=60 accumulated=147 time=2.020
+NONIC83_CANONICAL_UNIT_EIGENFORM dimension=140 accumulated=287 time=3.010
+NONIC83_CANONICAL_UNIT_SATURATED_BASIS rank247=true precision1300=true Sturm_weight2=310 diamond2order41=true time=7.740
+NONIC83_TATE_UNIT_SERIES valuation_x=-1 valuation_y=-1 absolute_precision_x=2112 absolute_precision_y=2111 time=7.760
+NONIC83_CANONICAL_UNIT_RELATIONS x=184 y=180 exact_global_order_lower_bound=1518 section_degree_bounds=[676,680] time=10.210
+GLOBAL_POINT_DIAMOND2_INVERSE_CERTIFIED N=89 zero_order1290 pole_bound=680
+AUDIT_FULL_MODEL_COMPLETE N=89 genus=287 primitive=3 precision=1520 pole_bounds=[ 104, 108 ] elapsed=12.630

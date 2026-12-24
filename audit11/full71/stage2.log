@@ -1,0 +1,18 @@
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/full71/units_data.m"
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/sources71.m"
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=1 degree=7 orbit=5 target_degrees=[ 28 ] weights=[ 1 ] elapsed=1.420
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=2 degree=7 orbit=35 target_degrees=[ 28 ] weights=[ 1 ] elapsed=2.800
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=3 degree=8 orbit=35 target_degrees=[ 16, 16 ] weights=[ 1, 1 ] elapsed=4.730
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=4 degree=10 orbit=35 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=6.730
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=5 degree=10 orbit=35 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=8.770
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=6 degree=10 orbit=35 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=10.790
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=7 degree=10 orbit=35 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=12.820
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=8 degree=11 orbit=35 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=15.450
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=9 degree=11 orbit=35 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=18.080
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=10 degree=11 orbit=35 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=20.720
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=11 degree=11 orbit=35 target_degrees=[ 44 ] weights=[ 1 ] elapsed=22.750
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=12 degree=11 orbit=35 target_degrees=[ 44 ] weights=[ 1 ] elapsed=24.380
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=13 degree=11 orbit=35 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=27.000
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=14 degree=11 orbit=35 target_degrees=[ 44 ] weights=[ 1 ] elapsed=28.990
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=71 source=15 degree=11 orbit=35 target_degrees=[ 44 ] weights=[ 1 ] elapsed=30.640
+AUDIT_ACTUAL_HECKE_JETS_COMPLETE N=71 sources=15 elapsed=30.710

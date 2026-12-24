@@ -1,0 +1,13 @@
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/full103/units_data.m"
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/sources103.m"
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=1 degree=10 orbit=51 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=10.510
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=2 degree=10 orbit=51 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=20.880
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=3 degree=10 orbit=51 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=31.120
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=4 degree=10 orbit=51 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=41.440
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=5 degree=11 orbit=51 target_degrees=[ 44 ] weights=[ 1 ] elapsed=51.590
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=6 degree=11 orbit=51 target_degrees=[ 44 ] weights=[ 1 ] elapsed=62.620
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=7 degree=11 orbit=51 target_degrees=[ 44 ] weights=[ 1 ] elapsed=77.280
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=8 degree=11 orbit=51 target_degrees=[ 44 ] weights=[ 1 ] elapsed=93.860
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=9 degree=11 orbit=51 target_degrees=[ 44 ] weights=[ 1 ] elapsed=108.260
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=103 source=10 degree=11 orbit=51 target_degrees=[ 44 ] weights=[ 1 ] elapsed=122.420
+AUDIT_ACTUAL_HECKE_JETS_COMPLETE N=103 sources=10 elapsed=122.590

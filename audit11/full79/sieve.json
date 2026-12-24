@@ -1,0 +1,237 @@
+{
+  "N": 79,
+  "status": "PASS",
+  "canonical_genus": 222,
+  "alpha_coefficients": {
+    "1": 1,
+    "0": -1
+  },
+  "section_degree": 1,
+  "dimension": 222,
+  "product_dimension": 663,
+  "Sturm_bound": 1040,
+  "precision": 1300,
+  "source_orbits": 5,
+  "nonprincipal": 5,
+  "exceptions": [],
+  "results": [
+    {
+      "source": 1,
+      "degree": 9,
+      "orbit": 39,
+      "positive_degree": 63,
+      "positive_support": [
+        [
+          39,
+          3
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          64,
+          1
+        ],
+        [
+          80,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          63,
+          1
+        ],
+        [
+          79,
+          1
+        ]
+      ],
+      "rank": 222,
+      "columns": 504,
+      "F": "0x1ddf9971677b5d3a",
+      "H": [
+        "0x33b1e484b8839818b0adbeac54975ba34844ea7c60fa6afd46f57c16"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 2,
+      "degree": 9,
+      "orbit": 39,
+      "positive_degree": 63,
+      "positive_support": [
+        [
+          13,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          119,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          12,
+          1
+        ],
+        [
+          35,
+          1
+        ],
+        [
+          75,
+          2
+        ],
+        [
+          76,
+          1
+        ],
+        [
+          118,
+          1
+        ]
+      ],
+      "rank": 222,
+      "columns": 504,
+      "F": "0xcbaa759c2b3666",
+      "H": [
+        "0x13fd471a4dd3acfe5da8b732932f6f2d8461dd59e359aab2fdf185f6"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 3,
+      "degree": 11,
+      "orbit": 39,
+      "positive_degree": 77,
+      "positive_support": [
+        [
+          195,
+          3
+        ],
+        [
+          197,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          157,
+          2
+        ],
+        [
+          158,
+          1
+        ],
+        [
+          196,
+          1
+        ]
+      ],
+      "rank": 222,
+      "columns": 518,
+      "F": "0xf60fb2d0e6d92d52013",
+      "H": [
+        "0x49136044eefe6f62b095f9469f907cd955795baef03c6565562da9d"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 4,
+      "degree": 11,
+      "orbit": 39,
+      "positive_degree": 77,
+      "positive_support": [
+        [
+          273,
+          3
+        ],
+        [
+          275,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          235,
+          2
+        ],
+        [
+          236,
+          1
+        ],
+        [
+          274,
+          1
+        ]
+      ],
+      "rank": 222,
+      "columns": 518,
+      "F": "0x10d3ee4c0a020914311f",
+      "H": [
+        "0x9a0a211734a09f72b03d1d424d3ff940febd9c61b30f47f020c03c2"
+      ],
+      "status": "NONPRINCIPAL"
+    },
+    {
+      "source": 5,
+      "degree": 11,
+      "orbit": 39,
+      "positive_degree": 77,
+      "positive_support": [
+        [
+          351,
+          3
+        ],
+        [
+          353,
+          1
+        ]
+      ],
+      "negative_support": [
+        [
+          313,
+          2
+        ],
+        [
+          314,
+          1
+        ],
+        [
+          352,
+          1
+        ]
+      ],
+      "rank": 222,
+      "columns": 518,
+      "F": "0xc74e968db377cc5203e",
+      "H": [
+        "0x3f13290cfb33226690798cd1e7d5e6d2a23881912f4ecf44ee4c82d5"
+      ],
+      "status": "NONPRINCIPAL"
+    }
+  ],
+  "elapsed": 7.517378752119839
+}

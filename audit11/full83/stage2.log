@@ -1,0 +1,17 @@
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/full83/units_data.m"
+Loading "/home/fnajman/Documents/Codex/2026-10-28/on-this-computer-there-are-a/work/audit11/sources83.m"
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=1 degree=9 orbit=41 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=4.960
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=2 degree=9 orbit=41 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=9.830
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=3 degree=9 orbit=41 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=14.670
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=4 degree=9 orbit=41 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=19.520
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=5 degree=9 orbit=41 target_degrees=[ 9, 9, 18 ] weights=[ 1, 1, 1 ] elapsed=24.380
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=6 degree=10 orbit=41 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=28.200
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=7 degree=10 orbit=41 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=31.990
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=8 degree=10 orbit=41 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=35.790
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=9 degree=10 orbit=41 target_degrees=[ 10, 30 ] weights=[ 1, 1 ] elapsed=39.550
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=10 degree=11 orbit=41 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=44.510
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=11 degree=11 orbit=41 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=49.450
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=12 degree=11 orbit=41 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=54.370
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=13 degree=11 orbit=41 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=59.280
+AUDIT_ACTUAL_HECKE_JETS_SOURCE N=83 source=14 degree=11 orbit=41 target_degrees=[ 11, 11, 22 ] weights=[ 1, 1, 1 ] elapsed=64.240
+AUDIT_ACTUAL_HECKE_JETS_COMPLETE N=83 sources=14 elapsed=64.320
