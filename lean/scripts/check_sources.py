@@ -2,6 +2,8 @@
 
 The Stage 2 auxiliary Sage calculation at level 37 has moved into this
 package. Its original identifier is retained in the Lean provenance table.
+The Stage 4 intermediate files marked "regenerated" are reproduced separately
+by scripts/sieve/regenerate.py. They are outside this checkout.
 """
 from pathlib import Path
 import hashlib
@@ -50,6 +52,6 @@ for name, sha in sorted(pairs):
 for file, expected in sources.items():
     if hashlib.sha256(file.read_bytes()).hexdigest() != expected:
         raise SystemExit(f"Changed file: {file.relative_to(repo)}")
-if len(sources) != 185:
-    raise SystemExit(f"Expected 185 source digests, found {len(sources)}")
+if len(sources) != 195:
+    raise SystemExit(f"Expected 195 source digests, found {len(sources)}")
 print(f"Verified {len(sources)} source digests.")

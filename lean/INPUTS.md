@@ -1,6 +1,6 @@
-# Inputs to `Paper57.Stage3.main`
+# Inputs to `Paper57.Stage4.main`
 
-Start with [`Stage3.Inputs`](Paper57/Stage3/Main.lean). Each heading links to the Lean
+Start with [`Stage4.Inputs`](Paper57/Stage4/Main.lean). Each heading links to the Lean
 declaration. The labels in the third column link to the [manuscript](../paper/sections/).
 
 ## How to read the index
@@ -14,14 +14,14 @@ declaration. The labels in the third column link to the [manuscript](../paper/se
 | data | An object or function supplied as input |
 | untagged | See the field type in the linked Lean declaration |
 
-[`inventory.py`](scripts/inventory.py) finds 124 structures by following field types and
+[`inventory.py`](scripts/inventory.py) finds 137 structures by following field types and
 `extends` clauses. It extracts tags from documentation comments. This is a heuristic index.
 It skips structure parameters and can include extra structures when several share a name.
 For example, the index includes `DivCurve.Link`, `DivRed.Link` and `DivAction.Link` even
 though their instances are constructed from other inputs. Consult the Lean types for the
 exact hypotheses.
 
-## [`Inputs`](Paper57/Stage3/Main.lean#L35)
+## [`Inputs`](Paper57/Stage4/Main.lean#L18)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
@@ -29,14 +29,16 @@ exact hypotheses.
 | `large` | structure |  | the remaining inputs of Proposition 4.11 |
 | `loc` | structure |  | Sections 5 and 6, over the models of `core` |
 
-## [`Core4`](Paper57/Stage3/Final.lean#L118)
+## [`Core5`](Paper57/Stage4/Final4.lean#L66)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `X` | structure |  | Abstract data: the closed points of the curves `X₁(p)` (shared interface). |
-| `link` | M | [`sec:trace`](../paper/sections/02_notation.tex#L16) | (M) `sec:trace`: the closed point of a witness is non-cuspidal of degree dividing `d`. |
-| `G` | structure | [`lem:CM`](../paper/sections/02_notation.tex#L31) | Abstract data: geometric points, Galois and diamond actions, the data of `lem:CM`. |
-| `geomB` | M, E, E, M | [`lem:CM`](../paper/sections/02_notation.tex#L31), [Silverman, Cor. III.5.6, III.9.4] | (M, E, E/O) closed points are Galois orbits; the diamond action; `lem:CM` from Silverberg (E), with the automorphism step proved from narrower inputs (track B, `FixedCM.X1GeomLinkB`, whose `toLink` gives Stage 2's `X1GeomLink`; `fixed_cm` is `FixedCM.fixed_cm_of`), with the last step of the paper's proof of `lem:CM` (`cm_field`) narrowed by track F (`X1GeomLinkBF`, `Leaves.Bundles.CMInputsF`: the Galois descent proved, (E)+(M) `cmIn_of` [Silverman, Cor. III.5.6, III.9.4]). |
+| `cusps` | structure |  | Abstract data: the cusps of `X₁(p)` over `ℚ` with their degrees and the diamond operators on them. The closed points of `X₁(p)` over `ℚ` are those of the concrete model `Geom.tcModel cusps.toCuspData`: the non-cuspidal ones are the closed points of Tau Ceti's `Y₁(p)_ℚ` (`TauCeti.AlgebraicGeometry.UniversalTate.yOne`) with their residue degrees and the concrete diamond operators (`Geom.diaYc`), and the point of a witness is its moduli point (`Geom.witnessCl`). Replaces Stage 2's abstract `X : X1Model`. Outside the paper's range (review Geom, should-fix 2): for `p = 4` and composite `p` the non-cuspidal points are the genuine closed points of `Y₁(p)_ℚ`, with `⟨a⟩ = id`; for `p < 4` there is one placeholder point `small` of degree `1`. The fields that mention `X` or `G` without a guard `p` prime `≥ 5`: `hR` (`RedLink.red_deg`, `red_dia`; conventions in the docstring of `hR`), `geomB.cmF` (`CMInputsF`) and the CM-field inputs (true for `p ≥ 4`; at `small` they need placeholder CM data), `gcusps` (`GeomCuspData`) and `cusp_pos` (true if `Cusp p` at the other levels is the actual cusps or empty), `P.c0` (needs `X.Cl p` inhabited). Every other field is guarded or at a fixed prime level. |
+| `cusp_pos` | M |  | (M) the cusps have positive degree |
+| `gcusps` | M |  | Abstract data: the geometric cusps of `X₁(p)` with the Galois action and the (M) facts that the closed cusps are their Galois orbits (`Geom.GeomCuspData`). The geometric points of `X₁(p)` are those of the concrete model `Geom.tcGeom gcusps gextra`: the non-cuspidal ones are the `ℚ̄`-points of Tau Ceti's `Y₁(p)` (embeddings of residue fields into `ℚ̄`), with `Gal(ℚ̄/ℚ)` acting by composition. Replaces Stage 2's abstract `G : X1Geom X`. |
+| `gextra` | structure |  | Abstract data: the diamond operators on the geometric cusps, the orders of the automorphism groups of CM curves and the CM predicate (`Geom.GeomExtra2`); the diamond operators on the `ℚ̄`-points of `Y₁(p)` are concrete (`Geom.gdiaT`) |
+| `geomB` | M, E |  | (M, E, E/O) as `geomB` of Stage 3 (`X1GeomLinkBF`), without the fields `curve_valid` (closed points are the Galois orbits of geometric points) and `cl_gdia`, `gdia_mul`, `gdia_pm1` (the diamond operators), which hold for the concrete model (`Geom.tcGeom_valid`, `Geom.tcGeom_cl_gdia`, `Geom.tcGeom_gdia_mul`, `Geom.tcGeom_gdia_pm1`) given the same facts on the cusps (`cuspDia`). |
+| `cuspDia` | M |  | (M) the diamond facts of `X1GeomLinkBF` restricted to the (abstract) cusps |
 | `Q` | structure |  | Abstract data: `X₀(p)`, `X_H` (`#H = (p-1)/(2 str(p))`) and the quotient maps. |
 | `quot` | M |  | (M) The quotient maps are morphisms over `ℚ`, `X₁(p) → X₀(p)` is `Δ(p)`-invariant. |
 | `P` | structure |  | Abstract data: divisor classes over `ℚ`, `T₂`, `⟨a⟩`, a rational cusp. |
@@ -51,15 +53,14 @@ exact hypotheses.
 | `gon_bound` | E |  | (E) as `GlobalCore.gon_bound`. |
 | `gon_47` | E |  | (E) as `GlobalCore.gon_47`. |
 | `picDia` | M |  | (M) `⟨1⟩ = 1` and `⟨ab⟩ = ⟨a⟩⟨b⟩` on `Pic p`. |
-| `lem_finite_gen` | E | [`lem:finite`](../paper/sections/02_notation.tex#L56), [`prop:subcover`](../paper/sections/04_global.tex#L210) | (E) `lem:finite` for `H` trivial (Kato), in its general form: `α J₁(p)(ℚ)` is finite for every `α ∈ ℤ[Δ(p)]` with `χ(α) = 0` for the trivial and the strange characters. Stage 1's `lem_finite`, the instance `lem_finite_H` used for `DS75`, and the instance for `α = (σ-1)(1+u)` used for `prop:subcover` are derived from it. |
+| `kato4` | E, M, F | [kato, Cor. 14.3 (2)] | (E)+(M)+(F) track K's single Kato input on the core's data (`Kato.KatoCore4`): the newform decomposition of `J₁(p)` as data (`NewformData`: orbits, characters, `L(f,1) = 0`, `A_f(ℚ)`, the projections), (E) Kato's theorem `[kato, Cor. 14.3 (2)]` (field `model.kato`, the only appeal to Kato), (E)/(M) the classical decomposition and diamond facts (Shimura's isogeny decomposition, multiplicity one; relabelled after review K), and the (F) winding record `J1_rec` at `41, 47, 59, 71`. Gives `lem_finite_gen` (`KatoCore4.lem_finite_gen`) and `J1_finite` (`KatoCore4.J1_finite`), and track J's Kato premises at the seven keys (`LocalInputs11.katoB`). |
 | `lem_torsion_b` | E | [`lem:torsion`](../paper/sections/02_notation.tex#L64) | (E) `lem:torsion` b) for `H` trivial on the model: `A₂` kills `J₁(p)(ℚ)_tors`. |
 | `picComm` | M | [`prop:DS41`](../paper/sections/04_global.tex#L132) | (M) `T₂` commutes with the diamond operators on `Pic p` (used to prove `prop:DS41`). |
-| `J1_finite` | E | [`lem:finite`](../paper/sections/02_notation.tex#L56), [DKSS, Proposition 3.1] | (E) `lem:finite`, last sentence (`[DKSS, Proposition 3.1]`): `J₁(p)(ℚ)` is finite for `p ∈ {41, 47, 59, 71}`. |
 | `closedIn` | E, M | [`lem:closed`](../paper/sections/02_notation.tex#L96), [Hartshorne, II.6.9] | (E), (M) the narrower inputs of `lem:closed` (track B, `Closed.ClosedInputs`: (E) `deg f` is the degree of the polar divisor [Hartshorne, II.6.9]; (M) the definitions of gonality and polar divisor and linear equivalence over `ℚ`). Replaces Stage 2's field `closed`, category O (`Closed.closed_of`). |
 | `dst22` | E | [DSt, Proposition 2.2] | (E) `[DSt, Proposition 2.2]` for `A₂`, see `DSt22`. |
 | `F` | structure |  | Abstract data: the closed points of `X₁(p)_{𝔽₂}` (track A's model, shared). |
 | `R` | structure |  | Abstract data: the specialisation of closed points of `X₁(p)` modulo `2` (shared). |
-| `hR` | M |  | (M) specialisation preserves degree and commutes with the diamond operators, at every prime (track A's `RedLink`; Stage 2's `SubcoverInputs.red` at `97, 101, 193` is derived from it). OPEN (review A, should-fix 3): `Sieve.RedLink.red_dia` and `red_deg` are unguarded (all `p`, all `a`, no `p ∤ a`); they are consistent only under the convention `⟨a⟩ := ⟨a mod p⟩` with `⟨0⟩` a fixed map (e.g. `⟨a⟩ := id` on `X` and `F` when `p ∣ a`), and for composite or small `p` the types are junk. `Global.RedLinkAt.red_dia` is guarded; guarding the Stage 2 structure would remove the convention (a Stage 2 edit). |
+| `hR` | M |  | (M) specialisation preserves degree and commutes with the diamond operators, at every prime (track A's `RedLink`; Stage 2's `SubcoverInputs.red` at `97, 101, 193` is derived from it). `Sieve.RedLink.red_dia` and `red_deg` are unguarded (all `p`, all `a`, no `p ∤ a`; review A, should-fix 3). For the concrete `X` they force conventions at the levels outside the paper's range (review Geom, should-fix 1): (1) for `p` prime `≥ 5` and `p ∣ a`, `F.dia a = id` on the image of the reduction and `cusps.diaC a = id`; (2) for `p < 4`, a divisor of degree `1` on `F.Pt p` for the placeholder point `small`; (3) for composite `p ≥ 4`, points of `F.Pt p` matching the closed points of `Y₁(p)_ℚ`, on which `X.dia = id`. The field alone is satisfiable over the concrete `X` (`Geom.redLink_tcModel_of`: the guarded `Comp.RedLinkG` of a reduction map gives a model with track M's junk `F`, `R`); its joint satisfiability with the other fields over `F` is not proved (review M, should-fix 2). `Global.RedLinkAt.red_dia` is guarded; guarding the Stage 2 structure would remove the conventions (a Stage 2 edit). |
 | `RC` | structure |  | Abstract data: the rational cusps (shared). |
 | `ratCusp` | M |  | (M) `RatCuspLink` at every prime `p ≥ 5` (rational cusps are cusps of degree `1`, permuted freely by `Δ(p)`, `Δ(p)` preserves the non-cuspidal points, every `𝔽₂`-rational cusp is the reduction of a rational cusp). Stage 2's `SubcoverInputs.ratCusp` is an instance. |
 | `RP` | structure |  | Abstract data: divisor classes on `X₁(p)_{𝔽₂}` and the reduction of classes (shared). |
@@ -67,7 +68,7 @@ exact hypotheses.
 | `M` | structure |  | Abstract data: `X_H` modulo `2`, for the `H` of `Q` (of order `(p-1)/(2 str(p))`). |
 | `xh2B` | M, E, M, E | [`lem:subcover`](../paper/sections/04_global.tex#L202) | (M, E) the inputs of `lem:subcover` at `p = 97, 101, 193`, with `h = (p-1)/(2 str(p)) = #H`, with the moduli step proved (track B, `SubcoverMod.XH2LinkB`: (M) the moduli data `FrobPt.Valid`, (E) the characteristic polynomial and degree form of the Frobenius composed with an automorphism; `toLink` gives Stage 2's `XH2Link`). |
 
-## [`LargeInputs4`](Paper57/Stage3/Final.lean#L570)
+## [`LargeInputs5`](Paper57/Stage4/Final4.lean#L522)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
@@ -75,7 +76,7 @@ exact hypotheses.
 | `C` | E | [`cor:bound`](../paper/sections/04_global.tex#L87), [`lem:intersection`](../paper/sections/04_global.tex#L12), [`prop:dyadic`](../paper/sections/04_global.tex#L53) | The inputs of `cor:bound`: the narrower inputs of `lem:intersection` and of `prop:dyadic` (tracks B and D), (E) Hasse and Waterhouse, and the datum `WindIndep`. |
 | `nonstrangeH` | F, M, E | [`lem:nonstrange`](../paper/sections/04_global.tex#L142), [DSt, Def. 5.1] | (F), (M), (E) the narrower inputs of the `nonstrange` records (track E, `Nonstrange.NonstrangeInputs`, for the rows of `largeRows`): (F) per pair `(p, n)` what the computation certifies (an auxiliary prime `q` with `q ∤ 6p(p-1)`, `n ∣ q - 1`, and a Padé certificate of linear complexity `k = dim V₀` for `d = 19, …, 22`, resp. Magma's `BerlekampMassey` linear complexity for the `615` pairs of `d = 18`); (M), (E) an integral model (track H, `Final2.NonstrangeH`: the cuspidal lattice step proved) reducing to the `𝔽_q` run and base-changing to `ℂ` for every even character of order `n`; (E) the projection of `{0,∞}` to an eigenspace is a non-zero multiple of `L(f,1)` [Merel 1994, Prop. 14], [Diamond–Shurman, Prop. 5.10.1, Thm 5.10.2]; (M, definition) [DSt, Def. 5.1]. `lem:nonstrange` itself and the certificate step are proved (`Nonstrange.nonstrange_strangeOrd`). Replaces Stage 1's field `nonstrange` (finite evidence resting on `lem:nonstrange`, category O). The narrowing is semantic, not formal: the modular-symbol spaces are abstract data, so these inputs are formally equivalent to the old field (review E). |
 
-## [`LocalInputs10`](Paper57/Stage3/Final.lean#L392)
+## [`LocalInputs11`](Paper57/Stage4/Final4.lean#L325)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
@@ -103,16 +104,18 @@ exact hypotheses.
 | `records97` | F |  | (F) the type records of the sieve at `97` |
 | `rep41` | data |  | the closed point of each census source at `41` |
 | `census41` | M/F |  | (M/F) the census at `41` (`ss5_sq` from `frob2`, `deg_dia`/`A_dia` from `equiv`, `o14_orbit` by definition of `excOf`) |
-| `records41` | F |  | (F) the records of the sieve at `41` |
+| `rest41` | F |  | (F) the native-Magma fields `ss`, `nc` of `Records41`, verbatim (`Sieve.Records41Rest`) |
+| `sieve41` | M, E, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), (E)+(M) and (M) with (F) data, (F): the inputs of track S's `lem:mult` certificates for the fields `single`, `pair8`, `mixed` of `records41`: (M) `PrincipalLink` (the abstract `HeckeF2.Principal` is principality in the function field `K` of `X₁(41)_{𝔽₂}`, `TauCeti.IsFunctionField (ZMod 2) K`, closed points = places), (E)+(M) with (F) data `SectionRing` (a basis of `H⁰(2K) = L(A)`, independent products, the multiplication table from `q`-expansions), (M) with (F) data `MultIdent` per certificate (the record divisor maps to `U − V`, the evaluation rows are the jets along `U` and `V`), (F) the non-ordinary sources; the tables, jet rows and Hecke/diamond supports are computed data that Lean does not check (review S); `lem:mult` (Codex's `CanonicalRing.lean`, `Sieve.MultKer`), the quotient maps, the matrix assembly and the ranks of 498 certificates are kernel-checked (track S, `Sieve.records41_of`); the certificates come from fresh runs of the archive's audit scripts on `degree16/sources41.m` (the degree-16 matrices are not archived), reproducing the archive's counts and exceptions. Narrows the (F) record `Records41`. |
 | `rep43` | data |  | the closed point of each census source at `43` |
 | `census43` | M/F |  | (M/F) the census at `43` (`cube_fixed` from `frob2`, `deg_dia`/`A_dia` from `equiv`, the orbit fields by definition of `excOf`) |
-| `records43` | F |  | (F) the records of the sieve at `43` |
+| `rest43` | F |  | (F) the native-Magma fields `ss7`, `nc7` of `Records43`, verbatim (`Sieve.Records43Rest`) |
+| `sieve43` | M, E, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), (E)+(M) and (M) with (F) data, (F): the inputs of track S's `lem:mult` certificates for the fields `single`, `pair8`, `mixed` of `records43`: (M) `PrincipalLink` (the abstract `HeckeF2.Principal` is principality in the function field `K` of `X₁(43)_{𝔽₂}`, `TauCeti.IsFunctionField (ZMod 2) K`, closed points = places), (E)+(M) with (F) data `SectionRing` (a basis of `H⁰(2K) = L(A)`, independent products, the multiplication table from `q`-expansions), (M) with (F) data `MultIdent` per certificate (the record divisor maps to `U − V`, the evaluation rows are the jets along `U` and `V`), (F) the non-ordinary sources; the tables, jet rows and Hecke/diamond supports are computed data that Lean does not check (review S); `lem:mult` (Codex's `CanonicalRing.lean`, `Sieve.MultKer`), the quotient maps, the matrix assembly and the ranks of 452 certificates are kernel-checked (track S, `Sieve.records43_of`); fresh runs on `degree16/sources43.m` as at `41`. Narrows the (F) record `Records43`. |
 | `rep113` | data |  | the closed point of each census source at `113` |
 | `census113` | M/F |  | (M/F) the census at `113` (`frob2` is `frob2`, `deg_dia`/`A_dia` from `equiv`, `exc_fix` from `fix.o8`, `o8_orbit` by definition of `excOf`) |
 | `records113` | F |  | (F) the records of the sieve at `113` |
 | `rep37` | data |  | the closed point of each census source at `37` |
 | `census37` | M/F |  | (M/F) the census at `37` (`deg_dia` from `equiv`, the orbit fields by definition of `excOf`) |
-| `records37` | F, M |  | (F) + (M) the records of the sieve at `37` |
+| `sieve37` | M, E, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), (E)+(M) and (M) with (F) data, (F): the inputs of track S's `lem:mult` certificates for the whole record `records37`: (M) `PrincipalLink` (the abstract `HeckeF2.Principal` is principality in the function field `K` of `X₁(37)_{𝔽₂}`, `TauCeti.IsFunctionField (ZMod 2) K`, closed points = places), (E)+(M) with (F) data `SectionRing` (a basis of `H⁰(2K) = L(A)`, independent products, the multiplication table from `q`-expansions), (M) with (F) data `MultIdent` per certificate (the record divisor maps to `U − V`, the evaluation rows are the jets along `U` and `V`), (F) the non-ordinary sources; the tables, jet rows and Hecke/diamond supports are computed data that Lean does not check (review S); `lem:mult` (Codex's `CanonicalRing.lean`, `Sieve.MultKer`), the quotient maps, the matrix assembly and the ranks of 21 certificates are kernel-checked (track S, `Sieve.records37_of`). Narrows the (F) record `Records37` (narrowed, not removed). |
 | `fix` | F |  | (F) the stabiliser facts of Table 7 at the census sources (`StabFixSrc`; Stage 2's `StabFix` for the orbits `excOf` is derived, `StabFixSrc.toStabFix`) |
 | `heckeT` | structure |  | Abstract data (track A3): the Hecke correspondences `T_q` for odd `q` (over `ℚ`, on the core's `Pic p`, and over `𝔽₂`). |
 | `heckeNew` | E | [`lem:hecke`](../paper/sections/05_local.tex#L69) | (E, M) track A3: the new facts of `lem:hecke` (`HeckeNew`), on the core's models. |
@@ -120,54 +123,56 @@ exact hypotheses.
 | `lift37` | F, M |  | (F) + (M) the explicit point behind the second `O₁₀` at `37` (`Lift37Src`: its reduction is source `12`, `audit11/stabilizers.log:12`) |
 | `lift43` | F, M |  | (F) + (M) the explicit point behind `O₁₄` at `43` (`Lift43Src`: its reduction is source `91`, `degree16/lift43_14.log` line 2) |
 | `rel` | E, E/O, M, F | [`lem:relD`](../paper/sections/02_notation.tex#L170) | (E), (E/O), (M), (F) (see the fields of `RelInputs10`) A5's relative inputs with `lem:relD` only at `(53, key53, 21, 1)` and no record at `61` (`RelInputs10`), over `Core3.stab`. |
-| `fi` | E, F, M |  | (E), (E+F), (F), (M) (see the fields of `FIInputs10`) the formal-immersion inputs restricted to the keys used, with the record and premise at `(22, 61)` (`FIInputs10`). |
-| `relDH` | E, M, O | [`lem:relD`](../paper/sections/02_notation.tex#L170), [`lem:relative`](../paper/sections/02_notation.tex#L160), [`prop:53`](../paper/sections/06_exceptions.tex#L43) | (E)+(M), (M), with (O) inside `fF_zero` the narrower inputs of `lem:relD` at `(53, key53, 21, 1)` (tracks D and H, `Final2.RelDH.RelD53InputsH`, over the formal-immersion data `fi.FD`): the premise is `fi.premise53` (stated once); the choice of the `g_i` in `lem:relative` and the descent step of `prop:53` are proved; (M) formal coordinates of `J₁(53)` over `ℤ₂`, the tangent map, the meaning of `RankCond`, the points of `L`, base change to `ℚ₂`; (E)+(M) `fF_zero`, which uses the remark after `lem:relD` (O). Replaces A's field `rel.relD`, category E/O (`RelDH.relD53_ofH`). |
+| `fi` | E, F, M |  | (E), (E+F), (F), (M) (see the fields of `FIInputs11`) the formal-immersion inputs restricted to the keys used, with the record and premise at `(22, 61)` (`FIInputs11`). |
+| `relDM` | E, M | [`lem:relD`](../paper/sections/02_notation.tex#L170) | (E)+(M), (M) the narrower inputs of `lem:relD` at `(53, key53, 21, 1)` as in Stage 3's `relDH`, with the three junk-convention fields `onL_iff`, `expand_w`, `mw_red` guarded by `RankCond` and `fF_zero` replaced by the inputs of the remark after `lem:relD` (`Comp.RelD53InputsM`, `Comp.FFZeroInputs`; `fF_zero` is proved, `Comp.fF_zero_of`, track M). Gives `relDH` (`Comp.Integration.relDH_of`). |
+| `katoB` | E/O, M, F, E |  | (E/O)+(M)+(F) track J's Kato bundle with its premises derived from the core's single Kato input `kato4` (`Kato.KatoBundle4`, track K): per key the identifications (M) and, at the three keys with nontrivial `H`, the decomposition of `J_H` through the orbits with `orderOf χ ∣ [Δ:H]` ((E)/(M), classical) and `torsion_b` (E/O); at the four `H`-trivial keys `torsion_b` comes from the core's `heckeNew`. Replaces `fi.katoIn` (`KatoBundle4.toKatoBundle`). |
 | `cusp53G` | data |  | labelling of the `26` rational cusps of `X₁(53)_{𝔽₂}` for track G's identification, a separate field from `rel.cusp53` (review G checked that G's convention is the same as track C's: equal jets, distinct order-0 jets, equal diamond matrices; both identifications use `rel.orb53`, so the two labellings have the same orbits) |
 | `ident53G` | E/O, M, F |  | (E/O)+(M), with (F) data: the identification at `53` for the configurations `C_21` without a full orbit (track G, `Cert2.Ident53GH`: the jets `t D^k q_{j+1}` of `verify53_q3.py`, `t = (⟨10⟩ - 1)A₃`; `deg1` from the Stage 2 links); with the kernel theorem `G53.fi53` (Δ(53)-rotation checked in the kernel) it gives the record `FI53L7` (`Cert2.fi53L7_of`), finite evidence in Stage 2 (`degree21/verify53_q3.log` line 3). Logically equivalent to the record; the gain is kernel-checked linear algebra. |
 | `link37` | M |  | (M) the Jacobian of the formal-immersion data at `key37` is the core's `J₁(37)` (track J, `Kato.FILink37`); with the core's `lem_finite_gen`, `strange_orders` (`37` is not strange) and `red_inj` it gives `premise37` (`Kato.premise37_of`) |
 | `link53` | M |  | (M) the Jacobian of the formal-immersion data at `key53` is the core's `J₁(53)` (track J, `Kato.FILink53`); with the core's `lem_finite_gen`, `strange_orders` and `heckeNew` (`A₃` kills the torsion) it gives `premise53` (`Kato.premise53_of_core`), which also serves `relDH`. Semantic, not formal: review J built a `FILink53` from "t kills J at 53" (`e = j = 0`); `FILink37` is a genuine model link. |
 | `p37` | E, F, M | [MSD, Section 5] | (data, (E) `[MSD, Section 5]`, (F)+(M)) track A5's `P37Inputs` over `Core3.stab`. |
 
-## [`X1Model`](Paper57/Stage2/Interface.lean#L29)
+## [`CuspData2`](Paper57/Stage4/Geom/Diamond.lean#L126)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `Cl` | data |  | the closed points of `X₁(p)` over `ℚ` |
-| `deg` | data |  | the degree `[ℚ(x) : ℚ]` of a closed point |
-| `IsCusp` | data |  | `x` is a cusp |
-| `dia` | data |  | the diamond operator `⟨a⟩` acting on closed points (for `a` prime to `p`) |
-| `pt` | data |  | the closed point of `X₁(p)` of a witness `(K, E, P)`: the image of the `K`-point `(E, ±P)` of `Y₁(p)` |
+| `Cusp` | data |  | the cusps of `X₁(p)` (closed points over `ℚ`) |
+| `cdeg` | data |  | their degrees |
+| `diaC` | data |  | the diamond operators on the cusps (the actual `⟨a⟩` for `p` prime `≥ 5`, `p ∤ a`; by convention the identity for `p ∣ a`, as the unguarded `Sieve.RedLink.red_dia` requires, see `Geom.redLink_tcModel_of`) |
 
-## [`X1Link`](Paper57/Stage2/Interface.lean#L58)
+## [`GeomCuspData`](Paper57/Stage4/Geom/GeomPoints.lean#L67)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `deg_pos` | M (from the referencing field) |  | closed points have positive degree |
-| `pt_not_cusp` | M (from the referencing field) |  | the closed point of a witness is not a cusp (it comes from `Y₁(p)`) |
-| `pt_deg_dvd` | M (from the referencing field) |  | `ℚ(x) ⊆ K`, so `[ℚ(x) : ℚ]` divides `[K : ℚ] = d` |
+| `GCusp` | data |  | the geometric cusps |
+| `ccl` | data |  | the closed cusp below a geometric cusp |
+| `cgal` | data |  | the Galois action |
+| `ncard` | M |  | (M) a closed cusp of degree `n` has exactly `n` geometric cusps |
+| `ccl_gal` | M |  | (M) Galois preserves the closed cusp below a geometric cusp |
+| `trans` | M |  | (M) Galois acts transitively on the geometric cusps of a closed cusp |
 
-## [`X1Geom`](Paper57/Stage2/Global/Geom.lean#L149)
-
-| Field | Tag | Paper or source | Description or field type |
-|---|---|---|---|
-| `Γ` | data |  | the Galois group (intended: `Gal(ℚ̄/ℚ)`) |
-| `Pt` | data |  | the geometric points `X₁(p)(ℚ̄)` |
-| `cl` | data |  | the closed point below a geometric point |
-| `gal` | data |  | the Galois action |
-| `gdia` | E |  | the diamond operator `⟨a⟩ : (E, P) ↦ (E, aP)` on geometric points (`p ∤ a`) |
-| `autOrd` | E |  | for a non-cuspidal `y = (E, P)` whose curve has CM by an order `𝒪`: `#𝒪^×` |
-| `CMIn` | E |  | `y = (E, P)`: `E` has CM by an order whose fraction field is contained in `ℚ(x)`, where `x = cl y` (and `E`, `P` are taken over `ℚ(x)`, as `X₁(p)` is a fine moduli space) |
-
-## [`X1GeomLinkBF`](Paper57/Stage3/Final.lean#L49)
+## [`GeomExtra2`](Paper57/Stage4/Geom/Diamond.lean#L146)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `curve_valid` | M |  | (M) closed points of `X₁(p)` are the Galois orbits of geometric points |
-| `cl_gdia` | M |  | (M) `⟨a⟩` on geometric points lies over `⟨a⟩` on closed points |
-| `gdia_mul` | M |  | (M) `⟨ab⟩ = ⟨a⟩⟨b⟩` |
-| `gdia_pm1` | M |  | (M) `⟨±1⟩` is the identity |
+| `gcdia` | data |  | the diamond operators on geometric cusps |
+| `autOrd` | data |  | `#𝒪^×` for a CM curve |
+| `CMIn` | data |  | the CM predicate of `X1Geom.CMIn` |
+
+## [`X1GeomLinkBG`](Paper57/Stage4/Final4.lean#L44)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
 | `cmF` | M, E | [`lem:CM`](../paper/sections/02_notation.tex#L31) | (M), (E) the narrower inputs of the automorphism step of `lem:CM` (track B's `CMInputs` with `cm_field` narrowed by track F, `Leaves.Bundles.CMInputsF`) |
 | `silverberg` | E | [`lem:silverberg`](../paper/sections/02_notation.tex#L27), [PY, Section 1], [BC, Theorem 1.1] | (E) Silverberg's bound `lem:silverberg` (`[PY, Section 1]`, `[BC, Theorem 1.1]`), as in `X1GeomLink.silverberg` |
+
+## [`CuspDiaLink`](Paper57/Stage4/Geom/Diamond.lean#L167)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `ccl_gdia` | M (from the referencing field) |  | `⟨a⟩` on geometric cusps lies over `⟨a⟩` on closed cusps |
+| `gcdia_mul` | M (from the referencing field) |  | `⟨ab⟩ = ⟨a⟩⟨b⟩` on geometric cusps |
+| `gcdia_pm1` | M (from the referencing field) |  | `⟨±1⟩` is the identity on geometric cusps |
 
 ## [`X1Quot`](Paper57/Stage2/Global/Geom.lean#L355)
 
@@ -223,6 +228,14 @@ exact hypotheses.
 |---|---|---|---|
 | `diaP_one` | M (from the referencing field) |  | `∀ {p : ℕ}, p.Prime → 5 ≤ p → ∀ c : P.Pic p, P.diaP p 1 c = c` |
 | `diaP_mul` | M (from the referencing field) |  | `∀ {p : ℕ}, p.Prime → 5 ≤ p → ∀ (a b : ℕ) (c : P.Pic p), ¬ p ∣ a → ¬ p ∣ b → P.diaP p (a * b) c = P.diaP p a (P.diaP p b c)` |
+
+## [`KatoCore4`](Paper57/Stage4/Kato/Model.lean#L145)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `N` | structure |  | Abstract data: the newform decomposition of `J₁(p)` (see `NewformData`) |
+| `model` | E, M | [kato, Corollary 14.3] | (E) Kato `[kato, Corollary 14.3]` once, with (M) the isogeny decomposition of `J₁(p)` and the diamond action on it, and (M, definition) the meaning of `IsStrange` (`KatoModel`) |
+| `J1_rec` | F | [DKSS, Proposition 3.1] | (F) at `p ∈ {41, 47, 59, 71}` the newforms of weight `2` and level `p` with trivial character have `L(f, 1) ≠ 0`. Computation: the archive's `degree09/common/winding_probe.m` (sha256 `46f61f69c8ddbdda0bb734d43d4ff9a1e9490381364da1cd9d19875ad6f8cd01`, archive `Sd` 93f8f91), rerun unchanged with Magma V2.30-1 by `scripts/stage4/K/run_winding.sh`: for every even character `χ` modulo `p` the winding submodule (the Hecke span of the winding element, which is the part with `L(f, 1) ≠ 0`) of the cuspidal sign-`1` modular symbols of weight `2` and character `χ` is the whole space; for `χ = 1` `logs/stage4/K/winding_{41,47,59,71}.log` line 1 (`WINDING N=41 order=1 conductor=1 relative_dimension=3 winding_dimension=3`, and `4 = 4`, `5 = 5`, `6 = 6` at `47, 59, 71`, the genera of `X₀(p)`), and `bad_orders=[]` for all characters (line `WINDING_FINAL`, `total_dimension = genus = 51, 70, 117, 176`). Independent cross-check (not part of the record): the LMFDB lists `15` newform orbits at these levels, all of analytic rank `0`, with dimensions adding up to the genus (`scripts/stage4/K/lmfdb_crosscheck.py`, `logs/stage4/K/lmfdb_crosscheck.log`, `LMFDB_CROSSCHECK PASS`). The other characters are not needed here: `41, 47, 59, 71` are not strange (`strange_orders`), so their orbits have `L(f, 1) ≠ 0` by `lzero_char`. The paper cites `[DKSS, Proposition 3.1]` (p. 279 of the local copy `DKSS.pdf`: "This is [Conrad et al. 2003, Proposition 6.2.1]", the rank-zero primes; CES, a computation of the same kind with Kato's theorem, is UNVERIFIED in a local copy). Positive controls (after review K): the same script reports the characters with `L(f, 1) = 0` at `37` (`bad_orders=[ 1 ]`), `43` (`[ 1 ]`) and `61` (`[ 1, 6 ]`, the strange character of order `6`) (`logs/stage4/K/winding_{37,43,61}.log`). |
 
 ## [`X1PicComm`](Paper57/Stage2/Global/DS41.lean#L29)
 
@@ -452,15 +465,29 @@ exact hypotheses.
 | `complete_ord` | M/F |  | (M/F) ordinary census in degree `≤ 16` |
 | `complete_non` | M/F |  | (M/F) Table 5 at `41` in degree `≤ 16` |
 
-## [`Records41`](Paper57/Stage2/Sieve/Sieve41.lean#L64)
+## [`Records41Rest`](Paper57/Stage4/Sieve/Records41.lean#L48)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `single` | F |  | (F) one ordinary point outside the orbit of source `79`: `A₃ x` is not principal (`degree16/independent_rank_checks.json` entry 0: 433 matrices; the only exception is source `79`, `degree16/verify_coverage.py:28`) |
-| `pair8` | F |  | (F) two ordinary points of degree `8` (entry 1: 42 pair tasks) |
-| `mixed` | F |  | (F) the ordinary part of `O_k + SS₅`, `8 ≤ k ≤ 11`, with `α = σ² - 1` (entry 2: 23 matrices) |
 | `ss` | F |  | (F, with the `Δ(41)`-symmetry of the two points) `SS₅`, `2SS₅`, `3SS₅`: `A₃ Z` is not principal (`audit11/supersingular41.log`, `audit11/P41_NC5_clean.log`, `degree15/exceptional41.log`) |
 | `nc` | F |  | (F, with the symmetry) `NC₁₀`, `NC₁₀ + SS₅`: `A₃ Z` is not principal (`audit11/P41_cusps.log`, `degree15/exceptional41.log`) |
+
+## [`Sieve41Inputs`](Paper57/Stage4/Sieve/Records41.lean#L61)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `K` | data |  | the function field of `X₁(41)_{𝔽₂}` |
+| `hK` | E, M |  | (E)+(M) `K` is an algebraic function field over `𝔽₂` |
+| `pt` | data |  | the places of `K` corresponding to the closed points of the Stage 2 model |
+| `link` | M |  | (M) the meaning of `Principal` at `41` |
+| `A` | data |  | the divisor of the line bundle `2K` |
+| `s` | data |  | the basis of `H⁰(X₁(41)_{𝔽₂}, 2K)` of the audit scripts (`s i`, `i < 150`) |
+| `p` | data |  | the product basis (`p k`, `k < 350`) |
+| `ring` | E, M, F |  | (E)+(M), with (F) data (review S: the table is computed data that Lean does not check), basis, independence and multiplication table (`L41.T`, `audit11/full_sieve.py` function `tensor` on the regenerated `units_data.m`; Sturm bound `560 < 1300`) |
+| `ident` | M, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), with (F) data (review S: the jet rows and supports are computed data that Lean does not check), each certificate is the `lem:mult` certificate of `A₃ x_i` for its source `i` (`d16/full41/sieve.json` of the fresh run, entries `positive_support`, `negative_support`) |
+| `identm` | M, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), with (F) data (review S: the jet rows and supports are computed data that Lean does not check), each mixed-sieve certificate is the `lem:mult` certificate of `(⟨a⟩² - 1) A₃ x_i` for its source `i`, for some generator `⟨a⟩` of `Δ(41)` (`d16/full41/sieve_mixed.json`) |
+| `identp` | M, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), with (F) data (review S: the jet rows and supports are computed data that Lean does not check), for one generator `σ = ⟨a⟩` of `Δ(41)` (the archive's `σ = ⟨r⟩⁻¹`), each pair certificate `((i, j, d), C)` is the `lem:mult` certificate of `A₃ (x_i + σ^d x_j)` (`d16/full41/sieve_pair.json`) |
+| `rep1_ss` | F |  | (F) source `1` is the supersingular point `SS₅` (`degree16/sources41.m`, first record: ordinary flag `false`; `Level41.ssSrc`) |
 
 ## [`Census43Src`](Paper57/Stage3/Unify/Exc.lean#L85)
 
@@ -470,15 +497,29 @@ exact hypotheses.
 | `complete_ord` | M/F |  | (M/F) ordinary census in degree `≤ 16` |
 | `complete_non` | M/F |  | (M/F) Table 5 at `43` in degree `≤ 16` |
 
-## [`Records43`](Paper57/Stage2/Sieve/Sieve43.lean#L69)
+## [`Records43Rest`](Paper57/Stage4/Sieve/Records43.lean#L46)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `single` | F |  | (F) one ordinary point outside the four exceptional orbits: `(σ - 1) A₃ x` is not principal (`degree16/independent_rank_checks.json` entry 3: 402 matrices; exceptions `degree16/verify_coverage.py:28`) |
-| `pair8` | F |  | (F) two ordinary points of degree `8` (entry 4: 43 pair tasks) |
-| `mixed` | F |  | (F) the ordinary part of `O_k + SS₇`, `O_k + NC₇`, `k ∈ {8, 9}`, with `α = σ³ - 1` (entry 5: 7 matrices) |
 | `ss7` | F |  | (F, with the `Δ(43)`-symmetry of the three points) one `SS₇`: `(⟨3⟩ - 1) A₃` is not principal (`audit11/supersingular43.log`, `a = 3`, `q = 3`; this native Magma check uses `DiamondOperator(X,3,·)`, i.e. `⟨3⟩` itself, so no conversion of the operator) |
 | `nc7` | F | [`lem:torsion`](../paper/sections/02_notation.tex#L64) | (F, with the symmetry and the cusp formula of `lem:torsion` c)) one `NC₇`: `(⟨3⟩ - 1) A₃ c = 2(2⟨3⟩c - ⟨9⟩c - c)` is not principal (`degree13/cusp43.log`) |
+
+## [`Sieve43Inputs`](Paper57/Stage4/Sieve/Records43.lean#L58)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `K` | data |  | the function field of `X₁(43)_{𝔽₂}` |
+| `hK` | E, M |  | (E)+(M) `K` is an algebraic function field over `𝔽₂` |
+| `pt` | data |  | the places of `K` corresponding to the closed points of the Stage 2 model |
+| `link` | M |  | (M) the meaning of `Principal` at `43` |
+| `A` | data |  | the divisor of the line bundle `2K` |
+| `s` | data |  | the basis of `H⁰(X₁(43)_{𝔽₂}, 2K)` of the audit scripts (`s i`, `i < 168`) |
+| `p` | data |  | the product basis (`p k`, `k < 392`) |
+| `ring` | E, M, F |  | (E)+(M), with (F) data (review S: the table is computed data that Lean does not check), basis, independence and multiplication table (`L43.T`, `audit11/full_sieve.py` function `tensor` on the regenerated `units_data.m`; Sturm bound `616 < 1300`) |
+| `ident` | M, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), with (F) data (review S: the jet rows and supports are computed data that Lean does not check), each certificate is the `lem:mult` certificate of `(⟨a⟩ - 1) A₃ x_i` for its source `i`, for some `a` prime to `43` (the archive's `σ = ⟨r⟩⁻¹`; `d16/full43/sieve.json` of the fresh run, entries `positive_support`, `negative_support`) |
+| `identm` | M, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), with (F) data (review S: the jet rows and supports are computed data that Lean does not check), each mixed-sieve certificate is the `lem:mult` certificate of `(⟨a⟩³ - 1) A₃ x_i` for its source `i`, for some `⟨a⟩` of order `21` in `Δ(43)` (`d16/full43/sieve_mixed.json`) |
+| `identp` | M, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), with (F) data (review S: the jet rows and supports are computed data that Lean does not check), for one generator `σ = ⟨a⟩` of `Δ(43)` (the archive's `σ = ⟨r⟩⁻¹`), each pair certificate `((i, j, d), C)` is the `lem:mult` certificate of `(σ - 1) A₃ (x_i + σ^d x_j)` (`d16/full43/sieve_pair.json`) |
+| `ss_src` | F |  | (F) sources `1, 64, 65` are supersingular (`degree16/sources43.m`: ordinary flag `false`; `Level43.ssSrc`) |
 
 ## [`Census113Src`](Paper57/Stage3/Unify/Exc.lean#L107)
 
@@ -507,11 +548,20 @@ exact hypotheses.
 | `complete_ord` | M/F |  | (M/F) ordinary census in degree `≤ 11` |
 | `complete_non` | M/F |  | (M/F) Table 5 at `37` in degree `≤ 11` (only `SS₉`) |
 
-## [`Records37`](Paper57/Stage2/Sieve/Sieve37.lean#L60)
+## [`Sieve37Inputs`](Paper57/Stage4/Sieve/Records37.lean#L44)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `single` | F, M (from the referencing field) |  | `∀ y : F.Pt 37, F.kind y = FKind.ordinary → IsCensusPt37 rep y → F.deg y ≤ 11 → ¬ InOrbit37 rep 1 y → ¬ InOrbit37 rep 5 y → ¬ InOrbit37 rep 12 y → ¬ InOrbit37 rep 13 y → ∃ a, Nat.Coprime a 37 ∧ ¬ H.Principal (H.sieveDiv a 3 {y})` |
+| `K` | data |  | the function field of `X₁(37)_{𝔽₂}` |
+| `hK` | E, M |  | (E)+(M) `K` is an algebraic function field over `𝔽₂` |
+| `pt` | data |  | the places of `K` corresponding to the closed points of the Stage 2 model |
+| `link` | M |  | (M) the meaning of `Principal` at `37` |
+| `A` | data |  | the divisor of the line bundle `2K` (twice a canonical divisor) |
+| `s` | data |  | the archive's basis of `H⁰(X₁(37)_{𝔽₂}, 2K)` (`s i` for `i < 117`) |
+| `p` | data |  | the archive's product basis in `H⁰(X₁(37)_{𝔽₂}, 4K)` (`p k` for `k < 273`) |
+| `ring` | E, M, F |  | (E)+(M), with (F) data (review S: the table is computed data that Lean does not check), basis, independence and multiplication table (`L37.T`, recomputed by `scripts/stage4/S/full_sieve_export.py 37` from the regenerated `units_data.m`; archive function `tensor` of `audit11/full_sieve.py`, Sturm bound `456 < 1300`) |
+| `ident` | M, F | [`lem:mult`](../paper/sections/02_notation.tex#L125) | (M), with (F) data (review S: the jet rows and supports are computed data that Lean does not check), each certificate is the `lem:mult` certificate of `(⟨a⟩ - 1) A₃ x_i` for its source `i` (`audit11/full37/sieve.json`, entries `positive_support`, `negative_support`, `F`, `H`; evaluation rows recomputed by `full_sieve_export.py`) |
+| `rep4_ss` | F |  | (F) source `4` is the supersingular point `SS₉` (`audit11/sources37.m:41`: ordinary flag `false`; `audit11/certify_audit.py:56`) |
 
 ## [`StabFixSrc`](Paper57/Stage3/Unify/Exc.lean#L159)
 
@@ -559,7 +609,7 @@ exact hypotheses.
 | `link2` | M |  | (M) the facts about `Y` (`Quot2Link`; the `X₀(p)` part of `X1QuotLink` is the core's). |
 | `lemYIn` | E, M, E/O | [`lem:CM`](../paper/sections/02_notation.tex#L31), [`lem:Y73`](../paper/sections/06_exceptions.tex#L69), [`lem:Y89`](../paper/sections/06_exceptions.tex#L81), [`lem:closed`](../paper/sections/02_notation.tex#L96), [`lem:finite`](../paper/sections/02_notation.tex#L56), [NajmanVukorepa, §9.4], [Silverman, §III.8], [Stevens, TAMS 291 (1985)] | (E), (M) the narrower inputs of `lem:Y73` and `lem:Y89` on `Y2.toQuot` (track B, `LemYInputs`, with the Weil-pairing step of `lem:Y89` narrowed by track D, `Narrow.LemYInputsD`: `lem:Y73` with `lem:finite` for `J_Y` and the Frobenius action on the cusps (category O in track B, narrowed by track F), `lem:closed` on `Y` and the moduli step proved; `lem:Y89` with (E) `[NajmanVukorepa, §9.4]`, (E) the Weil pairing `[Silverman, §III.8]`, (E/O) `lem:CM` for `(E/C, Q)`, (M) the moduli interpretation). `lem:finite` for `J_Y`, the Frobenius action on the cusps and `lem:CM` in the Weil step narrowed by track F, `LemYInputsF`: derived from the core's `lem_finite_gen` with (M) `π_*π^* = 9` and (E) `J_Y(ℚ)[9]` finite, (E)+(M) [Stevens, TAMS 291 (1985)], and the core's `lem:CM`). Replaces A's field `lemY`, category O (`lemY_of`, `LemYInputsF.toD`, `LemYInputsD.toLemYInputs`). |
 
-## [`FIInputs10`](Paper57/Stage3/Final.lean#L287)
+## [`FIInputs11`](Paper57/Stage4/Final4.lean#L250)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
@@ -567,39 +617,54 @@ exact hypotheses.
 | `link` | M |  | (M) specialisation commutes with `π_*`; `π` respects cusps and non-cusps (`FILinkAt`), at the keys of `fiKeys` only (review A4, S6). |
 | `monoIn` | M | [`lem:fi`](../paper/sections/02_notation.tex#L144) | (M) the narrower inputs of the remark after `lem:fi` (track B, `FIMonoB.FIMonoInputs`: `FormalImm` is the surjectivity of a restriction map, and restrictions are surjective and transitive). Replaces A's field `mono`, category O (`FIMonoB.fiMono_of`, then `FIMono.toAt`). |
 | `fibIn` | E, M | [`lem:fi`](../paper/sections/02_notation.tex#L144), [DKSS, Lemma 4.2] | (E), (M) the narrower inputs of `lem:fi` b) at the keys of `fiKeys` (track D, `FIbRelD.FIbInputs`: (E)+(M) `lem:fi` a) `[DKSS, Lemma 4.2]`, with the formal-immersion hypothesis as the surjectivity of the restriction map of `monoIn`; (M) `f_{t,d}` and its reduction). Replaces A's field `fib`, category E/O (`FIbRelD.fib_of monoIn`). |
-| `katoIn` | E, E/O, M, F | [`lem:fi`](../paper/sections/02_notation.tex#L144), [`lem:finite`](../paper/sections/02_notation.tex#L56), [`lem:torsion`](../paper/sections/02_notation.tex#L64), [kato, Cor. 14.3], [katz, Appendix, Lemma, p. 502] | (E), (E/O), (M), (F) one Kato input for the premises of `lem:fi` b) with Hecke polynomials (track J, `Kato.KatoBundle`): (E) the second statement of `lem:finite` at the keys of `katoKeys` ([kato, Cor. 14.3]), (E/O) `lem:torsion` b) ([katz, Appendix, Lemma, p. 502]), per key (M) `t = (κ_i A_{q_i})_i` and (F) `κ_i` kills the `A_f` with `L(f, 1) = 0`; gives `premise_cusps`, `premise43`, `premise61`. The premises at `37` and `53` are derived from the core (`LocalInputs10.link37`, `link53`). Replaces the five premise fields of A's `FIInputs9`, category (E)+(F). The narrowing is semantic, not formal: review J built a `KatoBundle` from "t kills J at the seven keys" (with `Hecke` empty), so the inputs are formally equivalent to the kill statements; the gain is that each input now states the cited theorem or the computation. |
 | `cH43` | data |  | labelling of the `21` rational cusps of `X_H` at the key of `43` (`d = 16`) (track G) |
-| `ident43c` | E/O, M, F |  | (E/O)+(M), with (F) data: the identification at the rational cusps of `X_H` at `43` (track G, `Cert2.Ident43cH`, the criterion as `degree16/export_combined_FI.m` uses it with the maps of `degree16/run_fi.py`, through the archive's probe projection; `deg1` from the Stage 2 links); with the kernel theorem `G43.fi43` it gives the `43` entry of `FICusps` (`Cert2.cusps43_of`), finite evidence in Stage 2. Logically equivalent to the record; the gain is kernel-checked linear algebra. |
+| `ident43cS` | E/O, M, F |  | (E/O)+(M), with (F) data: track G's identification at the rational cusps of `X_H` at `43` without the (M) field `push_rat` (`Comp.Ident43cS`), and (M) the narrower link `PushRatLink0` (Δ(43) transitive on the 𝔽₂-rational cusps, `π_*` at rational cusps, the labelling `c_j = π(⟨r⟩^j c₀)`), from which `push_rat` is proved (`Comp.Ident43cS.toH0`, track M) |
+| `pr43c` | structure |  | `Paper57.Stage4.Comp.PushRatLink0 FD 43 16 21 3 cH43` |
 | `cH97` | data |  | labellings of the rational cusps of `X_H` at the keys of `97` (`d = 20`), `67`, `61` (`d = 21`) and `37` (`d = 11`) (track C) |
 | `cH67` | data |  | `Fin 11 → FD.Pt 67 21` |
 | `cH61` | data |  | `Fin 15 → FD.Pt 61 21` |
 | `cH37` | data |  | `Fin 18 → FD.Pt 37 11` |
-| `ident97` | E/O, M, F | [DKSS, Prop. 5.3] | (E/O)+(M), with (F) data: the identification of the cotangent matrices at the rational cusps of `X_H` with the explicit matrices exported from the archive (`data/stage3/C/`, `scripts/stage3/C/export*.py`), with the formal-immersion criterion of [DKSS, Prop. 5.3] as the archive's export scripts use it, and the (M) field `push_rat` (not implied by the Stage 2 links; review C) (track C, `Cert.Ident97`, `Ident67`, `Ident61`, `Ident37c`); with the kernel theorems `F97.fi97`, `F67.fi67`, `F61.fi61`, `F37.fi37c` they give the records, which were (F) in Stage 2. Logically equivalent to the records; the gain is that the finite linear algebra is kernel-checked. The field `deg1` of track C's structures is derived from the Stage 2 links (`ratCusp_deg`; track H, `Final2.IdentH`). |
-| `ident67` | structure |  | `Paper57.Stage3.Final2.IdentH.Ident67H FD cH67` |
-| `ident61` | structure |  | `Paper57.Stage3.Final2.IdentH.Ident61H FD cH61` |
-| `ident37c` | structure |  | `Paper57.Stage3.Final2.IdentH.Ident37cH FD cH37` |
+| `ident97S` | E/O, M, F |  | (E/O)+(M), with (F) data: track C's identifications at the rational cusps of `X_H` at `97`, `67`, `61` and `37` without the (M) field `push_rat` (`Comp.Ident97S`, …), and (M) the narrower links `PushRatLinkG` at `97`, `67`, `61` (one generator `⟨r^n⟩` of `H`) and `PushRatLink0` at `37`, from which `push_rat` is proved (`Comp.Ident97S.toHG`, …, track M) |
+| `pr97` | structure |  | `Paper57.Stage4.Comp.PushRatLinkG FD 97 20 8 5 cH97` |
+| `ident67S` | structure |  | `Paper57.Stage4.Comp.Ident67S FD cH67` |
+| `pr67` | structure |  | `Paper57.Stage4.Comp.PushRatLinkG FD 67 21 11 2 cH67` |
+| `ident61S` | structure |  | `Paper57.Stage4.Comp.Ident61S FD cH61` |
+| `pr61` | structure |  | `Paper57.Stage4.Comp.PushRatLinkG FD 61 21 15 2 cH61` |
+| `ident37cS` | structure |  | `Paper57.Stage4.Comp.Ident37cS FD cH37` |
+| `pr37c` | structure |  | `Paper57.Stage4.Comp.PushRatLink0 FD 37 11 18 2 cH37` |
 | `ident37` | E/O, M, F | [DKSS, Prop. 5.3] | (E/O)+(M), with (F) data (including the Δ-transport and the criterion of [DKSS, Prop. 5.3]; logically equivalent to the record, review C): the cotangent matrices at the second `O₁₀` at `37`, after the diamond transport, are the explicit matrices of `audit11/decic37_jets.m` (track C, `Cert.Ident37`); with `K37.check37` it gives the record `FI37` (`Cert.fi37_of`), finite evidence in Stage 2 (`audit11/decic37.log` line 5). |
 | `ident43` | E/O, M, F | [DKSS, Prop. 5.3] | (E/O)+(M), with (F) data (including the Δ-transport and the criterion of [DKSS, Prop. 5.3]; logically equivalent to the record, review C): the cotangent matrices at `O₁₄` at `43`, after the diamond transport, are the explicit matrices of `degree16/known43_cot_data.m` (track C, `Cert.Ident43`); with `K43.check43` it gives the record `FI43` (`Cert.fi43_of`), finite evidence in Stage 2 (`known43_cusp_patterns = 231`). |
 | `cusp61` | data |  | labelling `k ↦ ⟨r⟩^k c₀` of the `30` rational cusps of `X₁(61)` at `key61fi` (track I; `r = 2`, the `DiamondRoot` of `degree22/full61/units_data.m`, in the archive's direction `A·D^k`) |
-| `ident61s` | E/O, M, F | [`lem:fi`](../paper/sections/02_notation.tex#L144) | (E/O)+(M), with (F) data: the identification of the jets at the rational cusps of `X₁(61)` with the columns exported from the archive (`degree22/full_cusps61_sharp_data.m`, `RelativeCuspJets`; `data/stage3/I/`), with the criterion of `lem:fi` b) as `check_relative_all.py` uses it, and the (M) field `push_rat` (track I, `Cert3.Ident61sH`; `deg1` from the Stage 2 links); with the kernel theorem `I61.fi61s` (rotation, the `V₃`-filtration and a shape cover of all partitions of `22`) it gives the record `FI61` (`Cert3.fi61_ofH`), finite evidence in Stage 2 (`degree22/check_relative_all.log` line 12). Logically equivalent to the record; the gain is that the finite linear algebra is kernel-checked. |
+| `ident61sS` | E/O, M, F |  | (E/O)+(M), with (F) data: track I's identification at the rational cusps of `X₁(61)` at `key61fi` without the (M) field `push_rat` (`Comp.Ident61sS`), and (M) `PushRatLink0`, from which `push_rat` is proved (track M) |
+| `pr61s` | structure |  | `Paper57.Stage4.Comp.PushRatLink0 FD 61 key61fi 30 2 cusp61` |
 
-## [`RelD53InputsH`](Paper57/Stage3/Final2/RelDH.lean#L202)
+## [`RelD53InputsM`](Paper57/Stage4/Comp/RelDG.lean#L361)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
 | `B` | structure |  | the data |
-| `f_mem` | M | [`lem:relD`](../paper/sections/02_notation.tex#L170) | (M) `f(D) = t[D - 21c₀]` with `t` the map of `FD` at `key53` (the identification of the `t` of `lem:relD` with that of the premise `FIInputs10.premise53`, both `(⟨10⟩ - 1)A₃` on `J₁(53)`), so `f(D) ∈ t(J₁(53)(ℚ))` for `D` of degree `21` over `ℚ` (`D - 21c₀` has degree `0`) |
-| `red_f` | M |  | (M) reduction modulo `2` commutes with `f` (as `RelD53Inputs.red_f`) |
-| `fF_zero` | E, M, O | [`lem:relD`](../paper/sections/02_notation.tex#L170), [`lem:torsion`](../paper/sections/02_notation.tex#L64) | (E)+(M), with the (O) remark after `lem:relD`, as `RelD53Inputs.fF_zero`: `f` vanishes at `x̄`: the rank condition presupposes that `x̄` lies on `L_k = R̄ + π^*Y_k^{(1)}`, and `f` vanishes on `L`, as `t` kills `π^*J_Y` and `t[R + π^*E₀ - 21c₀] = A₃[(⟨10⟩ - 1)R - 21(⟨10⟩ - 1)c₀] = 0` for a rational cuspidal `R` (`lem:torsion` c); the paragraph after `lem:relD`) |
-| `onL_iff` | M |  | (M) (no `RankCond` guard, inherited from track D: outside the rank locus it holds with junk values; Stage 3 review of track H, should-fix 1) `L` is the zero locus of `v_1, …, v_{20}` (for points reducing to `x̄`), as `RelD53Inputs.onL_iff` |
-| `w_zero` | M |  | (M) the formal coordinates `w_l` of `J₁(53)^ν_{ℤ₂}` at `0` vanish at `0` |
-| `expand_w` | M |  | (M) (no `RankCond` guard, as `onL_iff`) `f^*w_l` vanishes on `L` (`f` vanishes on `L` and `w_l(0) = 0`), so `f^*w_l = Σ_j m_{lj} v_j` in the completed local ring at `x̄`; evaluated at a point `D` reducing to `x̄` (as `RelD53Inputs.expand`, for the coordinates `w_l` instead of the `g_i`) |
-| `mw_red` | M |  | (M) (no `RankCond` guard, as `onL_iff`) `m_{lj}(D)` reduces to `m_{lj}(x̄)` (as `RelD53Inputs.m_red`) |
-| `tangent` | M |  | (M) the tangent map of `f_{𝔽₂}` at `x̄` in the coordinates `(u_1, v)` at `x̄` and `w` at `0` (chain rule): `dw_l(T f ξ) = d(f^*w_l)(x̄)(ξ) = Σ_j m_{lj}(x̄) dv_j(ξ)`, as `f^*w_l = Σ_j m_{lj} v_j` and `v_j(x̄) = 0`; where the rank condition holds (it presupposes `x̄ ∈ L_k`, `L` smooth at `x̄`) |
-| `rank_ker` | M |  | (M) the meaning of the abstract predicate `RD.RankCond` (`Stage2/Rel/Core.lean`, docstring of `RelData.RankCond`: "the kernel of the tangent map of `f_{𝔽₂}` at `x̄` is the tangent space of `L_{𝔽₂}`"), the inclusion that is used: the kernel of `Tf` lies in `T_{x̄} L_{𝔽₂} = {ξ : dv_j(ξ) = 0 for all j}` (the other inclusion holds as `f` vanishes on `L`) |
-| `Dd` | structure |  | the data of the descent step (closed points over `ℚ₂`, base change, `π^*`, `π_*`) |
-| `desc` | M |  | (M) the facts about base change to `ℚ₂` and `π` used in the descent step |
-| `onL_pt` | M |  | (M) the points of `L = R + π^*Y^{(1)}`: a point `D` of `X₁(53)^{(21)}(ℤ₂)` on `L` is `R + π^*y` with `y` a point of `Y^{(1)}(ℤ₂) = Y(ℚ₂)` (`Y` is proper; `y` a closed point of `Y_{ℚ₂}` of degree `1`), as divisors on `X₁(53)_{ℚ₂}` (definition of `L` as the image of `y ↦ R + π^*y`). Replaces, with `desc` and the proved descent (`onL_of`), track D's field `RelD53Inputs.onL` (category O+M) |
+| `f_mem` | M |  | (M) as `RelD53InputsH.f_mem` |
+| `red_f` | M |  | (M) as `RelD53InputsH.red_f` |
+| `ffz` | M, E | [`lem:relD`](../paper/sections/02_notation.tex#L170) | (M), (E)+(M) the narrower inputs of the remark after `lem:relD` (`fF_zero_of`) |
+| `onL_iff` | M |  | (M) guarded, as `RelD53InputsG.onL_iff` |
+| `w_zero` | M |  | (M) as `RelD53InputsH.w_zero` |
+| `expand_w` | M |  | (M) guarded, as `RelD53InputsG.expand_w` |
+| `mw_red` | M |  | (M) guarded, as `RelD53InputsG.mw_red` |
+| `tangent` | M |  | (M) as `RelD53InputsH.tangent` |
+| `rank_ker` | M |  | (M) as `RelD53InputsH.rank_ker` |
+| `Dd` | structure |  | the data of the descent step |
+| `desc` | M |  | (M) as `RelD53InputsH.desc` |
+| `onL_pt` | M |  | (M) as `RelD53InputsH.onL_pt` |
+
+## [`KatoBundle4`](Paper57/Stage4/Kato/Keys.lean#L225)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `K` | structure |  | Abstract data: `A_q`, the Hecke algebra and the predicate "kills the `A_f` with `L(f, 1) = 0`" on `Pic(X_H)` at the keys (track J's `KatoData`) |
+| `keys` | M, E/O |  | (M), and (E/O) at the three keys with `H` non-trivial: the per-key links (`KatoKeys4`) |
+| `cusps` | M, F |  | (M)+(F) the records at the entries of `cuspTable` (as `Stage3.Kato.KatoBundle.cusps`, whose docstring lists the archive computations) |
+| `k43` | M, F |  | (M)+(F) the record at `key43` (as `Stage3.Kato.KatoBundle.k43`) |
+| `k61` | M, F |  | (M)+(F) the record at `key61fi` (as `Stage3.Kato.KatoBundle.k61`) |
 
 ## [`Ident53GH`](Paper57/Stage3/Cert2/IdentGH.lean#L18)
 
@@ -639,6 +704,41 @@ exact hypotheses.
 | `z37` | data |  | Abstract data: the two non-cuspidal rational points of `X₀(37)` (`i = 0`: `j = -7·11³`, `i = 1`: `j = -7·137³·2083³`; `Table37.j37`). |
 | `msd37` | E | [MSD, Section 5] | (E) `[MSD, Section 5]` (Mazur–Swinnerton-Dyer): every non-cuspidal rational point of `X₀(37)` is one of the two points `z37 i`. |
 | `fib37` | F, M, E |  | (F) + (M) the fibres (`Table37`, `degree09/P37/logs/rational_isogeny_fibers.log` lines 1–2, from `degree09/P37/rational_isogeny_fibers.m`; cross-checked by the review of A2, `review/stage2-scratch-A2/x0_37_fibres.sage`): every non-cuspidal closed point of `X₁(37)` over `z37 i` has degree `fibDeg37 i` (`6` over `j = -7·11³`, three such points; `18` over `j = -7·137³·2083³`, one point). (M): the closed points over `(E, C)` are the Galois orbits of the `x`-coordinates of the `36` points of order `37` of `C` (`j ≠ 0, 1728`), i.e. the irreducible factors of degree `≤ 18` of the `37`-division polynomial of a model of `E` over `ℚ` (the record `1225h1`, `1225h2`); `Table37` keeps exactly these factors (their degrees sum to `18`). |
+
+## [`CMInputsF`](Paper57/Stage3/Leaves/Bundles.lean#L198)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `D` | structure |  | the data |
+| `moduli` | M, E |  | (M) moduli interpretation: `⟨b⟩ (E, P) = (E, bP)`, so if `⟨b⟩` fixes `y = (E, P)` there is an isomorphism `α : E → E` with `α(P) = bP` |
+| `pt_order` | M |  | (M) `P` has order `p` |
+| `act_one` | M, E |  | (M) `Aut(E)` acts on `E(ℚ̄)` (`act` is a group action) |
+| `act_mul` | M |  | (M) `(αβ)(Q) = α(β(Q))` |
+| `act_neg1` | M |  | (M) `-1` acts as `-1` |
+| `fix_small` | E | [Silverman, Theorem III.10.1, Theorem III.6.2 a) and Corollary III.6.3] | (E) for an automorphism `β ≠ 1` of `E`, `β - 1` is a non-zero isogeny of degree `\|1 - ζ\|² ≤ 4` (`ζ` a root of unity of order `2`, `3`, `4` or `6`; `[Silverman, Theorem III.10.1, Theorem III.6.2 a) and Corollary III.6.3]`), so every point fixed by `β` is killed by some `n ≤ 4` |
+| `galP_pt` | M |  | (M) `E` and `P` are defined over `F = ℚ(x)` (`X₁(p)` is a fine moduli space): `σ(P) = P` |
+| `galP_act` | M |  | (M) `σ(α(Q)) = σ(α)(σ(Q))` |
+| `autOrd_card` | M, E |  | (M) `autOrd y = #𝒪^× = #Aut(E)` |
+| `card_le` | E | [Silverman, Theorem III.10.1] | (E) `#Aut(E) ∈ {2, 4, 6}` in characteristic `0` (`[Silverman, Theorem III.10.1]`) |
+| `cmf` | M, E |  | (M), (E) the narrower inputs of `cm_field` (`CMField.CMFieldInputs`) |
+
+## [`GCurve`](Paper57/Stage2/Global/Geom.lean#L50)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `Cl` | data |  | closed points |
+| `deg` | data |  | the degree `[ℚ(x) : ℚ]` |
+| `IsCusp` | data |  | cusps |
+| `Pt` | data |  | geometric points |
+| `cl` | data |  | the closed point below a geometric point |
+| `gal` | data |  | the Galois action on geometric points |
+
+## [`GMap`](Paper57/Stage2/Global/Geom.lean#L98)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `f` | data |  | on closed points |
+| `fg` | data |  | on geometric points |
 
 ## [`FrobPt.Valid`](Paper57/Stage3/Lemmas/FrobPt.lean#L46)
 
@@ -690,40 +790,26 @@ exact hypotheses.
 | `e_nondeg` | E | [Silverman, III.8.1 (c)] | (E) non-degenerate (`[Silverman, III.8.1 (c)]`, in the first variable by (b)) |
 | `e_gal` | E | [Silverman, III.8.1 (d)], [Silverman, III.8.2] | (E) Galois transport of the Weil pairing, `e_{σE}(σS, σS') = σ(e_E(S, S'))` for `σ` not necessarily fixing the field of definition of `E` (this is the form used; `[Silverman, III.8.1 (d)]` states it for `σ` fixing that field, and the general form follows from the construction), and compatibility with the isomorphism `ψ` (`[Silverman, III.8.2]` for the isogeny `ψ` of degree `1`) |
 
-## [`CMInputsF`](Paper57/Stage3/Leaves/Bundles.lean#L198)
+## [`NewformData`](Paper57/Stage4/Kato/Model.lean#L94)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `D` | structure |  | the data |
-| `moduli` | M, E |  | (M) moduli interpretation: `⟨b⟩ (E, P) = (E, bP)`, so if `⟨b⟩` fixes `y = (E, P)` there is an isomorphism `α : E → E` with `α(P) = bP` |
-| `pt_order` | M |  | (M) `P` has order `p` |
-| `act_one` | M, E |  | (M) `Aut(E)` acts on `E(ℚ̄)` (`act` is a group action) |
-| `act_mul` | M |  | (M) `(αβ)(Q) = α(β(Q))` |
-| `act_neg1` | M |  | (M) `-1` acts as `-1` |
-| `fix_small` | E | [Silverman, Theorem III.10.1, Theorem III.6.2 a) and Corollary III.6.3] | (E) for an automorphism `β ≠ 1` of `E`, `β - 1` is a non-zero isogeny of degree `\|1 - ζ\|² ≤ 4` (`ζ` a root of unity of order `2`, `3`, `4` or `6`; `[Silverman, Theorem III.10.1, Theorem III.6.2 a) and Corollary III.6.3]`), so every point fixed by `β` is killed by some `n ≤ 4` |
-| `galP_pt` | M |  | (M) `E` and `P` are defined over `F = ℚ(x)` (`X₁(p)` is a fine moduli space): `σ(P) = P` |
-| `galP_act` | M |  | (M) `σ(α(Q)) = σ(α)(σ(Q))` |
-| `autOrd_card` | M, E |  | (M) `autOrd y = #𝒪^× = #Aut(E)` |
-| `card_le` | E | [Silverman, Theorem III.10.1] | (E) `#Aut(E) ∈ {2, 4, 6}` in characteristic `0` (`[Silverman, Theorem III.10.1]`) |
-| `cmf` | M, E |  | (M), (E) the narrower inputs of `cm_field` (`CMField.CMFieldInputs`) |
+| `Orb` | data |  | the Galois orbits of newforms of weight `2` and level `p` |
+| `chi` | data |  | the character of (a newform in) the orbit |
+| `Lzero` | data |  | `L(f, 1) = 0` |
+| `MW` | data |  | `A_f(ℚ)` |
+| `proj` | data |  | the projection `J₁(p)(ℚ) → A_f(ℚ)` (on the core's `Pic p`; only classes of degree `0` enter) |
 
-## [`GCurve`](Paper57/Stage2/Global/Geom.lean#L50)
+## [`KatoModel`](Paper57/Stage4/Kato/Model.lean#L112)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `Cl` | data |  | closed points |
-| `deg` | data |  | the degree `[ℚ(x) : ℚ]` |
-| `IsCusp` | data |  | cusps |
-| `Pt` | data |  | geometric points |
-| `cl` | data |  | the closed point below a geometric point |
-| `gal` | data |  | the Galois action on geometric points |
-
-## [`GMap`](Paper57/Stage2/Global/Geom.lean#L98)
-
-| Field | Tag | Paper or source | Description or field type |
-|---|---|---|---|
-| `f` | data |  | on closed points |
-| `fg` | data |  | on geometric points |
+| `orb_finite` | M |  | (M) there are finitely many Galois orbits of newforms of weight `2` and level `p` (`S₂(Γ₁(p))` is finite-dimensional) |
+| `kato` | E | [kato, Corollary 14.3 (2)] | (E) Kato `[kato, Corollary 14.3 (2)]` (Astérisque 295 (2004), p. 235: for an abelian variety `A` over `ℚ` which is a quotient of `J₁(N)`, a finite abelian `K/ℚ` and a character `χ` of `Gal(K/ℚ)` with `L(A, χ, 1) ≠ 0`, the `χ`-part of `A(K)` is finite), with `K = ℚ`, `χ = 1`, `A = A_f`: if `L(f, 1) ≠ 0` then `A_f(ℚ)` is finite. This is the only appeal to Kato in Stage 4's finiteness inputs. |
+| `decomp` | E, M | [`lem:finite`](../paper/sections/02_notation.tex#L56) | (E)/(M) the isogeny decomposition `J₁(p) ∼ ∏_f A_f` over `ℚ` (proof of `lem:finite`; classical (Shimura's decomposition of `J₁(p)` up to isogeny over `ℚ`, multiplicity one; theorem numbers UNVERIFIED, no local copy); relabelled (E)/(M) after review K): the map `(proj f)_f : J₁(p)(ℚ) → ∏_f A_f(ℚ)` is induced by an isogeny, so its kernel (the `ℚ`-points of a finite group scheme) is finite. `P.J p` is `J₁(p)(ℚ)`, as `X₁(p)` has a rational point. |
+| `dia_J` | M |  | (M) `⟨a⟩` (`p ∤ a`) is an automorphism of `X₁(p)` over `ℚ`, so it preserves `J₁(p)(ℚ)` |
+| `dia_proj` | E, M | [`lem:finite`](../paper/sections/02_notation.tex#L56) | (E)/(M) `Δ(p)` acts on `A_f` through the character of `f` (proof of `lem:finite`; classical (Shimura's decomposition of `J₁(p)` up to isogeny over `ℚ`, multiplicity one; theorem numbers UNVERIFIED, no local copy); relabelled (E)/(M) after review K), and the projection to `A_f` is Hecke-equivariant: `proj f ∘ α = χ_f(α) · proj f` for `α ∈ ℤ[Δ(p)]`, where `χ_f(α) ∈ K_f ⊆ End⁰(A_f)`; if `χ(α) = 0` for the embedding `chi f` of `χ_f`, then `χ_f(α) = 0` in the field `K_f`, so `proj f ∘ α = 0` on `J₁(p)(ℚ)`. Only for `α` supported on classes prime to `p`. |
+| `lzero_char` | M | [DSt, Definition 5.1] | (M, definition) `[DSt, Definition 5.1]`: a non-trivial (even) character `χ` modulo `p` is strange if some newform of weight `2`, level `p` and character `χ` has `L(f, 1) = 0`; so the character of an orbit with `L(f, 1) = 0` is trivial or strange (with the Galois invariance of the vanishing, see `NewformData`). This is the meaning of the core's abstract `IsStrange`. |
 
 ## [`ClosedData`](Paper57/Stage3/Lemmas/Closed.lean#L92)
 
@@ -851,6 +937,22 @@ exact hypotheses.
 | `red_dia` | M |  | (M) reduction commutes with `⟨2⟩` (`⟨2⟩` extends to the smooth model over `ℤ_{(2)}`), at the non-rational cusps |
 | `red_frob` | M |  | (M) reduction maps the Frobenius element `σ₂` (in the decomposition group of `𝔓`) to the `2`-power Frobenius `Φ` of `X₁(p)_{𝔽₂}`, at the non-rational cusps |
 
+## [`PrincipalLink`](Paper57/Stage4/Sieve/Link.lean#L35)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `pt_bij` | M |  | (M) the closed points of `X₁(p)_{𝔽₂}` are the places of its function field (not used by the derivations; part of the meaning of `pt`) |
+| `principal_iff` | M |  | (M) `Principal D ↔ ∃ z ∈ K^×, div z = D` (`Stage2/Sieve/Divisors.lean`, `HeckeF2.Principal`) |
+
+## [`SectionRing`](Paper57/Stage4/Sieve/Cert.lean#L181)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `mem` | M |  | (M) `s_i ∈ H⁰(X, 𝓛)` |
+| `span` | E, M |  | (E)+(M) the `s_i` span `H⁰(X, 𝓛)` (with `mem`: a basis; dimension count by Riemann–Roch) |
+| `indep` | M |  | (M) `p_0, …, p_{N-1}` are linearly independent over `𝔽₂` |
+| `mul` | M |  | (M) the multiplication table (computed data) |
+
 ## [`RelData`](Paper57/Stage2/Rel/Core.lean#L43)
 
 | Field | Tag | Paper or source | Description or field type |
@@ -949,50 +1051,58 @@ exact hypotheses.
 | `red_f` | M |  | (M) reduction modulo `2` commutes with `f_{t,d}` (`f_{t,d}` is a morphism over `ℤ_{(2)}` to the Néron model of `J_H^ν`, `D` specialises to `D̄`, `c₀` to `c̄₀`) |
 | `fia` | E, M | [`lem:fi`](../paper/sections/02_notation.tex#L144), [DKSS, Lemma 4.2] | (E)+(M) **`lem:fi` a)** (`[DKSS, Lemma 4.2]`, which is already stated in this generality; the (M) part is the identification of DKSS's notion of formal immersion (Definition 4.1) with the surjectivity of the cotangent map, Stage 3 review of track D, should-fix 1), for `W = ℤ₂`, applied to the points of `X_H^{(d)}(ℤ₂)` given by `D₁, D₂ ∈ X_H^{(d)}(ℚ)` (`X_H^{(d)}` is proper over `ℤ_{(2)}`, and `X_H^{(d)}(ℚ) → X_H^{(d)}(ℚ₂)` is injective): if `f_{t,d}` is a formal immersion at `x̄` (the restriction `r_x̄` is surjective), `D₁`, `D₂` reduce to `x̄` and `f(D₁) = f(D₂)`, then `D₁ = D₂` |
 
-## [`KatoBundle`](Paper57/Stage3/Kato/Hecke.lean#L127)
+## [`Ident43cS`](Paper57/Stage4/Comp/PushRat.lean#L342)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `K` | structure |  | Abstract data: `A_q`, the Hecke algebra and the predicate "kills the `A_f` with `L(f, 1) = 0`" on `Pic(X_H)` at the keys |
-| `kato` | E, E/O | [`lem:finite`](../paper/sections/02_notation.tex#L56), [`lem:torsion`](../paper/sections/02_notation.tex#L64) | (E) the second statement of `lem:finite` (Kato) and (E/O) `lem:torsion` b) for `q ∈ {3, 5, 7}`, at the keys of `katoKeys` (`KatoInputs`) |
-| `cusps` | M, F |  | (M)+(F) the records at the entries of `cuspTable`; `t` and `H` as in `Unify/FIParams.lean`: * `(37, 11)` (`H` trivial): `t = (T₂ + 2)A₇`; `κ = T₂ + 2` is the product of the factors of the characteristic polynomial of `T₂` that are repeated or on which the winding element vanishes (`audit11/export_FI.m` lines 11–14), printed as `killpoly=$.1 + 2` in `audit11/FI/FI37_export.log` line 1; re-checked by review A4 (`review/stage2-scratch-A4/kill.m`: `T₂ + 2` kills the only newform orbit of `J₁(37)` with `L(f, 1) = 0`; rerun 2026-12-24, `logs/stage3/J/kill_rerun.log`); * `(43, 16)` (`H` trivial): `t = ((T₂ + 2)A_q)_{q ∈ {3, 5, 7}}` (`degree16/run_fi.py` line 4, `degree16/PROOF.txt` line 130); `T₂ + 2` kills the only orbit with `L(f, 1) = 0` (review A4 `kill.m`, rerun `logs/stage3/J/kill_rerun.log`); * `(61, 21)` (`#H = 2`), `(67, 21)` (`#H = 3`): `t = (κ_n(T_n)A_q)` with `n ∈ {2, 3, 5}`, `q ∈ {3, 5, 7}` resp. `{3, 5}`. In the archive's run `κ_n = FiniteFIPolynomials[<p, n>]` (`degree21/finite_FI_polynomials.m` lines 5–10, loaded by `degree21/export_combined_FI.m` lines 17, 25). In the audit re-export behind `Unify/FIParams.lean` (`audit11/export_combined_FI.m`, logs `audit11/FI/FI61_export.log`, `FI67_export.log`) `κ_n` is computed in the loop (lines 19–21) as the product of the factors of the characteristic polynomial of `T_n` that are repeated or on which the winding element vanishes; the `killpoly=1` printed there (and the `kappa = 1` of `FIParams.lean`) is the value reset at line 29 before printing, not a polynomial used. The image of `κ_n(T_n)` on the cuspidal modular symbols of level `p` and trivial character lies in the Hecke span of the winding element, i.e. `κ_n(T_n)` kills the `A_f` with trivial character and `L(f, 1) = 0` (`degree20/verify_finite_FI_final.m`, log `degree20/verify_finite_FI_final_native.log` lines 3–8, `S20_FI_FINITE_IMAGE_VERIFIED p=61 index=15 n=2 winding_rank=3` etc.; rerun 2026-12-24 with Magma V2.30-1, identical output, `logs/stage3/J/verify_finite_FI_final_rerun.log`, script `scripts/stage3/J/run.sh`); the other characters trivial on `H` are not strange (`H` omits the strange characters of order `6` at `61`, `degree16/PROOF.txt` lines 134–135; `67` is not strange), so their newforms have `L(f, 1) ≠ 0`; * `(97, 20)` (`#H = 6`): `t = κ(T₅)A₃`, `κ = x³ + 3x² - 4x + 1` (`degree20/finite_FI_polynomials.m` line 17, `degree20/run_fi.py` line 4); verified as at `61` (`verify_finite_FI_final_native.log` line 15, `p=97 index=8 n=5 winding_rank=4`; the strange characters of order `12` are not trivial on `H`, `PROOF.txt` lines 134–135). |
-| `k43` | M, F |  | (M)+(F) the record at `key43` (`H` trivial): `t = ((T₂ + 2)A_q)_{q ∈ {3, 5, 7}}` (`Unify/FIParams.lean`: `degree16/known43_cot.m` lines 5, 7 use `T₂A_q`, which is `(T₂ + 2)A_q` modulo `2`); `T₂ + 2` kills the only newform orbit of `J₁(43)` with `L(f, 1) = 0` (`degree16/PROOF.txt` line 130; review A4 `kill.m`, rerun `logs/stage3/J/kill_rerun.log`). |
-| `k61` | M, F |  | (M)+(F) the record at `key61fi` (`H` trivial): `t` is the tuple of the `12` sharp operators `(σ - 1)(T_n - c₀ - c₁σ)A_q`, `σ = ⟨2⟩`, `n ∈ {2, 3, 5, 7}`, `q ∈ {3, 5, 7}` (`degree22/full_cusps61_sharp.log` lines 5–16), `κ_n = (σ - 1)(T_n - c₀ - c₁σ)`. `σ - 1` kills the newforms with trivial character, and `κ_n` kills the only newform with non-trivial character and `L(f, 1) = 0` (the newform orbit with character of order `6`, of dimension `2` over `ℚ`) and maps into the winding span: `degree21/verify_sharp61_finite.m`, log `degree21/verify_sharp61_finite_native.log` lines 2–5 (`S21_SHARP_FINITE_WINDING_IMAGE p=61 n=6 q=2,3,5,7 dimension=5 winding_rank=4 verified=true`; there `n=6` is the order of the character and `q` the index of `T_q`). |
+| `ident` | E/O, M |  | (E/O)+(M) as `Cert2.Ident43cH.ident` |
 
-## [`Ident43cH`](Paper57/Stage3/Cert2/IdentGH.lean#L38)
+## [`PushRatLink0`](Paper57/Stage4/Comp/PushRat.lean#L194)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `push_rat` | M |  | (M) `π` (the identity of `X₁(43)`) maps each `𝔽₂`-rational cusp to one of the `c_k`, with multiplicity one |
-| `ident` | E/O, M, F | [DKSS, Prop. 5.3] | (E/O)+(M), with (F) data: the criterion of `[DKSS, Prop. 5.3]` (as `Ident43c.ident`) |
+| `img` | data |  | `π : X₁(p)_{𝔽₂} → (X_H)_{𝔽₂}` on closed points |
+| `c0` | data |  | the reduction `c̄₀` of the fixed rational cusp `c₀` |
+| `c0_rat` | M |  | (M) as `PushRatLink.c0_rat` |
+| `trans` | M |  | (M) as `PushRatLink.trans` |
+| `push_pt` | M |  | (M) as `PushRatLink.push_pt` |
+| `label` | M |  | (M, definition of the labelling) as `PushRatLink.label` |
 
-## [`Ident97H`](Paper57/Stage3/Final2/IdentH.lean#L33)
-
-| Field | Tag | Paper or source | Description or field type |
-|---|---|---|---|
-| `push_rat` | M |  | (M) `π : X₁(97) → X_H` maps each `𝔽₂`-rational cusp to one of the `c_k`, with multiplicity one (residue degree `1`) |
-| `ident` | E/O, M | [`lem:fi`](../paper/sections/02_notation.tex#L144), [DKSS, Prop. 5.3], [DKSS] | (E/O)+(M) (category tag corrected after the Stage 3 review of track C: the field carries the criterion of `[DKSS, Prop. 5.3]`; logically equivalent to the record it replaces) the criterion of `lem:fi` (`[DKSS]`; the jet of order `j` at `c_k = ⟨5⟩^k c₀` of the differentials `t^*ω` is given by the matrix `t ⟨5⟩^k T_(j+1)` modulo `2`, `F97.vec (k, j)`): if these are independent for `j < m_k` (`F97.Indep`), `f_{t,20}` is a formal immersion at `∑ m_k c_k`, for `t = κ₅(T₅)(T₃ - 3 - ⟨3⟩)` of `degree20/export_FI_fast.m` |
-
-## [`Ident67H`](Paper57/Stage3/Final2/IdentH.lean#L58)
+## [`Ident97S`](Paper57/Stage4/Comp/PushRat.lean#L299)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `push_rat` | M |  | (M) `π : X₁(67) → X_H` maps each `𝔽₂`-rational cusp to one of the `c_k = ⟨2⟩^k c₀`, with multiplicity one |
-| `ident` | E/O, M | [`lem:fi`](../paper/sections/02_notation.tex#L144), [DKSS, Prop. 5.3] | (E/O)+(M) (category tag corrected after the Stage 3 review of track C: the field carries the criterion of `[DKSS, Prop. 5.3]`; logically equivalent to the record it replaces) the criterion of `lem:fi` as used by `degree21/export_combined_FI.m`: the jet of order `j` at `c_k` is given by the matrices `t ⟨2⟩^k T_(j+1)` modulo `2` of the six maps `t`, and `F67.vec (k, j)` is their image under the fixed linear projection to the four probes; if these are independent for `j < m_k` (`F67.Indep`), `f_{t,21}` is a formal immersion at `∑ m_k c_k` |
+| `ident` | E/O, M | [DKSS, Prop. 5.3] | (E/O)+(M) as `Final2.IdentH.Ident97H.ident` (the criterion of `[DKSS, Prop. 5.3]`; jets `F97.vec`) |
 
-## [`Ident61H`](Paper57/Stage3/Final2/IdentH.lean#L83)
-
-| Field | Tag | Paper or source | Description or field type |
-|---|---|---|---|
-| `push_rat` | M |  | (M) `π : X₁(61) → X_H` maps each `𝔽₂`-rational cusp to one of the `c_k = ⟨2⟩^k c₀`, with multiplicity one |
-| `ident` | E/O, M | [`lem:fi`](../paper/sections/02_notation.tex#L144), [DKSS, Prop. 5.3] | (E/O)+(M) (category tag corrected after the Stage 3 review of track C: the field carries the criterion of `[DKSS, Prop. 5.3]`; logically equivalent to the record it replaces) the criterion of `lem:fi` as used by `degree21/export_combined_FI.m`: the jet of order `j` at `c_k` is given by the matrices `t ⟨2⟩^k T_(j+1)` modulo `2` of the nine maps `t`, and `F61.vec (k, j)` is their image under the fixed linear projection to the four probes; if these are independent for `j < m_k` (`F61.Indep`), `f_{t,21}` is a formal immersion at `∑ m_k c_k` |
-
-## [`Ident37cH`](Paper57/Stage3/Final2/IdentH.lean#L108)
+## [`PushRatLinkG`](Paper57/Stage4/Comp/PushRat.lean#L176)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `push_rat` | M |  | (M) `π : X₁(37) → X_H` maps each `𝔽₂`-rational cusp to one of the `c_k = ⟨2⟩^k c₀` (here `π` is the identity of `X₁(37)`), with multiplicity one |
-| `ident` | E/O, M | [`lem:fi`](../paper/sections/02_notation.tex#L144), [DKSS, Prop. 5.3] | (E/O)+(M) (category tag corrected after the Stage 3 review of track C: the field carries the criterion of `[DKSS, Prop. 5.3]`; logically equivalent to the record it replaces) the criterion of `lem:fi` as used by `audit11/export_FI.m`: the jet of order `j` at `c_k` is given by the matrix `t ⟨2⟩^k T_(j+1)` modulo `2` (`F37.vec (k, j)`), `t = (T₂ + 2)(T₇ - 7 - ⟨7⟩)`; if these are independent for `j < m_k` (`F37.Indep`), `f_{t,11}` is a formal immersion at `∑ m_k c_k` |
+| `img` | data |  | `π : X₁(p)_{𝔽₂} → (X_H)_{𝔽₂}` on closed points |
+| `c0` | data |  | the reduction `c̄₀` of the fixed rational cusp `c₀` |
+| `c0_rat` | M |  | (M) as `PushRatLink.c0_rat` |
+| `trans` | M |  | (M) as `PushRatLink.trans` |
+| `push_pt` | M |  | (M) as `PushRatLink.push_pt` |
+| `img_gen` | M |  | (M) `π ∘ ⟨r^n⟩ = π` on the `𝔽₂`-rational cusps (`X_H = X₁(p)/H`, `H` generated by the image of `r^n`) |
+| `label` | M |  | (M, definition of the labelling) as `PushRatLink.label` |
+
+## [`Ident67S`](Paper57/Stage4/Comp/PushRat.lean#L309)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `ident` | E/O, M |  | (E/O)+(M) as `Final2.IdentH.Ident67H.ident` |
+
+## [`Ident61S`](Paper57/Stage4/Comp/PushRat.lean#L320)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `ident` | E/O, M |  | (E/O)+(M) as `Final2.IdentH.Ident61H.ident` |
+
+## [`Ident37cS`](Paper57/Stage4/Comp/PushRat.lean#L331)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `ident` | E/O, M |  | (E/O)+(M) as `Final2.IdentH.Ident37cH.ident` |
 
 ## [`Ident37H`](Paper57/Stage3/Final2/IdentH.lean#L132)
 
@@ -1006,12 +1116,11 @@ exact hypotheses.
 |---|---|---|---|
 | `ident` | E/O, M | [DKSS, Prop. 5.3] | (E/O)+(M) (with the Δ-transport and the criterion of `[DKSS, Prop. 5.3]`; logically equivalent to the record; Stage 3 review of track C) for `y ∈ O₁₄` (`y = ⟨a⟩S̄`, `S̄` the source `91` of `degree16/known43_cot.m`) and rational cusps `c, c'`, the transport by `⟨a⟩⁻¹` takes `y + c + c'` to `S̄ + c_j + c_k` (`c_k = D^k c₀`, `j ≤ k`); the matrix of the cotangent map of `f_{t,16}` there is `K43.vecs j k` (the point matrix and the jets of `c_j + c_k`); if it has rank `16`, `f_{t,16}` is a formal immersion at `y + c + c'` |
 
-## [`Ident61sH`](Paper57/Stage3/Cert3/Ident61s.lean#L116)
+## [`Ident61sS`](Paper57/Stage4/Comp/PushRat.lean#L353)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `push_rat` | M |  | (M) `π : X₁(61) → X_H` (`H` trivial) maps each `𝔽₂`-rational cusp to one of the `c_k = ⟨r⟩^k c₀`, with multiplicity one (as in `Ident61s.push_rat`) |
-| `ident` | E/O, M, F | [DKSS, Prop. 5.3] | (E/O)+(M), with (F) data: the criterion of `[DKSS, Prop. 5.3]` for the full jets (as in `Ident61s.ident`) |
+| `ident` | E/O, M |  | (E/O)+(M) as `Cert3.Ident61sH.ident` |
 
 ## [`RelDDataH`](Paper57/Stage3/Final2/RelDH.lean#L81)
 
@@ -1026,6 +1135,26 @@ exact hypotheses.
 | `mw` | data |  | the matrix `(m_{lj})` with `f^*w_l = Σ_j m_{lj} v_j`, evaluated at the point `D` (for `R`, `x̄`) |
 | `mwbar` | data |  | the matrix `(m_{lj}(x̄))` over the residue field `𝔽₂` |
 | `Tf` | data |  | the tangent map of `f_{𝔽₂}` at `x̄` (for `R`), in coordinates: a tangent vector `ξ` of `X₁(53)^{(21)}_{𝔽₂}` at `x̄` is `(du_1(ξ), (dv_j(ξ))_j) ∈ 𝔽₂ × 𝔽₂^{20}`, and `Tf ξ = (dw_l(T f ξ))_l ∈ 𝔽₂^ι` |
+
+## [`FFZeroInputs`](Paper57/Stage4/Comp/RelDG.lean#L264)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `PicF` | data |  | `Pic(X₁(53)_{𝔽₂})` |
+| `clsF` | data |  | the class of a closed point of `X₁(53)_{𝔽₂}` |
+| `tF` | data |  | `t = (⟨10⟩ - 1)A₃ : J₁(53)_{𝔽₂} → J^ν_{𝔽₂}` (the `t` of `FD` at `key53`), extended to `Pic` by `t(c̄₀) = 0` |
+| `A3F` | data |  | `A₃` on `Pic(X₁(53)_{𝔽₂})` |
+| `dia10F` | data |  | `⟨10⟩` on `Pic(X₁(53)_{𝔽₂})` |
+| `YF` | data |  | the closed points of degree `1` of `Y_{𝔽₂}` (`Y = X₁(53)/⟨10⟩`), i.e. `Y(𝔽₂)` |
+| `pullF` | data |  | `π^*y` on `X₁(53)_{𝔽₂}` |
+| `c0` | data |  | the reduction `c̄₀` of the base cusp |
+| `c0_lift` | M |  | (M) `c̄₀` is the reduction of a rational cusp `c₀` |
+| `rank_onL` | M |  | (M) the presupposition of the rank condition (meaning of `RD.RankCond`, as for `rank_ker`): `x̄` has degree `21` and lies on `L_k = R̄ + π^*Y_k^{(1)}`, i.e. `x̄ = R̄ + π^*y` for a point `y ∈ Y(𝔽₂)` |
+| `fF_def` | M |  | (M) `f_{𝔽₂}(Z) = t[Z - 21c̄₀]` for `Z` effective of degree `21` (definition of `f_{t,21}`, `02_notation.tex:139`) |
+| `t_ker` | M |  | (M) `t = ι ∘ A₃ ∘ (⟨10⟩ - 1)` (`t = (⟨10⟩ - 1)A₃`), so `t` kills the classes `c` with `A₃(⟨10⟩c - c) = 0` |
+| `dia_cls` | M |  | (M) `⟨10⟩` on classes is induced by `⟨10⟩` on closed points |
+| `pull_inv` | M |  | (M) `π^*y` is `⟨10⟩`-invariant (`π ∘ ⟨10⟩ = π`) |
+| `A3_cusp` | E, M | [`lem:torsion`](../paper/sections/02_notation.tex#L64) | (E)+(M) `lem:torsion` c) (`02_notation.tex:68`: `A_q c = 0` for every rational cusp `c`, as divisors), reduced modulo `2`: `A₃` kills the class of the reduction of a rational cusp |
 
 ## [`DescData`](Paper57/Stage3/Final2/RelDH.lean#L150)
 
@@ -1053,6 +1182,36 @@ exact hypotheses.
 | `pull_bc` | M (from the referencing field) |  | base change commutes with `π^*` |
 | `push_bc` | M (from the referencing field) |  | base change commutes with `π_*` |
 | `push_pull` | M (from the referencing field) |  | `π_*π^* = deg π = 13` (`#⟨10⟩ = 13`) on `Y_{ℚ₂}` |
+
+## [`KatoData`](Paper57/Stage3/Kato/Hecke.lean#L50)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `Aq` | data |  | `A_q = T_q - 1 - q⟨q⟩` on `Pic(X_H)` at the key `(p, k)` (the archive computes with the adjoint convention `T_q - q - ⟨q⟩`, inherited from Stage 2; review J) |
+| `Hecke` | data |  | the endomorphisms of `J_H` in the Hecke algebra (the ring generated by the `T_n` and the `⟨a⟩`), acting on `Pic(X_H)` at the key `(p, k)` |
+| `KillsL0` | data |  | `KillsL0 p k α`: `α` kills the abelian subvariety `A_f ⊆ J_H` for every Galois orbit of newforms `f` of weight `2` and level `p`, with character trivial on `H`, such that `L(f, 1) = 0` |
+
+## [`KatoKeys4`](Paper57/Stage4/Kato/Keys.lean#L119)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `triv` | M |  | (M) the links at the four keys with `H` trivial |
+| `h61` | M, E/O |  | (M), (E/O) the link at `(61, 21)`, `#H = 2`, index `15` |
+| `h67` | M, E/O |  | (M), (E/O) the link at `(67, 21)`, `#H = 3`, index `11` |
+| `h97` | M, E/O |  | (M), (E/O) the link at `(97, 20)`, `#H = 6`, index `8` |
+
+## [`KatoKey`](Paper57/Stage3/Kato/Hecke.lean#L86)
+
+| Field | Tag | Paper or source | Description or field type |
+|---|---|---|---|
+| `ι` | data |  | the index set of the tuple `t` |
+| `κ` | data |  | the Hecke-polynomial factors `κ_i = κ(T_{n_i})` |
+| `q` | data |  | the auxiliary primes `q_i` |
+| `emb` | data |  | a map from tuples of classes to the target `J_H^ν(ℚ)` of `t`, restricting to the identification `J_H(ℚ)^ι = J_H^ν(ℚ)` on classes of degree `0` (e.g. subtracting `deg(c)` times a rational cusp in each coordinate); only its values on tuples in `J_H(ℚ)` enter |
+| `t_eq` | M |  | (M) `t = (κ_i A_{q_i})_i` on `J_H(ℚ)`; the Hecke algebra is commutative, so `κ_i A_{q_i} = A_{q_i} κ_i` |
+| `q_mem` | M |  | (M, the choice of `t` in the archive) `q_i ∈ {3, 5, 7}` |
+| `hecke` | M |  | (M) `κ_i` is a polynomial in a Hecke operator `T_n` (possibly times diamond operators), so an endomorphism of `J_H` in the Hecke algebra |
+| `kill` | F, E | [DSt, Table 2] | (F), and (F)+(E) at `(61, 21)`, `(67, 21)`, `(97, 20)` (the archive certificate there covers the trivial character, the other characters trivial on `H` being non-strange by `[DSt, Table 2]`; review J recomputed the kill directly on `J_H` in Magma) `κ_i` kills the abelian subvarieties of `J_H` attached to the newforms with `L(f, 1) = 0` (archive computation: see the field of `KatoBundle` at this key) |
 
 ## [`CMData`](Paper57/Stage3/Lemmas/FixedCM.lean#L33)
 
@@ -1195,33 +1354,26 @@ exact hypotheses.
 | `c0` | data |  | the class of the base cusp `c₀` |
 | `fF` | data |  | `x̄ ↦ f_{t,d}(x̄) = t[x̄ - d c̄₀] ∈ J_H^ν(𝔽₂)` (`d = deg x̄`) |
 
-## [`KatoData`](Paper57/Stage3/Kato/Hecke.lean#L50)
+## [`TrivKeyLink`](Paper57/Stage4/Kato/Keys.lean#L70)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `Aq` | data |  | `A_q = T_q - 1 - q⟨q⟩` on `Pic(X_H)` at the key `(p, k)` (the archive computes with the adjoint convention `T_q - q - ⟨q⟩`, inherited from Stage 2; review J) |
-| `Hecke` | data |  | the endomorphisms of `J_H` in the Hecke algebra (the ring generated by the `T_n` and the `⟨a⟩`), acting on `Pic(X_H)` at the key `(p, k)` |
-| `KillsL0` | data |  | `KillsL0 p k α`: `α` kills the abelian subvariety `A_f ⊆ J_H` for every Galois orbit of newforms `f` of weight `2` and level `p`, with character trivial on `H`, such that `L(f, 1) = 0` |
+| `e` | data |  | the identification of `Pic(X_H)` (A4's `FD.Pic p k`) with the core's `Pic(X₁(p))` |
+| `e_inj` | M |  | (M) the identification is injective (`X_H = X₁(p)` as `H` is trivial) |
+| `e_J` | M |  | (M) it maps `J_H(ℚ)` into `J₁(p)(ℚ)` (degree `0` to degree `0`) |
+| `e_Aq` | M |  | (M) `A_q = T_q - 1 - q⟨q⟩` of track J's data is the core's `A_q` (`HeckeOps.AqP`), on `J_H(ℚ)`, for `q ∈ {3, 5, 7}` |
+| `hecke_J` | M |  | (M) the elements of track J's Hecke algebra (`KatoData.Hecke`, endomorphisms of `J_H`) preserve `J_H(ℚ)` |
+| `kill` | E, M |  | (E)/(M, the meaning of `KatoData.KillsL0`; classical (Shimura's decomposition of `J₁(p)` up to isogeny over `ℚ`, multiplicity one; theorem numbers UNVERIFIED, no local copy); relabelled (E)/(M) after review K) an `α` in the Hecke algebra which kills the abelian subvarieties `A_f ⊆ J_H` with `L(f, 1) = 0` satisfies `proj f ∘ α = 0` on `J_H(ℚ)` for these `f` (`α` commutes with the projections and acts on `A_f` by `0`) |
 
-## [`KatoInputs`](Paper57/Stage3/Kato/Hecke.lean#L62)
-
-| Field | Tag | Paper or source | Description or field type |
-|---|---|---|---|
-| `finite2` | E | [`lem:finite`](../paper/sections/02_notation.tex#L56), [kato, Corollary 14.3] | (E) the second statement of `lem:finite` (`sections/02_notation.tex`, `lem:finite`, at `d0a14d8`): for an endomorphism `α` of `J_H` in the Hecke algebra which kills the abelian subvarieties of `J_H` attached to the newforms `f` of weight `2` and level `p` with `L(f, 1) = 0`, `αJ_H(ℚ)` is finite. Proof in the paper: up to isogeny `J_H ∼ ∏ A_f` over the newforms with character trivial on `H`, so `αJ_H` lies in the sum of the `A_f` with `L(f, 1) ≠ 0`, and `A_f(ℚ)` is finite for these by Kato `[kato, Corollary 14.3]` (Astérisque 295 (2004), p. 235: for `A` a quotient of `J₁(N)` over `ℚ` and `L(A, χ, 1) ≠ 0`, the `χ`-part of `A(K)` is finite; here `K = ℚ`, `χ = 1`; checked in the local copy `kato.pdf`, text `notes/citecheck_2026-12-11/K4/txt/kato.txt` line 6423). Only at the keys of `katoKeys`. |
-| `torsion_b` | E/O | [`lem:torsion`](../paper/sections/02_notation.tex#L64), [katz, Appendix, Lemma] | (E/O) `lem:torsion` b), first sentence, for `q ∈ {3, 5, 7}` (odd primes `≠ p` at every key of `katoKeys`): `A_q` kills `J_H(ℚ)_tors` (the paper's proof: the Eichler–Shimura relation `T_q = Frob_q + q⟨q⟩Frob_q^{-1}` on `X_H` modulo `q`, so `A_q` kills `J_H(𝔽_q)`, and `[katz, Appendix, Lemma]` (Invent. Math. 62 (1981), p. 502: reduction modulo `p` is injective on `A(K)_tors` if `e_p < p - 1`; checked in the local copy `Katz1980_IM62_LOG_0030.pdf`, pp. 501–502), so `J_H(ℚ)_tors` injects into `J_H(𝔽_q)`). For `H` trivial this is the core's `HeckeNewCore.torsion_b` on `P.Pic`, so at the four `H`-trivial keys this field duplicates a core input (review J, should-fix 3; linking them is left to Stage 4). |
-
-## [`KatoKey`](Paper57/Stage3/Kato/Hecke.lean#L86)
+## [`HKeyLink`](Paper57/Stage4/Kato/Keys.lean#L92)
 
 | Field | Tag | Paper or source | Description or field type |
 |---|---|---|---|
-| `ι` | data |  | the index set of the tuple `t` |
-| `κ` | data |  | the Hecke-polynomial factors `κ_i = κ(T_{n_i})` |
-| `q` | data |  | the auxiliary primes `q_i` |
-| `emb` | data |  | a map from tuples of classes to the target `J_H^ν(ℚ)` of `t`, restricting to the identification `J_H(ℚ)^ι = J_H^ν(ℚ)` on classes of degree `0` (e.g. subtracting `deg(c)` times a rational cusp in each coordinate); only its values on tuples in `J_H(ℚ)` enter |
-| `t_eq` | M |  | (M) `t = (κ_i A_{q_i})_i` on `J_H(ℚ)`; the Hecke algebra is commutative, so `κ_i A_{q_i} = A_{q_i} κ_i` |
-| `q_mem` | M |  | (M, the choice of `t` in the archive) `q_i ∈ {3, 5, 7}` |
-| `hecke` | M |  | (M) `κ_i` is a polynomial in a Hecke operator `T_n` (possibly times diamond operators), so an endomorphism of `J_H` in the Hecke algebra |
-| `kill` | F, E | [DSt, Table 2] | (F), and (F)+(E) at `(61, 21)`, `(67, 21)`, `(97, 20)` (the archive certificate there covers the trivial character, the other characters trivial on `H` being non-strange by `[DSt, Table 2]`; review J recomputed the kill directly on `J_H` in Magma) `κ_i` kills the abelian subvarieties of `J_H` attached to the newforms with `L(f, 1) = 0` (archive computation: see the field of `KatoBundle` at this key) |
+| `pb` | data |  | the pull-back `π^* : Pic(X_H) → Pic(X₁(p))` along `π : X₁(p) → X_H` |
+| `decomp` | E, M | [`lem:finite`](../paper/sections/02_notation.tex#L56) | (E)/(M) (classical (Shimura's decomposition of `J₁(p)` up to isogeny over `ℚ`, multiplicity one; theorem numbers UNVERIFIED, no local copy); relabelled (E)/(M) after review K) the isogeny decomposition of `J_H` (proof of `lem:finite`): `J_H ∼ ∏ A_f` over the orbits whose character is trivial on `H` (`orderOf χ ∣ idx`), the map being `proj f ∘ π^*` (`π^*` has finite kernel, `π_*π^* = #H`, its image is isogenous to the product of the `A_f` with character trivial on `H`, and `proj f ∘ π^* = 0` for the other `f`); so its kernel on `J_H(ℚ)` is finite |
+| `hecke_J` | M |  | (M) the elements of track J's Hecke algebra (`KatoData.Hecke`, endomorphisms of `J_H`) preserve `J_H(ℚ)` |
+| `kill` | E, M |  | (E)/(M, the meaning of `KatoData.KillsL0`; classical (Shimura's decomposition of `J₁(p)` up to isogeny over `ℚ`, multiplicity one; theorem numbers UNVERIFIED, no local copy); relabelled (E)/(M) after review K) an `α` in the Hecke algebra of `J_H` which kills the abelian subvarieties `A_f ⊆ J_H` (character trivial on `H`) with `L(f, 1) = 0` satisfies `proj f ∘ π^* ∘ α = 0` on `J_H(ℚ)` for these `f` (`π^*` and `proj f` are Hecke-equivariant and `α` acts on `A_f` by `0`) |
+| `torsion_b` | E/O | [`lem:torsion`](../paper/sections/02_notation.tex#L64), [katz, Appendix, Lemma] | (E/O) `lem:torsion` b), first sentence, for `J_H` and `q ∈ {3, 5, 7}` (odd primes `≠ p`): `A_q` kills `J_H(ℚ)_tors` (the paper's proof: Eichler–Shimura `T_q = Frob_q + q⟨q⟩Frob_q^{-1}` on `X_H` modulo `q`, and `[katz, Appendix, Lemma]`, Invent. Math. 62 (1981), p. 502, checked by track J in `Katz1980_IM62_LOG_0030.pdf`, pp. 501–502). Track J's `KatoInputs.torsion_b` restricted to this key. |
 
 ## [`CMFieldData`](Paper57/Stage3/Leaves/CMField.lean#L40)
 
@@ -1405,9 +1557,6 @@ These entries expand predicates used in the field types.
 | `Frob2` | [`Paper57/Stage3/Unify/Census.lean`](Paper57/Stage3/Unify/Census.lean) | `lem:frob2` (as in `StabInputs.frob2`): `⟨2⟩` fixes every supersingular closed point and every non-rational cusp of `X₁(p)_{𝔽₂}`, for every prime `p ≥ 5`. | `(F : F2Model) : Prop := ∀ {p : ℕ}, p.Prime → 5 ≤ p → ∀ y : F.Pt p, (F.kind y = FKind.supersingular ∨ F.kind y = FKind.nonRatCusp) → F.dia 2 y = y` |
 | `HasseWaterhouse2` | [`Paper57/Stage2/Bound/Admissible.lean`](Paper57/Stage2/Bound/Admissible.lean) | (E) Hasse's bound and the supersingular traces in characteristic `2` (Deuring, Waterhouse Theorem 4.1): for every elliptic curve `E` over `𝔽_{2^f}`, `f ≥ 1`, with `t = 2^f + 1 - #E(𝔽_{2^f})`, we have `t² ≤ 4 · 2^f`, and if `t` is even then `t ∈ ssTraces f` (`0, ±2^{(f+1)/2}` for odd `f`; `0, ±2^{f/2}, ±2^{f/2+1}` for even `f`). | `: Prop := ∀ f : ℕ, 1 ≤ f → ∀ E : WeierstrassCurve (GaloisField 2 f), E.IsElliptic → ((2 : ℤ) ^ f + 1 - (Nat.card E.toAffine.Point : ℤ)) ^ 2 ≤ 4 * 2 ^ f ∧ (2 ∣ ((2 : ℤ) ^ f + 1 - (Nat.card E.toAffine.Point : ℤ)) → ((2 : ℤ) ^ f + 1 - (Nat.card E.toAffine.Point : ℤ)) ∈ ssTraces f)` |
 | `InOrbit113` | [`Paper57/Stage2/Sieve/Sieve113.lean`](Paper57/Stage2/Sieve/Sieve113.lean) | `y` is in the `Δ(113)`-orbit of source `i`. | `{F : F2Model} (rep : ℕ → F.Pt 113) (i : ℕ) (y : F.Pt 113) : Prop := ∃ a, Nat.Coprime a 113 ∧ y = F.dia a (rep i)` |
-| `InOrbit37` | [`Paper57/Stage2/Sieve/Sieve37.lean`](Paper57/Stage2/Sieve/Sieve37.lean) | `y` is in the `Δ(37)`-orbit of source `i`. | `{F : F2Model} (rep : ℕ → F.Pt 37) (i : ℕ) (y : F.Pt 37) : Prop := ∃ a, Nat.Coprime a 37 ∧ y = F.dia a (rep i)` |
-| `InOrbit41` | [`Paper57/Stage2/Sieve/Sieve41.lean`](Paper57/Stage2/Sieve/Sieve41.lean) | `y` is in the `Δ(41)`-orbit of the exceptional source `79` (degree `14`, orbit of length `10`). | `{F : F2Model} (rep : ℕ → F.Pt 41) (y : F.Pt 41) : Prop := ∃ a, Nat.Coprime a 41 ∧ y = F.dia a (rep 79)` |
-| `InOrbit43` | [`Paper57/Stage2/Sieve/Sieve43.lean`](Paper57/Stage2/Sieve/Sieve43.lean) | `y` is in the `Δ(43)`-orbit of source `i`. | `{F : F2Model} (rep : ℕ → F.Pt 43) (i : ℕ) (y : F.Pt 43) : Prop := ∃ a, Nat.Coprime a 43 ∧ y = F.dia a (rep i)` |
 | `Indep` | [`Paper57/Stage3/Cert/FI61Basic.lean`](Paper57/Stage3/Cert/FI61Basic.lean) | **The criterion of `lem:fi`** at `∑ m_k c_k`: the jets at its positions are independent. | `(m : ℕ → ℕ) : Prop := LinearIndepOn (ZMod 2) v (XSet m)` |
 | `IndepFull` | [`Paper57/Stage3/Cert3/Proj61s.lean`](Paper57/Stage3/Cert3/Proj61s.lean) | **The criterion with the full jets**: the columns of `RelativeCuspJets` at the positions of `∑ m_k c_k` are independent. | `(m : ℕ → ℕ) : Prop := LinearIndepOn (ZMod 2) (fun q => bv (fvec q)) (XSet m)` |
 | `IsCensusPt` | [`Paper57/Stage2/Sieve/OrdSieve.lean`](Paper57/Stage2/Sieve/OrdSieve.lean) | `y` is a census point at the level `L`: a `Δ(p)`-translate of a source. | `{F : F2Model} (L : OrdLevel) (rep : ℕ → F.Pt L.p) (y : F.Pt L.p) : Prop := ∃ i, 1 ≤ i ∧ i ≤ L.nSrc ∧ ∃ a, Nat.Coprime a L.p ∧ y = F.dia a (rep i)` |
@@ -1419,10 +1568,10 @@ These entries expand predicates used in the field types.
 | `IsCensusPt97` | [`Paper57/Stage2/Sieve/Sieve97.lean`](Paper57/Stage2/Sieve/Sieve97.lean) | `y` is a census point at `97`. | `{F : F2Model} (rep : ℕ → F.Pt 97) (y : F.Pt 97) : Prop := ∃ i, 1 ≤ i ∧ i ≤ nSrc ∧ ∃ a, Nat.Coprime a 97 ∧ y = F.dia a (rep i)` |
 | `IsCensusPtM` | [`Paper57/Stage2/Sieve/MixSieve.lean`](Paper57/Stage2/Sieve/MixSieve.lean) | `y` is a census point at the mixed level `L`: a `Δ(p)`-translate of a source. | `{F : F2Model} (L : MixLevel) (rep : ℕ → F.Pt L.p) (y : F.Pt L.p) : Prop := ∃ i, 1 ≤ i ∧ i ≤ L.nSrc ∧ ∃ a, Nat.Coprime a L.p ∧ y = F.dia a (rep i)` |
 | `IsDiamondOrder` | [`Paper57/Local.lean`](Paper57/Local.lean) | `⟨a⟩` has order exactly `k` in `Δ(p) = (ℤ/pℤ)^×/{±1}`: `k` is the least positive integer with `a^k ≡ ±1 (mod p)`. | `(p a k : ℕ) : Prop := 0 < k ∧ (a ^ k % p = 1 ∨ a ^ k % p = p - 1) ∧ ∀ j < k, 0 < j → a ^ j % p ≠ 1 ∧ a ^ j % p ≠ p - 1` |
-| `LemFiniteGen` | [`Paper57/Stage2/Global/Finite.lean`](Paper57/Stage2/Global/Finite.lean) | (E) `lem:finite` with `H` trivial (Kato, `[kato, Corollary 14.3]`): if `χ(α) = 0` for the trivial character and all the strange characters modulo `p`, then `α J₁(p)(ℚ)` is finite. | `(P : X1Pic X) (IsStrange : (p : ℕ) → DirichletCharacter ℂ p → Prop) : Prop := ∀ p, p.Prime → 5 ≤ p → ∀ α : ℕ →₀ ℤ, (∀ a ∈ α.support, ¬ p ∣ a) → (α.sum fun _ n => n) = 0 → (∀ χ, IsStrange p χ → charEval χ α = 0) → (P.act p α '' P.J p).Finite` |
 | `Lift37Src` | [`Paper57/Stage3/Unify/Exc.lean`](Paper57/Stage3/Unify/Exc.lean) | (F) + (M) `prop:37`: the reduction of the closed point of degree `10` of the explicit point of order `37` of Section 3 is the closed point of source `12` (`audit11/stabilizers.log:12`, `AUDIT37_DECIC_WITNESS_MATCH source=12 verified=true`; `audit11/decic_witness.log:1`, from `audit11/verify37_witness.m`; review A4 S2). | `(X : X1Model) (F : F2Model) (R : RedModel X F) (rep37 : ℕ → F.Pt 37) : Prop := ∃ s : X.Cl 37, R.red s = {rep37 12}` |
 | `Lift41Src` | [`Paper57/Stage3/Unify/Exc.lean`](Paper57/Stage3/Unify/Exc.lean) | (F) + (M) `prop:41`: the reduction of the closed point of degree `14` of the explicit point of order `41` of Section 3 is the closed point of source `79` (`degree15/known41_lifting.m` line 4 takes source `79`, line 15 asserts that a multiple of the explicit point reduces to its Tate coordinates; log `degree15/known41_lifting.log` line 3, `S15_KNOWN41_DIRECT_TATE_REDUCTION_MATCH_VERIFIED`; `degree15/lift41_charzero.log`, `S15_KNOWN41_CHARACTERISTIC_ZERO_LIFT_VERIFIED`; (M): its reduction is the single closed point `{rep41 79}`). The conjunct `¬ X.IsCusp s` is part of the input here, while `Lift37Src`, `Lift43Src` derive it (review A, should-fix 7); it is true (the script asserts that the discriminant is non-zero) and probably derivable in the same way, which would change the type of this definition and was not done. | `(X : X1Model) (F : F2Model) (R : RedModel X F) (rep41 : ℕ → F.Pt 41) : Prop := ∃ s : X.Cl 41, ¬ X.IsCusp s ∧ R.red s = {rep41 79}` |
 | `Lift43Src` | [`Paper57/Stage3/Unify/Exc.lean`](Paper57/Stage3/Unify/Exc.lean) | (F) + (M) `prop:43`: the reduction of the closed point of degree `14` of the explicit point of order `43` (van Hoeij's tables) is the closed point of source `91` (`degree16/lift43_14.m` line 2 takes `AuditSources[91]`; log `degree16/lift43_14.log` line 2, `S16_KNOWN43_DEGREE14_LIFT_MATCH_COMPLETE`). | `(X : X1Model) (F : F2Model) (R : RedModel X F) (rep43 : ℕ → F.Pt 43) : Prop := ∃ s : X.Cl 43, R.red s = {rep43 91}` |
+| `MultIdent` | [`Paper57/Stage4/Sieve/Link.lean`](Paper57/Stage4/Sieve/Link.lean) | (M) with (F) data. **Identification of a `lem:mult` certificate** `C` with the divisor `D` of the Stage 2 model: `pt_* D = U - V` with `U, V` effective (the archive's `positive_support` and `negative_support`: the closed points of `D` as families of jets, computed from the 3-isogenies and the diamond action), and the evaluation rows of `C` are the jets of the basis `s` along `U` and `V` (`SrcEval`). | `(pt : F.Pt p → Place (ZMod 2) K) (A : Divisor (ZMod 2) K) (n : ℕ) (s : ℕ → K) (D : F.Div p) (C : SrcCert) : Prop := ∃ U V : Divisor (ZMod 2) K, Finsupp.mapDomain pt D = U - V ∧ 0 ≤ V ∧ SrcEval A n s U V C` |
 | `NRCusp` | [`Paper57/Stage3/Leaves/CuspFrob.lean`](Paper57/Stage3/Leaves/CuspFrob.lean) | A geometric point of `X₁(p)` lies over a non-rational cusp: a cusp of degree `> 1` (for `p` prime the cusps have degree `1` or `(p-1)/2`). | `(G : X1Geom X) {p : ℕ} (x : G.Pt p) : Prop := X.IsCusp (G.cl x) ∧ 1 < X.deg (G.cl x)` |
 | `PairTask` | [`Paper57/Stage2/Sieve/Sieve53.lean`](Paper57/Stage2/Sieve/Sieve53.lean) | A pair task of total degree `T` (the enumeration of `degreeT/pair_sieve.py`): sources `i ≤ j`, both ordinary, with degrees adding up to `T`, and a relative position `s < 26` of the second point (`s ≤ 13` when `i = j`, as `{x, ⟨2⟩^s x}` and `{x, ⟨2⟩^{26-s} x}` are translates). | `(T i j s : ℕ) : Prop := 1 ≤ i ∧ i ≤ j ∧ j ≤ nSources ∧ i ≠ ssIdx ∧ j ≠ ssIdx ∧ srcDeg blocks i + srcDeg blocks j = T ∧ s < 26 ∧ (i = j → s ≤ 13)` |
 | `X0Rat` | [`Paper57/Stage2/Global/Geom.lean`](Paper57/Stage2/Global/Geom.lean) | `X₀(p)` has a non-cuspidal rational point. | `(Q : X1Quot G) (p : ℕ) : Prop := (Q.X0 p).HasNoncuspRational` |

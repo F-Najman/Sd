@@ -8,6 +8,11 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
 
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "0f7badd622bda95ada899548faae284fd15f0cde"
+
 [[lean_lib]]
 name = "Paper57"
 # Suppress the "module system" import warnings: Lake copies them along every import path into the

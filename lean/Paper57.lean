@@ -7,3 +7,4 @@ import Paper57.Large
 import Paper57.Local
 import Paper57.Main
 import Paper57.Stage3.Main
+import Paper57.Stage4.Main

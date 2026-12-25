@@ -22,12 +22,17 @@ Together with Mazur, Kamienny, Parent, Derickx–Kamienny–Stein–Stoll and Kh
 
 ## Lean formalization
 
-The [Stage 3 Lean formalization](lean/README.md) proves that all 188 listed
+The [Stage 4 Lean formalization](lean/README.md) proves that all 188 listed
 degree–prime pairs occur, without additional hypotheses. It proves all 14
-equalities in Theorem 1.1 **conditionally** on `Paper57.Stage3.Inputs`.
+equalities in Theorem 1.1 **conditionally** on `Paper57.Stage4.Inputs`.
 The exclusions still use results from the literature, geometric identifications
-and computational evidence. See the [theorem statements](lean/Paper57/Stage3/Main.lean)
+and computational evidence. See the [theorem statements](lean/Paper57/Stage4/Main.lean)
 and the [index of inputs](lean/INPUTS.md).
+
+Stage 4 uses the open modular curve `Y₁(p)` to construct the moduli point
+of an elliptic curve with a marked point. It also checks 971 sieve certificates
+at levels 37, 41 and 43. The [verification instructions](lean/README.md#verification)
+cover both Lean replay and optional regeneration of the sieve data with Magma.
 
 ## Layout
 

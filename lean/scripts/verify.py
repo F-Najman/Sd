@@ -24,7 +24,11 @@ def run(*cmd, capture=False):
 def audit():
     src = (PACKAGE / "Audit.lean").read_text(encoding="utf-8")
     expected = set(re.findall(r"^#print axioms (\S+)", src, re.M))
-    required = {"Paper57.Stage3.main", "Paper57.Stage3.claimed_subset_S",
+    required = {"Paper57.Stage4.main", "Paper57.Stage4.mem_S_iff",
+                "Paper57.Stage4.claimed_subset_S", "Paper57.Stage4.Inputs.toStage3",
+                "Paper57.Stage4.Sieve.records37_of", "Paper57.Stage4.Sieve.records41_of",
+                "Paper57.Stage4.Sieve.records43_of", "Paper57.Stage4.Geom.tcModel_link",
+                "Paper57.Stage3.main", "Paper57.Stage3.claimed_subset_S",
                 "Paper57.Stage3.mem_S_iff"}
     if not required <= expected:
         raise SystemExit("Missing a principal statement in Audit.lean")
@@ -38,7 +42,7 @@ def audit():
     if expected - checked:
         raise SystemExit(f"Missing axiom reports: {sorted(expected - checked)}")
     print(f"All {len(expected)} audited results use only standard Lean axioms.")
-    print("The classification takes Stage3.Inputs. The positive inclusion does not.")
+    print("The classification takes Stage4.Inputs. The positive inclusion does not.")
 
 
 def main():

@@ -1,3 +1,4 @@
+import Paper57.Stage4.Main
 import Paper57.Stage3.Main
 import Paper57.Stage3.Unify.Axioms
 set_option pp.fullNames true
@@ -73,3 +74,63 @@ set_option pp.proofs false
 #print Paper57.S
 #print Paper57.claimed
 #print Paper57.PointOfOrder
+
+-- Stage 4 and its conversion to the previous endpoint
+#check @Paper57.Stage4.main
+#check @Paper57.Stage4.mem_S_iff
+#check @Paper57.Stage4.claimed_subset_S
+#print Paper57.Stage4.Inputs
+#print Paper57.Stage4.Core5
+#print Paper57.Stage4.LocalInputs11
+#print Paper57.Stage4.Geom.tcModel
+#check @Paper57.Stage4.Geom.yOnePoint
+#print axioms Paper57.Stage4.main
+#print axioms Paper57.Stage4.mem_S_iff
+#print axioms Paper57.Stage4.claimed_subset_S
+#print axioms Paper57.Stage4.Inputs.toStage3
+#print axioms Paper57.Stage4.Core5.toCore4
+#print axioms Paper57.Stage4.Geom.redLink_tcModel_of
+#print axioms Paper57.Stage4.Geom.junkX_tcModel_eq
+#print axioms Paper57.Stage4.Sieve.records37_of
+#print axioms Paper57.Stage4.Sieve.records41_of
+#print axioms Paper57.Stage4.Sieve.records43_of
+#print axioms Paper57.Stage4.Sieve.not_principal_of_ident
+#print axioms Paper57.Stage4.LocalInputs11.toLocalInputs10
+#print axioms Paper57.Stage4.LargeInputs5.toLargeInputs4
+#print axioms Paper57.Stage4.Geom.tcModel_link
+#print axioms Paper57.Stage4.Geom.finrank_res_dvd
+#print axioms Paper57.Stage4.Geom.finrank_res_pos
+#print axioms Paper57.Stage4.Geom.tcGeom_valid
+#print axioms Paper57.Stage4.Geom.Y1Cl.card_geom
+#print axioms Paper57.Stage4.Geom.Y1Cl.exists_gal
+#print axioms Paper57.Stage4.X1GeomLinkBG.toBF
+#print axioms Paper57.Stage4.Geom.tcGeom_cl_gdia
+#print axioms Paper57.Stage4.Geom.tcGeom_gdia_mul
+#print axioms Paper57.Stage4.Geom.tcGeom_gdia_pm1
+#print axioms Paper57.Stage4.Geom.yOne_gmor_gstep
+#print axioms Paper57.Stage4.Geom.tdia_mul
+#print axioms Paper57.Stage4.Geom.tdia_map
+#print axioms Paper57.Stage4.Kato.KatoCore4.lem_finite_gen
+#print axioms Paper57.Stage4.Kato.KatoCore4.J1_finite
+#print axioms Paper57.Stage4.Kato.KatoBundle4.toKatoBundle
+#print axioms Paper57.Stage4.Comp.Integration.relDH_of
+#print axioms Paper57.Stage4.Comp.fF_zero_of
+#print axioms Paper57.Stage4.Comp.Ident97S.toHG
+#print axioms Paper57.Stage4.Comp.Ident61sS.toH0
+#print axioms Paper57.Stage4.FIInputs11.toFIInputs10
+#print axioms Paper57.Stage4.Sieve.CanonicalRing.not_principal_sub_of_injective
+#print axioms Paper57.Stage4.Sieve.not_principal_of_ker
+#print axioms Paper57.Stage4.Sieve.not_principal_of_injective
+#print axioms Paper57.Stage4.Sieve.injective_of_ker
+#print axioms Paper57.Stage4.Sieve.not_principal_of_check
+#print axioms Paper57.Stage4.Sieve.not_principal_sieveDiv_dia
+#print axioms Paper57.Stage4.Sieve.L37.certs_check
+#print axioms Paper57.Stage4.Sieve.pair_all
+#print axioms Paper57.Stage4.Sieve.L41.certs_check
+#print axioms Paper57.Stage4.Sieve.L43.certs_check
+#print axioms Paper57.Stage4.S_eq_claimed
+#print axioms Paper57.Stage4.Geom.witnessCl_deg_dvd
+#print axioms Paper57.Stage4.Sieve.L41p.certs_check
+#print axioms Paper57.Stage4.Sieve.L41m.certs_check
+#print axioms Paper57.Stage4.Sieve.L43p.certs_check
+#print axioms Paper57.Stage4.Sieve.L43m.certs_check

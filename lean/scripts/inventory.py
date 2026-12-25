@@ -1,4 +1,4 @@
-"""Index the declarations used by Stage 3 from Lean docstrings and TeX labels.
+"""Index the declarations used by Stage 4 from Lean docstrings and TeX labels.
 
 This is a navigation aid. The elaborated types in Lean take precedence.
 Run python3 scripts/inventory.py > INPUTS.md from the Lean package.
@@ -72,9 +72,9 @@ def refs(text):
             out.add(n)
     return out
 
-start = 'Inputs@' + 'Stage3/Main.lean'
+start = 'Inputs@' + 'Stage4/Main.lean'
 if start not in structs:
-    start = next(k for k, v in structs.items() if k.startswith('Inputs') and v[0].endswith('Stage3/Main.lean'))
+    start = next(k for k, v in structs.items() if k.startswith('Inputs') and v[0].endswith('Stage4/Main.lean'))
 inherited = {}
 CAT = r'\((E/O|E/F|E/M|O/E|M/F|O\+E|M\+O\+F|M, E|M, and \(E\)[^)]*|F, resting on[^)]*|E|O|M|F)(?=[;):]|, ?(?:E|O|M|F|uses|with|and|the|from)\b|,? (?!±))'
 def bfs(read_all):
@@ -120,8 +120,8 @@ def manuscript_link(label):
     return f'`{label}`'
 
 
-out = ['# Inputs to `Paper57.Stage3.main`', '',
-       'Start with [`Stage3.Inputs`](Paper57/Stage3/Main.lean). Each heading links to the Lean',
+out = ['# Inputs to `Paper57.Stage4.main`', '',
+       'Start with [`Stage4.Inputs`](Paper57/Stage4/Main.lean). Each heading links to the Lean',
        'declaration. The labels in the third column link to the [manuscript](../paper/sections/).',
        '', '## How to read the index', '',
        '| Tag | Meaning |', '|---|---|',
